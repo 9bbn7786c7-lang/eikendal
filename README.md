@@ -65,6 +65,27 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 - **Voortgang:** wordt elke 10 seconden opgeslagen onder `saves/<speler>`, en ook bij het sluiten van het tabblad.
 - **Multiplayer:** iedere speler schrijft zijn positie naar `online/<speler>`. Bij het afsluiten verdwijnt die automatisch.
 
+## Eigenaar en commando's
+
+Wie in de databank onder `admins/<uid>` de waarde `true` heeft, is eigenaar.
+Dat kan alleen via de Firebase-console (Realtime Database > Data), niet vanuit het spel.
+De eigenaar typt commando's in de chat:
+
+| Commando | Wat het doet |
+|---|---|
+| `::help` | Toont alle commando's |
+| `::level <vaardigheid\|alles> <1-99>` | Zet een level |
+| `::xp <vaardigheid> <aantal>` | Geeft xp |
+| `::item <naam\|alles> [aantal]` | Geeft items (wat niet past, gaat naar de bank) |
+| `::munten <aantal>` | Geeft munten |
+| `::uitrusting` | Geeft de beste bijl, houweel, zwaard en een hengel |
+| `::heal` | Volledig genezen |
+| `::tp <plek>` of `::tp <x> <y>` | Teleporteren (dorp, bos, mijn, meer, ratten, kobolds, orks, handelaar, bank) |
+| `::leeg` | Maakt je rugzak leeg |
+| `::bericht <tekst>` | Mededeling voor alle spelers |
+
+Vaardigheden: hout, mijn, vis, kook, gev, lev.
+
 ## Bekende beperkingen
 
 - **Geen wachtwoord-reset:** er is geen e-mail. Je kunt een account wel verwijderen in Firebase > Authentication > Users, waarna de speler opnieuw kan registreren.

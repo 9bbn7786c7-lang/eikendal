@@ -244,7 +244,7 @@ const P={x:S.x,y:S.y,px:S.x,py:S.y,path:[],act:null,face:1,sw:0,acting:false,ste
 const logA=[];
 function msg(t,c){logA.push([t,c]);if(logA.length>40)logA.shift();const L=$('#log');L.replaceChildren(...logA.map(([t,c])=>{const p=document.createElement('p');p.textContent=t;if(c)p.style.color=c;return p}));L.scrollTop=1e9}
 let lvT;
-function banner(t){const e=$('#lvl');e.textContent=t;e.classList.add('on');clearTimeout(lvT);lvT=setTimeout(()=>e.classList.remove('on'),2600)}
+function banner(t,ms){const e=$('#lvl');e.textContent=t;e.classList.add('on');clearTimeout(lvT);lvT=setTimeout(()=>e.classList.remove('on'),ms||2600)}
 function gain(k,a){const o=lv(k);S.xp[k]=Math.min(XP[99]*1.2,S.xp[k]+a);const n=lv(k);dirty=true;if(n>o){if(k==='lev')S.hp+=n-o;banner(`${SK[k].n}: level ${n}!`);msg(`Gefeliciteerd! Je ${SK[k].n.toLowerCase()}-level is nu ${n}.`,'#f2c14e')}uiSk()}
 const full=()=>S.inv.length>=24;
 function add(id){if(id==='coins')return;if(full()){msg('Je rugzak is vol.','#ff8a6a');return false}S.inv.push(id);dirty=true;uiInv();return true}
@@ -373,7 +373,7 @@ function drawObj(o,sx,sy,s){const cx=sx+s/2;
  if(o.k==='chest'){ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,sy+s*.86,s*.36,s*.08);ctx.fillStyle='#7a4a22';ctx.fillRect(sx+s*.15,sy+s*.42,s*.7,s*.42);ctx.fillStyle='#93592a';rr(sx+s*.15,sy+s*.26,s*.7,s*.2,[s*.12,s*.12,0,0]);ctx.fill();
   ctx.fillStyle='#e0ae3e';ctx.fillRect(sx+s*.15,sy+s*.44,s*.7,s*.05);ctx.fillRect(cx-s*.06,sy+s*.42,s*.12,s*.16);label('Bank',cx,sy+s*.12)}
 }
-function label(t,x,y){ctx.font=`800 ${Math.round(ts*.3)}px Nunito`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeText(t,x,y);ctx.fillStyle='#fff3c8';ctx.fillText(t,x,y)}
+function label(t,x,y,col){ctx.font=`800 ${Math.round(ts*.3)}px Nunito`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeText(t,x,y);ctx.fillStyle=col||'#fff3c8';ctx.fillText(t,x,y)}
 function person(cx,by,o){const k=ts*(o.sc||1),b=o.walk?Math.sin(o.walk*16)*k*.04:0;
  ctx.fillStyle='rgba(0,0,0,.28)';ell(cx,by,k*.26,k*.08);
  ctx.fillStyle=o.leg||'#3b2f2a';ctx.fillRect(cx-k*.13,by-k*.3+b,k*.1,k*.3-b);ctx.fillRect(cx+k*.03,by-k*.3-b,k*.1,k*.3+b);
@@ -425,7 +425,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const s=ts,tw=vw/s,th=vh/s;
  for(const e of net.peers.values()){if(e.rx<x0-2||e.rx>x1+2||e.ry<y0-2||e.ry>y1+2)continue;const q=e.q;
   L.push([e.ry+.5,()=>{const cx=X(e.rx)+s/2,by=Y(e.ry)+s*.92,act=q.a;const tool=act==='gev'?'sword':act==='hout'?'axe':act==='mijn'?'pick':act==='vis'?'rod':null;
    person(cx,by,{body:q.c,hair:'#3a2a1a',leg:'#3a3328',f:q.f,tool,sw:tool?time:0,belt:'#7a4a22',walk:e.mv?time:0,tc:['','#c98a4b','#b9bcc2','#e6eef5'][q.w]});
-   TOP.push(()=>{label(pname(e),cx,by-s*1.02);if(q.say&&Date.now()-e.sayAt<7000)bubble(q.say,cx,by-s*1.32)})}])}
+   TOP.push(()=>{label(isAdm(e.key)?'♛ '+pname(e):pname(e),cx,by-s*1.02,isAdm(e.key)?'#f2c14e':null);if(q.say&&Date.now()-e.sayAt<7000)bubble(q.say,cx,by-s*1.32)})}])}
  L.sort((a,b)=>a[0]-b[0]);for(const[,f]of L)f();for(const f of TOP)f();
  for(const f of floats){const fx=X(f.x)+s/2,fy=Y(f.y)+s*(f.sp?.4:.1)-(f.sp?0:f.a*s*.6);ctx.globalAlpha=clamp(1.4-f.a,0,1);
   if(f.sp){ctx.fillStyle=f.d?'#c8321f':'#3a6fd0';circ(fx,fy,s*.2);ctx.font=`800 ${Math.round(s*.28)}px Nunito`;ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(f.d,fx,fy+s*.1)}
@@ -472,19 +472,61 @@ function uiOnline(){const n=net.peers.size;$('#onc').textContent=net.on?String(n
  const pill=$('#onp');pill.hidden=!net.ready;pill.textContent=net.on?`${n+1} online`:'Verbinden…';
  const row=(c,nm,tl,cb,sub)=>{const d=el('div','pl'),i=el('i'),m=el('div',null,nm),b=el('b','tl',String(tl));i.style.background=c;m.append(el('small',null,`Gevechtslevel ${cb} · ${sub}`));b.title='Totaal level';d.append(i,m,b);return d};
  const kids=[];
- if(net.ready){kids.push(row(P.col,`${net.uname} (jij)`,totalLv(),combatLv(),DO[myAct()]));for(const e of net.peers.values())kids.push(row(e.q.c,pname(e),e.q.tl,e.q.cb,DO[e.q.a]))}
+ if(net.ready){kids.push(row(P.col,`${net.uname} (jij${net.admin?', eigenaar':''})`,totalLv(),combatLv(),DO[myAct()]));for(const e of net.peers.values())kids.push(row(e.q.c,isAdm(e.key)?`♛ ${pname(e)} (eigenaar)`:pname(e),e.q.tl,e.q.cb,DO[e.q.a]))}
  kids.push(el('p','note',!net.on?'Verbinden met de wereld…':n?'Iedereen hier speelt in dezelfde wereld. Gehakte bomen en leeggemijnde rotsen zie je bij iedereen.':'Nog niemand anders online. Stuur de link naar vrienden: zij maken zelf een account.'));
  kids.push(el('h3','hih','Hiscores'));
  if(!net.hi)kids.push(el('p','note','Laden…'));
  else if(!net.hi.length)kids.push(el('p','note','Nog geen spelers.'));
- else net.hi.forEach((h,i)=>{const d=el('div','pl');d.append(el('b','rk',`${i+1}.`),el('div',null,h.username),el('b','tl',String(h.total_level)));kids.push(d)});
+ else net.hi.forEach((h,i)=>{const d=el('div','pl');d.append(el('b','rk',`${i+1}.`),el('div',null,isAdm(h.uid)?'♛ '+h.username:h.username),el('b','tl',String(h.total_level)));kids.push(d)});
  $('#t-on').replaceChildren(...kids)}
 async function loadHi(){if(!net.db||!net.ready)return;net.hiT=Date.now();
  try{const snap=await net.db.ref('saves').orderByChild('tl').limitToLast(10).once('value');const a=[];
-  snap.forEach(c=>{const v=c.val()||{};a.push({username:String(v.u||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16),total_level:int(v.tl,0,600,0)})});
+  snap.forEach(c=>{const v=c.val()||{};a.push({uid:c.key,username:String(v.u||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16),total_level:int(v.tl,0,600,0)})});
   net.hi=a.reverse();uiOnline()}catch(e){}}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tab==='on'&&Date.now()-net.hiT>30000)loadHi()});
+/* ---------- Eigenaar & commando's ---------- */
+net.admins={};net.admin=false;net.annT=0;net.annInit=false;net.admMsg=false;
+const isAdm=uid=>!!(uid&&net.admins&&net.admins[uid]===true);
+const SKA={hout:'hout',houthakken:'hout',mijn:'mijn',mijnbouw:'mijn',vis:'vis',vissen:'vis',kook:'kook',koken:'kook',gev:'gev',gevecht:'gev',vechten:'gev',lev:'lev',leven:'lev',levenspunten:'lev',hp:'lev'};
+const PLACES={dorp:[15,18],bos:[14,6],mijn:[8,27],meer:[33,14],ratten:[24,26],kobolds:[43,23],orks:[43,31],handelaar:[19,17],bank:[9,18]};
+function nearWalk(x,y){for(let r=0;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(walk(x+dx,y+dy))return[x+dx,y+dy]}return null}
+function findItem(q){q=q.toLowerCase();if(IT[q])return q;const ids=Object.keys(IT);return ids.find(i=>IT[i].n.toLowerCase()===q)||ids.find(i=>IT[i].n.toLowerCase().startsWith(q))||ids.find(i=>IT[i].n.toLowerCase().includes(q))||null}
+function give(id,n){let inv=0,bk=0;for(let k=0;k<n;k++){if(!full()){S.inv.push(id);inv++}else{S.bank[id]=(S.bank[id]||0)+1;bk++}}return[inv,bk]}
+const CMDHELP=['::level <vaardigheid|alles> <1-99>','::xp <vaardigheid> <aantal>','::item <naam|alles> [aantal]','::munten <aantal>','::uitrusting  (beste bijl, houweel, zwaard en hengel)','::heal','::tp <dorp|bos|mijn|meer|ratten|kobolds|orks|handelaar|bank>  of  ::tp <x> <y>','::leeg  (rugzak leegmaken)','::bericht <tekst>  (mededeling voor alle spelers)'];
+const C='#f2c14e';
+function runCmd(line){const a=line.trim().split(/\s+/),cmd=(a.shift()||'').toLowerCase();
+ if(!net.admin){msg('Alleen de eigenaar kan commando\'s gebruiken.','#ff8a6a');return}
+ const num=(v,lo,hi)=>{const n=Math.floor(Number(v));return Number.isFinite(n)?clamp(n,lo,hi):null};
+ const done=()=>{dirty=true;save();uiInv();uiSk();uiCoins();cloudSave()};
+ switch(cmd){
+ case'help':case'hulp':msg('Commando\'s voor de eigenaar:',C);CMDHELP.forEach(h=>msg(h,C));return;
+ case'level':case'lvl':{const w=(a[0]||'').toLowerCase(),n=num(a[1],1,99);if(n===null){msg('Gebruik: ::level <vaardigheid|alles> <1-99>','#ff8a6a');return}
+  const ks=w==='alles'?Object.keys(SK):SKA[w]?[SKA[w]]:null;if(!ks){msg(`Onbekende vaardigheid: ${w}. Kies uit: hout, mijn, vis, kook, gev, lev of alles.`,'#ff8a6a');return}
+  for(const k of ks)S.xp[k]=XP[n];if(ks.includes('lev'))S.hp=n;done();msg(`${ks.map(k=>SK[k].n).join(', ')} staat nu op level ${n}.`,C);return}
+ case'xp':{const k=SKA[(a[0]||'').toLowerCase()],n=num(a[1],1,2e7);if(!k||n===null){msg('Gebruik: ::xp <vaardigheid> <aantal>','#ff8a6a');return}gain(k,n);done();msg(`+${n} xp in ${SK[k].n}.`,C);return}
+ case'item':case'items':{let cnt=1;if(a.length>1&&/^\d+$/.test(a[a.length-1]))cnt=num(a.pop(),1,1000);const q=a.join(' ').toLowerCase();
+  if(!q){msg('Gebruik: ::item <naam|alles> [aantal]','#ff8a6a');return}
+  if(q==='alles'){let t=[0,0];for(const id in IT){const r=give(id,cnt);t[0]+=r[0];t[1]+=r[1]}done();msg(`Je krijgt ${cnt}× elk item: ${t[0]} in je rugzak${t[1]?`, ${t[1]} in de bank`:''}.`,C);return}
+  const id=findItem(q);if(!id){msg(`Item niet gevonden: ${q}. Bestaande items: ${Object.values(IT).map(i=>i.n.toLowerCase()).join(', ')}.`,'#ff8a6a');return}
+  const r=give(id,cnt);done();msg(`${cnt}× ${IT[id].n}: ${r[0]} in je rugzak${r[1]?`, ${r[1]} in de bank`:''}.`,C);return}
+ case'munten':case'coins':case'geld':{const n=num(a[0],1,1e9);if(n===null){msg('Gebruik: ::munten <aantal>','#ff8a6a');return}S.coins=Math.min(1e9,S.coins+n);done();msg(`+${n.toLocaleString('nl-BE')} munten.`,C);return}
+ case'uitrusting':case'tools':S.eq={axe:3,pick:3,sword:3,rod:1};done();msg('Je hebt nu een stalen bijl, stalen houweel, stalen zwaard en een hengel.',C);return;
+ case'heal':S.hp=lv('lev');dirty=true;msg('Volledig genezen.',C);return;
+ case'leeg':S.inv=[];done();msg('Je rugzak is leeg.',C);return;
+ case'tp':{let t=null;if(a.length>=2){const x=num(a[0],0,W-1),y=num(a[1],0,H-1);if(x!==null&&y!==null)t=[x,y]}else t=PLACES[(a[0]||'').toLowerCase()]||null;
+  if(!t){msg(`Gebruik: ::tp <${Object.keys(PLACES).join('|')}> of ::tp <x> <y>`,'#ff8a6a');return}
+  const p=nearWalk(t[0],t[1]);if(!p){msg('Daar kun je niet staan.','#ff8a6a');return}stop();P.path=[];P.x=P.px=S.x=p[0];P.y=P.py=S.y=p[1];dirty=true;pushPres(true);msg(`Geteleporteerd naar ${p[0]}, ${p[1]}.`,C);return}
+ case'bericht':case'say':{const txt=a.join(' ').slice(0,120);if(!txt){msg('Gebruik: ::bericht <tekst>','#ff8a6a');return}
+  net.db.ref('announce').set({text:txt,by:net.uname,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>msg('Mededeling verstuurd naar alle spelers.',C)).catch(e=>msg('Versturen mislukt: '+fbErr(e),'#ff8a6a'));return}
+ default:msg(`Onbekend commando: ::${cmd}. Typ ::help voor de lijst.`,'#ff8a6a')}}
+function watchOwner(){
+ net.db.ref('admins').on('value',s=>{const v=s.val();net.admins=v&&typeof v==='object'?v:{};net.admin=isAdm(net.uid);
+  if(net.admin&&!net.admMsg){net.admMsg=true;msg('Je bent ingelogd als eigenaar. Typ ::help in de chat voor je commando\'s.',C)}uiOnline()},()=>{});
+ net.db.ref('announce').on('value',s=>{const v=s.val();const first=!net.annInit;net.annInit=true;if(!v||typeof v.text!=='string')return;const t=+v.t||0;if(t<=net.annT)return;net.annT=t;
+  if(first&&Date.now()-t>120000)return;const txt=v.text.replace(/[\u0000-\u001f\u007f-\u009f]/g,'').slice(0,120);banner(`Eigenaar: ${txt}`,7000);msg(`Mededeling van de eigenaar: ${txt}`,C)},()=>{})}
+
 $('#chat').addEventListener('submit',e=>{e.preventDefault();const i=$('#say'),t=i.value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').trim().slice(0,80);if(!t)return;
+ if(t.startsWith('::')){i.value='';msg(t,'#9fb8a8');runCmd(t.slice(2));return}
  P.say=t;P.sayT=Date.now();msg(`Jij: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg('(Niemand hoort je: je bent niet verbonden.)')});
 function applySave(d){S=Object.assign(fresh(),d);S.inv=(Array.isArray(S.inv)?S.inv:[]).filter(i=>IT[i]).slice(0,24);for(const k in SK)S.xp[k]=Math.max(0,+(S.xp&&S.xp[k])||0);
  S.eq=Object.assign(fresh().eq,S.eq);S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
@@ -507,7 +549,7 @@ async function startSession(u){if(net.starting||net.ready)return;net.starting=tr
 function connectWorld(){net.pref=net.db.ref('online/'+net.uid);
  net.db.ref('.info/connected').on('value',c=>{net.on=c.val()===true;
   if(net.on){net.pref.onDisconnect().remove().then(()=>{net.last='';pushPres(true)}).catch(()=>{})}uiOnline()});
- net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()})}
+ net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()});watchOwner()}
 
 /* ---------- Login screen ---------- */
 let mode='in';
