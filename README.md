@@ -65,6 +65,35 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 - **Voortgang:** wordt elke 10 seconden opgeslagen onder `saves/<speler>`, en ook bij het sluiten van het tabblad.
 - **Multiplayer:** iedere speler schrijft zijn positie naar `online/<speler>`. Bij het afsluiten verdwijnt die automatisch.
 
+## Tutorial Island
+
+Nieuwe spelers beginnen op Tutorial Island en kunnen daar niet weg (geen teleport, geen pad) tot ze bij Guide Gert alle stappen hebben gedaan:
+boom hakken, vuur maken, vissen, koken, koper en tin mijnen, een bronze bar smelten, een item smeden, een rat doden, de botten begraven.
+Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Eikendal gebracht. Bestaande accounts slaan de tutorial over.
+
+## Smithing en uitrusting
+
+- **Smelten:** tik op een furnace (in de Smithy en op Tutorial Island). Bronze = 1 copper + 1 tin; iron, mithril, adamantite, runite en dragon ore geven elk 1 bar.
+- **Smeden:** tik op een anvil met een hammer in je rugzak. Per metaal: sword (1 bar), boots (1), full helm (2), kiteshield (2), platelegs (3), platebody (5).
+- **Metalen** van zwak naar sterk: bronze, iron, mithril, adamant, rune, dragon. Smithing-level: 1 / 15 / 30 / 50 / 70 / 85. Dragen vraagt Combat 1 / 5 / 20 / 30 / 40 / 60.
+- **Ertsen:** copper en tin in de mijn; iron, mithril, adamantite en runite in de grot; dragon ore alleen in de drakengrot achteraan (Cave dragon, level 62).
+- **Gear-tab:** tik op harnas in je rugzak om het aan te trekken, tik op een vak om het uit te doen. Bij de bank: *Deposit worn items*.
+
+## Quests
+
+| Quest | NPC | Opdracht | Beloning |
+|---|---|---|---|
+| Rat Catcher | Shopkeeper | 10 giant rats doden | 300 munten, 600 Combat xp, Iron sword |
+| Lumber for Lars | Lumberjack Lars | 10 oak logs | 250 munten, 1.200 Woodcutting xp, 600 Firemaking xp, Iron axe |
+| Fisher's Feast | Fisher Fenna | 5 gekookte trout | 300 munten, 1.500 Fishing xp, 1.000 Cooking xp |
+| Goblin Runes | Wizard Wim | 8 cave goblins doden | 2.000 Magic xp, runen |
+| Rest in Peace | Brother Ansel (Chapel) | 8 big bones | 500 munten, 4.000 Prayer xp |
+| The Smith's Apprentice | Smith Sjef | 1 iron platebody | 3.000 Smithing xp, 1.500 Mining xp, 5 mithril bars |
+| Troll Trouble | Guard Gwen (bij de mijn) | 3 cave trolls doden | 1.500 munten, 6.000 Combat xp, 2.500 Hitpoints xp, Rune full helm |
+| Dragon Slayer | Guard Gwen (na Troll Trouble) | de Cave dragon doden | 5.000 munten, 15.000 Combat xp, 6.000 Hitpoints xp, Dragon sword |
+
+De quests staan bovenaan `index.html` in `QUESTS` en zijn makkelijk aan te passen.
+
 ## De wereld
 
 - **Wereldkaart:** klik op de wereldbol rechtsboven (of druk op `M`). Tik op de kaart om ergens heen te lopen.
@@ -118,9 +147,11 @@ De eigenaar typt commando's in de chat:
 | `::coins <amount>` | Geeft munten |
 | `::gear` | Geeft de beste bijl, houweel, zwaard en een hengel |
 | `::heal` | Volledig genezen |
-| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls) |
+| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island) |
 | `::empty` | Maakt je rugzak leeg |
 | `::runes <amount>` | Geeft van elke rune dat aantal |
+| `::armour <metal>` | Geeft een volledige set (bronze t/m dragon) |
+| `::skiptut` | Slaat Tutorial Island over |
 | `::announce <text>` | Mededeling voor alle spelers |
 
 Skills: wc, mining, fishing, cooking, combat, hp. De oude Nederlandse namen werken ook nog.
