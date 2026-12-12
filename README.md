@@ -86,17 +86,19 @@ De eigenaar typt commando's in de chat:
 | Commando | Wat het doet |
 |---|---|
 | `::help` | Toont alle commando's |
-| `::level <vaardigheid\|alles> <1-99>` | Zet een level |
-| `::xp <vaardigheid> <aantal>` | Geeft xp |
-| `::item <naam\|alles> [aantal]` | Geeft items (wat niet past, gaat naar de bank) |
-| `::munten <aantal>` | Geeft munten |
-| `::uitrusting` | Geeft de beste bijl, houweel, zwaard en een hengel |
+| `::level <skill\|all> <1-99>` | Zet een level |
+| `::xp <skill> <amount>` | Geeft xp |
+| `::item <name\|all> [amount]` | Geeft items (wat niet past, gaat naar de bank) |
+| `::coins <amount>` | Geeft munten |
+| `::gear` | Geeft de beste bijl, houweel, zwaard en een hengel |
 | `::heal` | Volledig genezen |
-| `::tp <plek>` of `::tp <x> <y>` | Teleporteren (dorp, bos, mijn, meer, ratten, kobolds, orks, handelaar, bank) |
-| `::leeg` | Maakt je rugzak leeg |
-| `::bericht <tekst>` | Mededeling voor alle spelers |
+| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank) |
+| `::empty` | Maakt je rugzak leeg |
+| `::announce <text>` | Mededeling voor alle spelers |
 
-Vaardigheden: hout, mijn, vis, kook, gev, lev.
+Skills: wc, mining, fishing, cooking, combat, hp. De oude Nederlandse namen werken ook nog.
+
+Het spel zelf is in het Engels.
 
 ## Bekende beperkingen
 

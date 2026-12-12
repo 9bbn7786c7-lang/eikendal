@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Eikendal</title>
-<meta name="description" content="Eikendal: een kleine online RPG in je browser. Hak bomen, mijn erts, vis, kook en vecht samen met vrienden.">
+<meta name="description" content="Eikendal: a small online RPG in your browser. Chop trees, mine ore, fish, cook and fight together with friends.">
 <script>
-/* ===== Plak hier je eigen firebaseConfig (Firebase > Projectinstellingen > Jouw apps) ===== */
+/* ===== Firebase config (Firebase > Project settings > Your apps) ===== */
 window.EIKENDAL_CONFIG={
   apiKey: "AIzaSyDdgOHFbhSFmo0Zj17HL-yojjqEQ1UYC04",
   authDomain: "eikendal-422b8.firebaseapp.com",
@@ -91,13 +91,13 @@ nav button{padding:6px 4px;font-size:13px}#onc{color:var(--acc)}
 #log p{margin:1px 0}
 </style>
 <aside>
-<nav role="tablist"><button data-tab="inv" aria-selected="true">Rugzak</button><button data-tab="sk" aria-selected="false">Levels</button><button data-tab="eq" aria-selected="false">Spullen</button><button data-tab="on" aria-selected="false">Online <span id="onc"></span></button></nav>
-<section class="tab" id="t-inv"><div id="inv"></div><div id="invbar"><span>Tik op eten om te eten.</span><button id="dropbtn" aria-pressed="false">Weggooien</button></div></section>
+<nav role="tablist"><button data-tab="inv" aria-selected="true">Inventory</button><button data-tab="sk" aria-selected="false">Skills</button><button data-tab="eq" aria-selected="false">Gear</button><button data-tab="on" aria-selected="false">Online <span id="onc"></span></button></nav>
+<section class="tab" id="t-inv"><div id="inv"></div><div id="invbar"><span>Tap food to eat it.</span><button id="dropbtn" aria-pressed="false">Drop</button></div></section>
 <section class="tab" id="t-sk" hidden></section>
 <section class="tab" id="t-eq" hidden></section>
 <section class="tab" id="t-on" hidden></section>
 <div id="log" aria-live="polite"></div>
-<form id="chat" autocomplete="off"><input id="say" maxlength="80" placeholder="Zeg iets tegen andere spelers…" aria-label="Chatbericht"><button>Zeg</button></form>
+<form id="chat" autocomplete="off"><input id="say" maxlength="80" placeholder="Say something to other players…" aria-label="Chat message"><button>Say</button></form>
 </aside>
 </main>
 
@@ -129,14 +129,14 @@ nav button{padding:6px 4px;font-size:13px}#onc{color:var(--acc)}
 #lnote{font-size:13px;color:var(--mut);margin:12px 0 0}
 </style>
 <div id="login"><form id="lf" novalidate>
-<h2>Eik<span>en</span>dal</h2><p>Een online wereld vol bomen, rotsen, vissen en monsters.</p>
-<div class="lt" role="tablist"><button type="button" data-m="in" aria-selected="true">Inloggen</button><button type="button" data-m="up" aria-selected="false">Account maken</button></div>
-<label>Gebruikersnaam<input id="lu" autocomplete="username" maxlength="16" autocapitalize="off" spellcheck="false"></label>
-<label>Wachtwoord<input id="lp" type="password" autocomplete="current-password"></label>
-<label id="l2w" hidden>Herhaal wachtwoord<input id="lp2" type="password" autocomplete="new-password"></label>
+<h2>Eik<span>en</span>dal</h2><p>An online world full of trees, rocks, fish and monsters.</p>
+<div class="lt" role="tablist"><button type="button" data-m="in" aria-selected="true">Log in</button><button type="button" data-m="up" aria-selected="false">Create account</button></div>
+<label>Username<input id="lu" autocomplete="username" maxlength="16" autocapitalize="off" spellcheck="false"></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password"></label>
+<label id="l2w" hidden>Repeat password<input id="lp2" type="password" autocomplete="new-password"></label>
 <p id="lerr" role="alert"></p>
-<button id="lgo">Inloggen</button>
-<p id="lnote">Bezig met laden…</p>
+<button id="lgo">Log in</button>
+<p id="lnote">Loading…</p>
 </form></div>
 <style>
 #cmenu{position:fixed;z-index:8;min-width:190px;max-width:min(320px,94vw);background:#0d1d15;border:2px solid #5b4a2a;border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -185,15 +185,15 @@ const R=mul(20261212);
 /* ---------- XP ---------- */
 const XP=[0,0];{let p=0;for(let l=1;l<99;l++){p+=Math.floor(l+300*Math.pow(2,l/7));XP[l+1]=Math.floor(p/4)}}
 const lvOf=x=>{let l=1;while(l<99&&x>=XP[l+1])l++;return l};
-const SK={hout:{n:'Houthakken',c:'#7cb342'},mijn:{n:'Mijnbouw',c:'#b8a58f'},vis:{n:'Vissen',c:'#4fa3d9'},kook:{n:'Koken',c:'#e0703a'},gev:{n:'Gevecht',c:'#e0503a'},lev:{n:'Levenspunten',c:'#f2c14e'}};
+const SK={hout:{n:'Woodcutting',c:'#7cb342'},mijn:{n:'Mining',c:'#b8a58f'},vis:{n:'Fishing',c:'#4fa3d9'},kook:{n:'Cooking',c:'#e0703a'},gev:{n:'Combat',c:'#e0503a'},lev:{n:'Hitpoints',c:'#f2c14e'}};
 
 /* ---------- Items ---------- */
 const IT={
- log:{n:'Houtblok',c:'#8a5a2b',v:4},oaklog:{n:'Eikenblok',c:'#a46f36',v:10},willowlog:{n:'Wilgenblok',c:'#7b8a3a',v:25},
- copper:{n:'Kopererts',c:'#d9813f',v:5,ore:1},iron:{n:'IJzererts',c:'#a35a44',v:15,ore:1},gold:{n:'Gouderts',c:'#f2c83c',v:40,ore:1},
- rshrimp:{n:'Rauwe garnalen',c:'#e9a7a2',v:3,fish:1,raw:'shrimp',req:1,xp:30},rtrout:{n:'Rauwe forel',c:'#9fb6cc',v:8,fish:1,raw:'trout',req:15,xp:70},
- shrimp:{n:'Garnalen',c:'#e2603e',v:6,fish:1,heal:3},trout:{n:'Forel',c:'#c98a45',v:15,fish:1,heal:7},
- burnt:{n:'Aangebrande vis',c:'#3b2b24',v:0,fish:1},bones:{n:'Botten',c:'#ece5d2',v:1},bread:{n:'Brood',c:'#d49a52',v:2,heal:4}
+ log:{n:'Logs',c:'#8a5a2b',v:4},oaklog:{n:'Oak logs',c:'#a46f36',v:10},willowlog:{n:'Willow logs',c:'#7b8a3a',v:25},
+ copper:{n:'Copper ore',c:'#d9813f',v:5,ore:1},iron:{n:'Iron ore',c:'#a35a44',v:15,ore:1},gold:{n:'Gold ore',c:'#f2c83c',v:40,ore:1},
+ rshrimp:{n:'Raw shrimps',c:'#e9a7a2',v:3,fish:1,raw:'shrimp',req:1,xp:30},rtrout:{n:'Raw trout',c:'#9fb6cc',v:8,fish:1,raw:'trout',req:15,xp:70},
+ shrimp:{n:'Shrimps',c:'#e2603e',v:6,fish:1,heal:3},trout:{n:'Trout',c:'#c98a45',v:15,fish:1,heal:7},
+ burnt:{n:'Burnt fish',c:'#3b2b24',v:0,fish:1},bones:{n:'Bones',c:'#ece5d2',v:1},bread:{n:'Bread',c:'#d49a52',v:2,heal:4}
 };
 function ico(id){const c=IT[id].c;
  if(id.endsWith('log'))return`<svg viewBox="0 0 32 32"><rect x="3" y="10" width="23" height="12" rx="6" fill="${c}"/><path d="M7 14h13M9 18h11" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/><ellipse cx="25" cy="16" rx="4.5" ry="6" fill="#e6c48c"/><ellipse cx="25" cy="16" rx="2" ry="3" fill="none" stroke="#a87e48"/></svg>`;
@@ -205,30 +205,30 @@ function ico(id){const c=IT[id].c;
 
 /* ---------- Resources, monsters, shop ---------- */
 const RES={
- tree:{n:'Boom',sk:'hout',req:1,xp:25,it:'log',dep:.35,resp:8,tool:'axe',v:'Hakken'},
- oak:{n:'Eik',sk:'hout',req:15,xp:38,it:'oaklog',dep:.16,resp:14,tool:'axe',v:'Hakken'},
- willow:{n:'Wilg',sk:'hout',req:30,xp:68,it:'willowlog',dep:.11,resp:18,tool:'axe',v:'Hakken'},
- copper:{n:'Koperrots',sk:'mijn',req:1,xp:18,it:'copper',dep:1,resp:5,tool:'pick',v:'Mijnen'},
- iron:{n:'IJzerrots',sk:'mijn',req:15,xp:35,it:'iron',dep:1,resp:9,tool:'pick',v:'Mijnen'},
- gold:{n:'Goudrots',sk:'mijn',req:30,xp:65,it:'gold',dep:1,resp:28,tool:'pick',v:'Mijnen'},
- shrimpspot:{n:'Visplek (garnalen)',sk:'vis',req:1,xp:10,it:'rshrimp',dep:0,tool:'net',v:'Vissen'},
- troutspot:{n:'Visplek (forel)',sk:'vis',req:20,xp:50,it:'rtrout',dep:0,tool:'rod',v:'Vissen'}
+ tree:{n:'Tree',sk:'hout',req:1,xp:25,it:'log',dep:.35,resp:8,tool:'axe',v:'Chop down'},
+ oak:{n:'Oak tree',sk:'hout',req:15,xp:38,it:'oaklog',dep:.16,resp:14,tool:'axe',v:'Chop down'},
+ willow:{n:'Willow tree',sk:'hout',req:30,xp:68,it:'willowlog',dep:.11,resp:18,tool:'axe',v:'Chop down'},
+ copper:{n:'Copper rock',sk:'mijn',req:1,xp:18,it:'copper',dep:1,resp:5,tool:'pick',v:'Mine'},
+ iron:{n:'Iron rock',sk:'mijn',req:15,xp:35,it:'iron',dep:1,resp:9,tool:'pick',v:'Mine'},
+ gold:{n:'Gold rock',sk:'mijn',req:30,xp:65,it:'gold',dep:1,resp:28,tool:'pick',v:'Mine'},
+ shrimpspot:{n:'Fishing spot (shrimps)',sk:'vis',req:1,xp:10,it:'rshrimp',dep:0,tool:'net',v:'Fish at'},
+ troutspot:{n:'Fishing spot (trout)',sk:'vis',req:20,xp:50,it:'rtrout',dep:0,tool:'rod',v:'Fish at'}
 };
 const MON={
- rat:{n:'Reuzenrat',lvl:2,hp:5,atk:1,def:1,max:1,spd:2,resp:10,drop:[[1,'coins',1,6],[.6,'bones']]},
+ rat:{n:'Giant rat',lvl:2,hp:5,atk:1,def:1,max:1,spd:2,resp:10,drop:[[1,'coins',1,6],[.6,'bones']]},
  kobold:{n:'Kobold',lvl:12,hp:18,atk:12,def:10,max:3,spd:1.8,resp:15,drop:[[1,'coins',6,24],[.25,'iron'],[.6,'bones']]},
- ork:{n:'Bergork',lvl:28,hp:40,atk:28,def:24,max:6,spd:2,resp:22,drop:[[1,'coins',25,70],[.2,'gold'],[.25,'rtrout'],[.7,'bones']]}
+ ork:{n:'Mountain orc',lvl:28,hp:40,atk:28,def:24,max:6,spd:2,resp:22,drop:[[1,'coins',25,70],[.2,'gold'],[.25,'rtrout'],[.7,'bones']]}
 };
 const SHOP=[
- {k:'axe',t:2,n:'IJzeren bijl',p:150,s:'hout',l:10,d:'Sneller hakken'},
- {k:'axe',t:3,n:'Stalen bijl',p:800,s:'hout',l:25,d:'Nog sneller hakken'},
- {k:'pick',t:2,n:'IJzeren houweel',p:150,s:'mijn',l:10,d:'Sneller mijnen'},
- {k:'pick',t:3,n:'Stalen houweel',p:800,s:'mijn',l:25,d:'Nog sneller mijnen'},
- {k:'sword',t:2,n:'IJzeren zwaard',p:200,s:'gev',l:10,d:'Hogere schade'},
- {k:'sword',t:3,n:'Stalen zwaard',p:900,s:'gev',l:25,d:'Nog hogere schade'},
- {k:'rod',t:1,n:'Hengel',p:60,s:'vis',l:1,d:'Nodig voor forel'}
+ {k:'axe',t:2,n:'Iron axe',p:150,s:'hout',l:10,d:'Chops faster'},
+ {k:'axe',t:3,n:'Steel axe',p:800,s:'hout',l:25,d:'Chops even faster'},
+ {k:'pick',t:2,n:'Iron pickaxe',p:150,s:'mijn',l:10,d:'Mines faster'},
+ {k:'pick',t:3,n:'Steel pickaxe',p:800,s:'mijn',l:25,d:'Mines even faster'},
+ {k:'sword',t:2,n:'Iron sword',p:200,s:'gev',l:10,d:'Hits harder'},
+ {k:'sword',t:3,n:'Steel sword',p:900,s:'gev',l:25,d:'Hits even harder'},
+ {k:'rod',t:1,n:'Fishing rod',p:60,s:'vis',l:1,d:'Needed for trout'}
 ];
-const TIER=['','Bronzen','IJzeren','Stalen'];
+const TIER=['','Bronze','Iron','Steel'];
 
 /* ---------- Map ---------- */
 const map=new Uint8Array(W*H),vr=new Uint8Array(W*H);
@@ -274,9 +274,9 @@ const logA=[];
 function msg(t,c){logA.push([t,c]);if(logA.length>40)logA.shift();const L=$('#log');L.replaceChildren(...logA.map(([t,c])=>{const p=document.createElement('p');p.textContent=t;if(c)p.style.color=c;return p}));L.scrollTop=1e9}
 let lvT;
 function banner(t,ms){const e=$('#lvl');e.textContent=t;e.classList.add('on');clearTimeout(lvT);lvT=setTimeout(()=>e.classList.remove('on'),ms||2600)}
-function gain(k,a){const o=lv(k);S.xp[k]=Math.min(XP[99]*1.2,S.xp[k]+a);const n=lv(k);dirty=true;if(n>o){if(k==='lev')S.hp+=n-o;banner(`${SK[k].n}: level ${n}!`);msg(`Gefeliciteerd! Je ${SK[k].n.toLowerCase()}-level is nu ${n}.`,'#f2c14e')}uiSk()}
+function gain(k,a){const o=lv(k);S.xp[k]=Math.min(XP[99]*1.2,S.xp[k]+a);const n=lv(k);dirty=true;if(n>o){if(k==='lev')S.hp+=n-o;banner(`${SK[k].n}: level ${n}!`);msg(`Congratulations! Your ${SK[k].n} level is now ${n}.`,'#f2c14e')}uiSk()}
 const full=()=>S.inv.length>=24;
-function add(id){if(id==='coins')return;if(full()){msg('Je rugzak is vol.','#ff8a6a');return false}S.inv.push(id);dirty=true;uiInv();return true}
+function add(id){if(id==='coins')return;if(full()){msg('Your inventory is full.','#ff8a6a');return false}S.inv.push(id);dirty=true;uiInv();return true}
 const floats=[];
 const fl=(x,y,t,c)=>floats.push({x,y,t,c,a:0});
 const splat=(x,y,d,me)=>floats.push({x,y,d,me,a:0,sp:1});
@@ -294,16 +294,16 @@ const stop=()=>{P.act=null};
 let cam={x:0,y:0},ts=36,vw=1,vh=1,dpr=1;
 function tap(tx,ty){if(!inb(tx,ty))return;
  const m=mons.find(m=>!m.dead&&((m.x===tx&&m.y===ty)||(Math.round(m.px)===tx&&Math.round(m.py)===ty)));
- if(m){if(!goTo(adjG(m.x,m.y))){msg('Daar kun je niet bij.');return}m.f=true;P.act={t:'fight',m,rp:0};P.at=.3;return}
+ if(m){if(!goTo(adjG(m.x,m.y))){msg("You can't reach that.");return}m.f=true;P.act={t:'fight',m,rp:0};P.at=.3;return}
  if(tx===NPC.x&&ty===NPC.y){if(goTo(adjG(tx,ty)))P.act={t:'open',w:'shop',o:NPC};return}
  const o=og[I(tx,ty)];
  if(o){const r=RES[o.k];
-  if(r){if(o.dep){msg(`Deze ${r.n.toLowerCase()} is leeg. Wacht even.`);return}
-   if(lv(r.sk)<r.req){msg(`Je hebt ${SK[r.sk].n} level ${r.req} nodig.`,'#ff8a6a');return}
-   if(r.tool==='rod'&&!S.eq.rod){msg('Je hebt een hengel nodig. De handelaar verkoopt er een.','#ff8a6a');return}
-   if(full()){msg('Je rugzak is vol.','#ff8a6a');return}
-   if(!goTo(adjG(tx,ty))){msg('Daar kun je niet bij.');return}P.act={t:'res',o,tm:0};return}
-  if(o.k==='fire'){if(!S.inv.some(i=>IT[i].raw)){msg('Je hebt geen rauwe vis om te koken.');return}if(goTo(adjG(tx,ty)))P.act={t:'cook',o,tm:0};return}
+  if(r){if(o.dep){msg(`This ${r.n.toLowerCase()} is depleted. Wait a moment.`);return}
+   if(lv(r.sk)<r.req){msg(`You need ${SK[r.sk].n} level ${r.req}.`,'#ff8a6a');return}
+   if(r.tool==='rod'&&!S.eq.rod){msg('You need a fishing rod. The shopkeeper sells one.','#ff8a6a');return}
+   if(full()){msg('Your inventory is full.','#ff8a6a');return}
+   if(!goTo(adjG(tx,ty))){msg("You can't reach that.");return}P.act={t:'res',o,tm:0};return}
+  if(o.k==='fire'){if(!S.inv.some(i=>IT[i].raw)){msg('You have no raw fish to cook.');return}if(goTo(adjG(tx,ty)))P.act={t:'cook',o,tm:0};return}
   if(o.k==='chest'){if(goTo(adjG(tx,ty)))P.act={t:'open',w:'bank',o};return}
  }
  if(walk(tx,ty)){stop();if(goTo((x,y)=>x===tx&&y===ty))P.mk={x:tx,y:ty,a:0}}
@@ -314,20 +314,20 @@ function hitM(m){const d=MON[m.k],L=lv('gev');
  const acc=clamp(.55+(L+S.eq.sword*4-d.def)*.025,.12,.95),mx=1+Math.floor(L/5)+(S.eq.sword-1)*2;
  let dmg=Math.random()<acc?1+Math.floor(Math.random()*mx):0;dmg=Math.min(dmg,m.hp);m.hp-=dmg;splat(m.px,m.py,dmg);
  if(dmg){gain('gev',dmg*4);gain('lev',Math.round(dmg*1.33))}m.f=true;
- if(m.hp<=0){m.dead=1;m.rt=d.resp;m.f=false;stop();msg(`Je hebt de ${d.n.toLowerCase()} verslagen.`,'#cfe8b0');
-  for(const[c,it,a,b]of d.drop)if(Math.random()<c){if(it==='coins'){const n=a+Math.floor(Math.random()*(b-a+1));S.coins+=n;fl(m.px,m.py-.4,`+${n} munten`,'#f2c14e');uiCoins()}else if(add(it))msg(`Buit: ${IT[it].n}.`)}}}
+ if(m.hp<=0){m.dead=1;m.rt=d.resp;m.f=false;stop();msg(`You defeated the ${d.n.toLowerCase()}.`,'#cfe8b0');
+  for(const[c,it,a,b]of d.drop)if(Math.random()<c){if(it==='coins'){const n=a+Math.floor(Math.random()*(b-a+1));S.coins+=n;fl(m.px,m.py-.4,`+${n} coins`,'#f2c14e');uiCoins()}else if(add(it))msg(`Loot: ${IT[it].n}.`)}}}
 function hitP(m){const d=MON[m.k];const acc=clamp(.45+(d.atk-lv('gev')*.9)*.025,.06,.9);
  const dmg=Math.random()<acc?1+Math.floor(Math.random()*d.max):0;S.hp-=dmg;splat(P.px,P.py,dmg,1);dirty=true;
- if(S.hp<=0){const lost=Math.floor(S.coins*.1);S.coins-=lost;msg(`Je bent gestorven! Je verliest ${lost} munten en wordt wakker in het dorp.`,'#ff8a6a');
+ if(S.hp<=0){const lost=Math.floor(S.coins*.1);S.coins-=lost;msg(`Oh dear, you are dead! You lose ${lost} coins and wake up in town.`,'#ff8a6a');
   S.hp=lv('lev');P.x=P.px=15;P.y=P.py=18;P.path=[];stop();for(const o of mons)o.f=false;uiCoins()}}
-function gather(o){const r=RES[o.k],L=lv(r.sk);if(full()){msg('Je rugzak is vol.','#ff8a6a');stop();return}
+function gather(o){const r=RES[o.k],L=lv(r.sk);if(full()){msg('Your inventory is full.','#ff8a6a');stop();return}
  const tb=r.tool==='axe'?(S.eq.axe-1)*.13:r.tool==='pick'?(S.eq.pick-1)*.13:0;
  if(Math.random()<clamp(.3+(L-r.req)*.015+tb,.15,.92)){add(r.it);gain(r.sk,r.xp);fl(o.x,o.y-.3,`+${r.xp} xp`,SK[r.sk].c);
   if(r.dep&&Math.random()<r.dep){o.dep=r.resp;o.mine=true;stop()}}}
-function cook(){const i=S.inv.findIndex(i=>IT[i].raw);if(i<0){msg('Alles is gekookt.');stop();return}
- const it=IT[S.inv[i]],L=lv('kook');if(L<it.req){msg(`Je hebt Koken level ${it.req} nodig voor ${it.n.toLowerCase()}.`,'#ff8a6a');stop();return}
+function cook(){const i=S.inv.findIndex(i=>IT[i].raw);if(i<0){msg('Everything is cooked.');stop();return}
+ const it=IT[S.inv[i]],L=lv('kook');if(L<it.req){msg(`You need Cooking level ${it.req} for ${it.n.toLowerCase()}.`,'#ff8a6a');stop();return}
  const burn=clamp(.45-(L-it.req)*.03,0,.45);
- if(Math.random()<burn){S.inv[i]='burnt';msg('Oeps, je laat de vis aanbranden.')}else{S.inv[i]=it.raw;gain('kook',it.xp);fl(P.px,P.py-.5,`+${it.xp} xp`,SK.kook.c)}
+ if(Math.random()<burn){S.inv[i]='burnt';msg('Oops, you burn the fish.')}else{S.inv[i]=it.raw;gain('kook',it.xp);fl(P.px,P.py-.5,`+${it.xp} xp`,SK.kook.c)}
  dirty=true;uiInv()}
 
 let time=0;
@@ -338,7 +338,7 @@ function upd(dt){time+=dt;P.acting=false;
  if(a&&a.t==='follow')followTick(a,dt);
  else if(a&&!P.path.length){
   if(a.t==='fight'){const m=a.m;if(m.dead)stop();
-   else if(!isAdj(P.x,P.y,m.x,m.y)){a.rp-=dt;if(a.rp<=0){a.rp=.35;if(!goTo(adjG(m.x,m.y))){msg('Je kunt het monster niet bereiken.');stop()}}}
+   else if(!isAdj(P.x,P.y,m.x,m.y)){a.rp-=dt;if(a.rp<=0){a.rp=.35;if(!goTo(adjG(m.x,m.y))){msg("You can't reach the monster.");stop()}}}
    else{P.face=Math.sign(m.x-P.x)||P.face;P.acting=true;P.at-=dt;if(P.at<=0){P.at=1.5;hitM(m)}}}
   else if(a.o&&!isAdj(P.x,P.y,a.o.x,a.o.y))stop();
   else if(a.t==='res'){if(a.o.dep)stop();else{P.face=Math.sign(a.o.x-P.x)||P.face;P.acting=true;a.tm+=dt;if(a.tm>=1.7){a.tm=0;gather(a.o)}}}
@@ -445,7 +445,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const s=ts,tw=vw/s,th=vh/s;
   if(m.k==='rat')rat(cx,by,m.face,m);else if(m.k==='kobold')person(cx,by,{sc:.82,body:'#b86a34',skin:'#d98c4f',leg:'#6a3a1a',f:m.face,tool:'spear',ears:1,eye:'#ffe14a',walk:m.px!==m.x||m.py!==m.y?time:0,belt:'#5a3a1a'});
   else person(cx,by,{sc:1.18,body:'#4e5f2e',skin:'#7d9a4a',leg:'#3a2a1a',f:m.face,tool:'club',tusk:1,belt:'#2e2010',walk:m.px!==m.x||m.py!==m.y?time:0});
   if(m.f||m.hp<MON[m.k].hp)hpbar(cx,by-s*(m.k==='ork'?1.25:m.k==='rat'?.5:.95),m.hp,MON[m.k].hp)}]);
- L.push([NPC.y+.5,()=>{const cx=X(NPC.x)+s/2,by=Y(NPC.y)+s*.92;person(cx,by,{body:'#6d3f9a',hair:'#2e2350',hat:1,f:1,belt:'#e0ae3e'});label('Handelaar',cx,by-s*1.08)}]);
+ L.push([NPC.y+.5,()=>{const cx=X(NPC.x)+s/2,by=Y(NPC.y)+s*.92;person(cx,by,{body:'#6d3f9a',hair:'#2e2350',hat:1,f:1,belt:'#e0ae3e'});label('Shopkeeper',cx,by-s*1.08)}]);
  L.push([P.py+.5,()=>{const cx=X(P.px)+s/2,by=Y(P.py)+s*.92,a=P.act;let tool=null;
   if(P.acting&&a){if(a.t==='fight')tool='sword';else if(a.t==='res'){const r=RES[a.o.k];tool=r.tool==='net'||r.tool==='rod'?'rod':r.tool}}
   if(Date.now()-P.sayT<7000)TOP.push(()=>bubble(P.say,cx,by-s*1.12));
@@ -471,7 +471,7 @@ const net={auth:null,db:null,pref:null,pendingName:'',starting:false,uid:null,un
 const ACTS=['','hout','mijn','vis','kook','gev'];
 const totalLv=()=>Object.keys(SK).reduce((a,k)=>a+lv(k),0);
 const combatLv=()=>Math.floor((lv('gev')*1.3+lv('lev'))/2.3);
-const pname=e=>e.q.n||'Speler';
+const pname=e=>e.q.n||'Player';
 const colorFor=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return`hsl(${h%360},62%,48%)`};
 function myAct(){const a=P.act;if(!a||!P.acting)return'';if(a.t==='fight')return'gev';if(a.t==='cook')return'kook';if(a.t==='res')return RES[a.o.k].sk;return''}
 function pushPres(force){if(!net.pref||!net.on)return;
@@ -486,26 +486,26 @@ function readQ(r){r=r||{};return{n:typeof r.n==='string'?r.n.replace(/[^A-Za-z0-
 function onSync(snap){const st=snap.val()||{},seen=new Set();
  for(const key in st){if(key===net.uid)continue;const q=readQ(st[key]);if(!q.has)continue;seen.add(key);
   let e=net.peers.get(key);
-  if(!e){e={key,rx:q.x,ry:q.y,mv:false,sayT:q.st,sayAt:0,q};net.peers.set(key,e);if(net.started)msg(`${q.n||'Een speler'} is de wereld binnengekomen.`,'#9fd3ff')}
+  if(!e){e={key,rx:q.x,ry:q.y,mv:false,sayT:q.st,sayAt:0,q};net.peers.set(key,e);if(net.started)msg(`${q.n||'A player'} has entered the world.`,'#9fd3ff')}
   e.q=q;
   if(q.say&&q.st!==e.sayT){e.sayT=q.st;e.sayAt=Date.now();msg(`${pname(e)}: ${q.say}`,'#fff3c8')}
   for(const i of q.dep){const o=objs[i];if(o&&!o.dep&&RES[o.k]){o.dep=RES[o.k].resp;o.mine=false}}}
- for(const[k,e]of net.peers)if(!seen.has(k)){msg(`${pname(e)} heeft de wereld verlaten.`,'#9fd3ff');net.peers.delete(k)}
+ for(const[k,e]of net.peers)if(!seen.has(k)){msg(`${pname(e)} has left the world.`,'#9fd3ff');net.peers.delete(k)}
  net.started=true;uiOnline()}
 function updPeers(dt){for(const e of net.peers.values()){const dx=e.q.x-e.rx,dy=e.q.y-e.ry,d=Math.hypot(dx,dy);if(d>4){e.rx=e.q.x;e.ry=e.q.y;e.mv=false;continue}
  const sp=4.6*dt;e.mv=d>.01;if(d<=sp){e.rx=e.q.x;e.ry=e.q.y}else{e.rx+=dx/d*sp;e.ry+=dy/d*sp}}
  net.pt+=dt;if(net.pt>.1){net.pt=0;pushPres()}}
-const DO={hout:'aan het houthakken',mijn:'aan het mijnen',vis:'aan het vissen',kook:'aan het koken',gev:'aan het vechten','':'aan het rondlopen'};
+const DO={hout:'woodcutting',mijn:'mining',vis:'fishing',kook:'cooking',gev:'fighting','':'walking around'};
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 function uiOnline(){const n=net.peers.size;$('#onc').textContent=net.on?String(n+1):'';
- const pill=$('#onp');pill.hidden=!net.ready;pill.textContent=net.on?`${n+1} online`:'Verbinden…';
- const row=(c,nm,tl,cb,sub)=>{const d=el('div','pl'),i=el('i'),m=el('div',null,nm),b=el('b','tl',String(tl));i.style.background=c;m.append(el('small',null,`Gevechtslevel ${cb} · ${sub}`));b.title='Totaal level';d.append(i,m,b);return d};
+ const pill=$('#onp');pill.hidden=!net.ready;pill.textContent=net.on?`${n+1} online`:'Connecting…';
+ const row=(c,nm,tl,cb,sub)=>{const d=el('div','pl'),i=el('i'),m=el('div',null,nm),b=el('b','tl',String(tl));i.style.background=c;m.append(el('small',null,`Combat level ${cb} · ${sub}`));b.title='Total level';d.append(i,m,b);return d};
  const kids=[];
- if(net.ready){kids.push(row(P.col,`${net.uname} (jij${net.admin?', eigenaar':''})`,totalLv(),combatLv(),DO[myAct()]));for(const e of net.peers.values())kids.push(row(e.q.c,isAdm(e.key)?`♛ ${pname(e)} (eigenaar)`:pname(e),e.q.tl,e.q.cb,DO[e.q.a]))}
- kids.push(el('p','note',!net.on?'Verbinden met de wereld…':n?'Iedereen hier speelt in dezelfde wereld. Gehakte bomen en leeggemijnde rotsen zie je bij iedereen.':'Nog niemand anders online. Stuur de link naar vrienden: zij maken zelf een account.'));
+ if(net.ready){kids.push(row(P.col,`${net.uname} (you${net.admin?', owner':''})`,totalLv(),combatLv(),DO[myAct()]));for(const e of net.peers.values())kids.push(row(e.q.c,isAdm(e.key)?`♛ ${pname(e)} (owner)`:pname(e),e.q.tl,e.q.cb,DO[e.q.a]))}
+ kids.push(el('p','note',!net.on?'Connecting to the world…':n?'Everyone here plays in the same world. Chopped trees and mined rocks are gone for everyone.':'Nobody else is online yet. Send the link to friends: they can create their own account.'));
  kids.push(el('h3','hih','Hiscores'));
- if(!net.hi)kids.push(el('p','note','Laden…'));
- else if(!net.hi.length)kids.push(el('p','note','Nog geen spelers.'));
+ if(!net.hi)kids.push(el('p','note','Loading…'));
+ else if(!net.hi.length)kids.push(el('p','note','No players yet.'));
  else net.hi.forEach((h,i)=>{const d=el('div','pl');d.append(el('b','rk',`${i+1}.`),el('div',null,isAdm(h.uid)?'♛ '+h.username:h.username),el('b','tl',String(h.total_level)));kids.push(d)});
  $('#t-on').replaceChildren(...kids)}
 async function loadHi(){if(!net.db||!net.ready)return;net.hiT=Date.now();
@@ -513,60 +513,62 @@ async function loadHi(){if(!net.db||!net.ready)return;net.hiT=Date.now();
   snap.forEach(c=>{const v=c.val()||{};a.push({uid:c.key,username:String(v.u||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16),total_level:int(v.tl,0,600,0)})});
   net.hi=a.reverse();uiOnline()}catch(e){}}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tab==='on'&&Date.now()-net.hiT>30000)loadHi()});
-/* ---------- Eigenaar & commando's ---------- */
+/* ---------- Owner & commands ---------- */
 net.admins={};net.admin=false;net.annT=0;net.annInit=false;net.admMsg=false;
 const isAdm=uid=>!!(uid&&net.admins&&net.admins[uid]===true);
-const SKA={hout:'hout',houthakken:'hout',mijn:'mijn',mijnbouw:'mijn',vis:'vis',vissen:'vis',kook:'kook',koken:'kook',gev:'gev',gevecht:'gev',vechten:'gev',lev:'lev',leven:'lev',levenspunten:'lev',hp:'lev'};
-const PLACES={dorp:[15,18],bos:[14,6],mijn:[8,27],meer:[33,14],ratten:[24,26],kobolds:[43,23],orks:[43,31],handelaar:[19,17],bank:[9,18]};
+const SKA={hout:'hout',wc:'hout',woodcutting:'hout',mijn:'mijn',mining:'mijn',vis:'vis',fishing:'vis',kook:'kook',cooking:'kook',gev:'gev',combat:'gev',attack:'gev',lev:'lev',hitpoints:'lev',hp:'lev',houthakken:'hout',mijnbouw:'mijn',vissen:'vis',koken:'kook',gevecht:'gev',levenspunten:'lev'};
+const PLACES={town:[15,18],forest:[14,6],mine:[8,27],lake:[33,14],rats:[24,26],kobolds:[43,23],orcs:[43,31],shop:[19,17],bank:[9,18]};
+const ALL=w=>w==='all'||w==='alles';
 function nearWalk(x,y){for(let r=0;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(walk(x+dx,y+dy))return[x+dx,y+dy]}return null}
 function findItem(q){q=q.toLowerCase();if(IT[q])return q;const ids=Object.keys(IT);return ids.find(i=>IT[i].n.toLowerCase()===q)||ids.find(i=>IT[i].n.toLowerCase().startsWith(q))||ids.find(i=>IT[i].n.toLowerCase().includes(q))||null}
 function give(id,n){let inv=0,bk=0;for(let k=0;k<n;k++){if(!full()){S.inv.push(id);inv++}else{S.bank[id]=(S.bank[id]||0)+1;bk++}}return[inv,bk]}
-const CMDHELP=['::level <vaardigheid|alles> <1-99>','::xp <vaardigheid> <aantal>','::item <naam|alles> [aantal]','::munten <aantal>','::uitrusting  (beste bijl, houweel, zwaard en hengel)','::heal','::tp <dorp|bos|mijn|meer|ratten|kobolds|orks|handelaar|bank>  of  ::tp <x> <y>','::leeg  (rugzak leegmaken)','::bericht <tekst>  (mededeling voor alle spelers)'];
+const CMDHELP=['::level <skill|all> <1-99>','::xp <skill> <amount>','::item <name|all> [amount]','::coins <amount>','::gear  (best axe, pickaxe, sword and a fishing rod)','::heal','::tp <town|forest|mine|lake|rats|kobolds|orcs|shop|bank>  or  ::tp <x> <y>','::empty  (empty your inventory)','::announce <text>  (message to all players)','Skills: wc, mining, fishing, cooking, combat, hp'];
 const C='#f2c14e';
+const where=r=>`${r[0]} in your inventory${r[1]?`, ${r[1]} in the bank`:''}`;
 function runCmd(line){const a=line.trim().split(/\s+/),cmd=(a.shift()||'').toLowerCase();
- if(!net.admin){msg('Alleen de eigenaar kan commando\'s gebruiken.','#ff8a6a');return}
+ if(!net.admin){msg('Only the owner can use commands.','#ff8a6a');return}
  const num=(v,lo,hi)=>{const n=Math.floor(Number(v));return Number.isFinite(n)?clamp(n,lo,hi):null};
  const done=()=>{dirty=true;save();uiInv();uiSk();uiCoins();cloudSave()};
  switch(cmd){
- case'help':case'hulp':msg('Commando\'s voor de eigenaar:',C);CMDHELP.forEach(h=>msg(h,C));return;
- case'level':case'lvl':{const w=(a[0]||'').toLowerCase(),n=num(a[1],1,99);if(n===null){msg('Gebruik: ::level <vaardigheid|alles> <1-99>','#ff8a6a');return}
-  const ks=w==='alles'?Object.keys(SK):SKA[w]?[SKA[w]]:null;if(!ks){msg(`Onbekende vaardigheid: ${w}. Kies uit: hout, mijn, vis, kook, gev, lev of alles.`,'#ff8a6a');return}
-  for(const k of ks)S.xp[k]=XP[n];if(ks.includes('lev'))S.hp=n;done();msg(`${ks.map(k=>SK[k].n).join(', ')} staat nu op level ${n}.`,C);return}
- case'xp':{const k=SKA[(a[0]||'').toLowerCase()],n=num(a[1],1,2e7);if(!k||n===null){msg('Gebruik: ::xp <vaardigheid> <aantal>','#ff8a6a');return}gain(k,n);done();msg(`+${n} xp in ${SK[k].n}.`,C);return}
+ case'help':case'hulp':msg('Owner commands:',C);CMDHELP.forEach(h=>msg(h,C));return;
+ case'level':case'lvl':{const w=(a[0]||'').toLowerCase(),n=num(a[1],1,99);if(n===null){msg('Usage: ::level <skill|all> <1-99>','#ff8a6a');return}
+  const ks=ALL(w)?Object.keys(SK):SKA[w]?[SKA[w]]:null;if(!ks){msg(`Unknown skill: ${w}. Choose from: wc, mining, fishing, cooking, combat, hp or all.`,'#ff8a6a');return}
+  for(const k of ks)S.xp[k]=XP[n];if(ks.includes('lev'))S.hp=n;done();msg(`${ks.map(k=>SK[k].n).join(', ')} set to level ${n}.`,C);return}
+ case'xp':{const k=SKA[(a[0]||'').toLowerCase()],n=num(a[1],1,2e7);if(!k||n===null){msg('Usage: ::xp <skill> <amount>','#ff8a6a');return}gain(k,n);done();msg(`+${n} ${SK[k].n} xp.`,C);return}
  case'item':case'items':{let cnt=1;if(a.length>1&&/^\d+$/.test(a[a.length-1]))cnt=num(a.pop(),1,1000);const q=a.join(' ').toLowerCase();
-  if(!q){msg('Gebruik: ::item <naam|alles> [aantal]','#ff8a6a');return}
-  if(q==='alles'){let t=[0,0];for(const id in IT){const r=give(id,cnt);t[0]+=r[0];t[1]+=r[1]}done();msg(`Je krijgt ${cnt}× elk item: ${t[0]} in je rugzak${t[1]?`, ${t[1]} in de bank`:''}.`,C);return}
-  const id=findItem(q);if(!id){msg(`Item niet gevonden: ${q}. Bestaande items: ${Object.values(IT).map(i=>i.n.toLowerCase()).join(', ')}.`,'#ff8a6a');return}
-  const r=give(id,cnt);done();msg(`${cnt}× ${IT[id].n}: ${r[0]} in je rugzak${r[1]?`, ${r[1]} in de bank`:''}.`,C);return}
- case'munten':case'coins':case'geld':{const n=num(a[0],1,1e9);if(n===null){msg('Gebruik: ::munten <aantal>','#ff8a6a');return}S.coins=Math.min(1e9,S.coins+n);done();msg(`+${n.toLocaleString('nl-BE')} munten.`,C);return}
- case'uitrusting':case'tools':S.eq={axe:3,pick:3,sword:3,rod:1};done();msg('Je hebt nu een stalen bijl, stalen houweel, stalen zwaard en een hengel.',C);return;
- case'heal':S.hp=lv('lev');dirty=true;msg('Volledig genezen.',C);return;
- case'leeg':S.inv=[];done();msg('Je rugzak is leeg.',C);return;
+  if(!q){msg('Usage: ::item <name|all> [amount]','#ff8a6a');return}
+  if(ALL(q)){let t=[0,0];for(const id in IT){const r=give(id,cnt);t[0]+=r[0];t[1]+=r[1]}done();msg(`You get ${cnt}× every item: ${where(t)}.`,C);return}
+  const id=findItem(q);if(!id){msg(`Item not found: ${q}. Items: ${Object.values(IT).map(i=>i.n.toLowerCase()).join(', ')}.`,'#ff8a6a');return}
+  const r=give(id,cnt);done();msg(`${cnt}× ${IT[id].n}: ${where(r)}.`,C);return}
+ case'coins':case'munten':case'gp':{const n=num(a[0],1,1e9);if(n===null){msg('Usage: ::coins <amount>','#ff8a6a');return}S.coins=Math.min(1e9,S.coins+n);done();msg(`+${n.toLocaleString('en-GB')} coins.`,C);return}
+ case'gear':case'tools':case'uitrusting':S.eq={axe:3,pick:3,sword:3,rod:1};done();msg('You now have a steel axe, steel pickaxe, steel sword and a fishing rod.',C);return;
+ case'heal':S.hp=lv('lev');dirty=true;msg('Fully healed.',C);return;
+ case'empty':case'leeg':S.inv=[];done();msg('Your inventory is empty.',C);return;
  case'tp':{let t=null;if(a.length>=2){const x=num(a[0],0,W-1),y=num(a[1],0,H-1);if(x!==null&&y!==null)t=[x,y]}else t=PLACES[(a[0]||'').toLowerCase()]||null;
-  if(!t){msg(`Gebruik: ::tp <${Object.keys(PLACES).join('|')}> of ::tp <x> <y>`,'#ff8a6a');return}
-  const p=nearWalk(t[0],t[1]);if(!p){msg('Daar kun je niet staan.','#ff8a6a');return}stop();P.path=[];P.x=P.px=S.x=p[0];P.y=P.py=S.y=p[1];dirty=true;pushPres(true);msg(`Geteleporteerd naar ${p[0]}, ${p[1]}.`,C);return}
- case'bericht':case'say':{const txt=a.join(' ').slice(0,120);if(!txt){msg('Gebruik: ::bericht <tekst>','#ff8a6a');return}
-  net.db.ref('announce').set({text:txt,by:net.uname,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>msg('Mededeling verstuurd naar alle spelers.',C)).catch(e=>msg('Versturen mislukt: '+fbErr(e),'#ff8a6a'));return}
- default:msg(`Onbekend commando: ::${cmd}. Typ ::help voor de lijst.`,'#ff8a6a')}}
+  if(!t){msg(`Usage: ::tp <${Object.keys(PLACES).join('|')}> or ::tp <x> <y>`,'#ff8a6a');return}
+  const p=nearWalk(t[0],t[1]);if(!p){msg("You can't stand there.",'#ff8a6a');return}stop();P.path=[];P.x=P.px=S.x=p[0];P.y=P.py=S.y=p[1];dirty=true;pushPres(true);msg(`Teleported to ${p[0]}, ${p[1]}.`,C);return}
+ case'announce':case'bericht':{const txt=a.join(' ').slice(0,120);if(!txt){msg('Usage: ::announce <text>','#ff8a6a');return}
+  net.db.ref('announce').set({text:txt,by:net.uname,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>msg('Announcement sent to all players.',C)).catch(e=>msg('Sending failed: '+fbErr(e),'#ff8a6a'));return}
+ default:msg(`Unknown command: ::${cmd}. Type ::help for the list.`,'#ff8a6a')}}
 function watchOwner(){
  net.db.ref('admins').on('value',s=>{const v=s.val();net.admins=v&&typeof v==='object'?v:{};net.admin=isAdm(net.uid);
-  if(net.admin&&!net.admMsg){net.admMsg=true;msg('Je bent ingelogd als eigenaar. Typ ::help in de chat voor je commando\'s.',C)}uiOnline()},()=>{});
+  if(net.admin&&!net.admMsg){net.admMsg=true;msg('You are logged in as the owner. Type ::help in the chat for your commands.',C)}uiOnline()},()=>{});
  net.db.ref('announce').on('value',s=>{const v=s.val();const first=!net.annInit;net.annInit=true;if(!v||typeof v.text!=='string')return;const t=+v.t||0;if(t<=net.annT)return;net.annT=t;
-  if(first&&Date.now()-t>120000)return;const txt=v.text.replace(/[\u0000-\u001f\u007f-\u009f]/g,'').slice(0,120);banner(`Eigenaar: ${txt}`,7000);msg(`Mededeling van de eigenaar: ${txt}`,C)},()=>{})}
+  if(first&&Date.now()-t>120000)return;const txt=v.text.replace(/[\u0000-\u001f\u007f-\u009f]/g,'').slice(0,120);banner(`Owner: ${txt}`,7000);msg(`Announcement from the owner: ${txt}`,C)},()=>{})}
 
-/* ---------- Rechtsklikmenu, volgen en handelen ---------- */
+/* ---------- Right-click menu, follow and trade ---------- */
 const tileAt=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/ts+cam.x),Math.floor((e.clientY-r.top)/ts+cam.y)]};
 const CM=$('#cmenu');
 function hideMenu(){CM.hidden=true}
 function walkHere(tx,ty){stop();P.path.length&&(P.path=[P.path[0]]);if(walk(tx,ty)){if(goTo((x,y)=>x===tx&&y===ty))P.mk={x:tx,y:ty,a:0}}else goTo(adjG(tx,ty))}
 function openMenu(cx,cy,t){if(!inb(t[0],t[1]))return;const[tx,ty]=t,opts=[];
  for(const e of net.peers.values())if(Math.round(e.rx)===tx&&Math.round(e.ry)===ty){const n=pname(e);
-  opts.push(['Volg',n,()=>follow(e.key)],['Handel met',n,()=>tradeWith(e)])}
- const m=mons.find(m=>!m.dead&&m.x===tx&&m.y===ty);if(m)opts.push(['Aanvallen',`${MON[m.k].n} (level ${MON[m.k].lvl})`,()=>tap(tx,ty)]);
- if(tx===NPC.x&&ty===NPC.y)opts.push(['Handelen','Handelaar',()=>tap(tx,ty)]);
- const o=og[I(tx,ty)];if(o){const r=RES[o.k];opts.push([r?r.v:o.k==='fire'?'Koken op':'Openen',r?r.n:o.k==='fire'?'Kampvuur':'Bank',()=>tap(tx,ty)])}
- opts.push(['Loop hierheen','',()=>walkHere(tx,ty)],['Annuleren','',()=>{}]);
- CM.replaceChildren(el('div','cmh','Kies een optie'),...opts.map(([v,n,f])=>{const b=el('button');b.append(el('span',null,v+(n?' ':'')));if(n)b.append(el('b',null,n));b.onclick=()=>{hideMenu();f()};return b}));
+  opts.push(['Follow',n,()=>follow(e.key)],['Trade with',n,()=>tradeWith(e)])}
+ const m=mons.find(m=>!m.dead&&m.x===tx&&m.y===ty);if(m)opts.push(['Attack',`${MON[m.k].n} (level ${MON[m.k].lvl})`,()=>tap(tx,ty)]);
+ if(tx===NPC.x&&ty===NPC.y)opts.push(['Trade','Shopkeeper',()=>tap(tx,ty)]);
+ const o=og[I(tx,ty)];if(o){const r=RES[o.k];opts.push([r?r.v:o.k==='fire'?'Cook on':'Open',r?r.n:o.k==='fire'?'Campfire':'Bank',()=>tap(tx,ty)])}
+ opts.push(['Walk here','',()=>walkHere(tx,ty)],['Cancel','',()=>{}]);
+ CM.replaceChildren(el('div','cmh','Choose option'),...opts.map(([v,n,f])=>{const b=el('button');b.append(el('span',null,v+(n?' ':'')));if(n)b.append(el('b',null,n));b.onclick=()=>{hideMenu();f()};return b}));
  CM.hidden=false;const w=CM.offsetWidth,h=CM.offsetHeight;CM.style.left=clamp(cx-w/2,4,innerWidth-w-4)+'px';CM.style.top=clamp(cy-8,4,innerHeight-h-4)+'px'}
 addEventListener('pointerdown',e=>{if(!CM.hidden&&!CM.contains(e.target))hideMenu()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')hideMenu()});
@@ -578,57 +580,57 @@ cv.addEventListener('pointerup',()=>{if(!lp)return;clearTimeout(lp.tm);if(!lp.fi
 cv.addEventListener('pointercancel',()=>{if(lp){clearTimeout(lp.tm);lp=null}});
 cv.addEventListener('contextmenu',e=>{e.preventDefault();if(lp){clearTimeout(lp.tm);lp=null}openMenu(e.clientX,e.clientY,tileAt(e))});
 
-function follow(key){const e=net.peers.get(key);if(!e)return;stop();P.act={t:'follow',key,rp:0,lx:-1,ly:-1};msg(`Je volgt ${pname(e)}.`)}
-function followTick(a,dt){const e=net.peers.get(a.key);if(!e){msg('De speler die je volgde is weg.');stop();return}
+function follow(key){const e=net.peers.get(key);if(!e)return;stop();P.act={t:'follow',key,rp:0,lx:-1,ly:-1};msg(`You are following ${pname(e)}.`)}
+function followTick(a,dt){const e=net.peers.get(a.key);if(!e){msg('The player you were following has left.');stop();return}
  a.rp-=dt;if(a.rp>0)return;a.rp=.3;const tx=e.q.x,ty=e.q.y;
  if(tx===a.lx&&ty===a.ly&&(P.path.length||isAdj(P.x,P.y,tx,ty)||(P.x===tx&&P.y===ty)))return;
  a.lx=tx;a.ly=ty;if(isAdj(P.x,P.y,tx,ty))return;if(!goTo(adjG(tx,ty)))goTo((x,y)=>Math.abs(x-tx)+Math.abs(y-ty)<=2)}
 
-/* Handel */
+/* Trade */
 const TR={id:null,ref:null,side:null,os:null,other:null,oname:'',k:null,v:null,stage:null,pending:null};
 net.reqs={};
 const tid=(x,y)=>x<y?`${x}_${y}`:`${y}_${x}`;
 const cleanList=l=>(Array.isArray(l)?l:l&&typeof l==='object'?Object.values(l):[]).filter(i=>IT[i]).slice(0,24);
 function countList(l){const c={};for(const i of l)c[i]=(c[i]||0)+1;return c}
-function tradeWith(e){if(!net.db||!net.on){msg('Je bent niet verbonden met de wereld.','#ff8a6a');return}
- if(TR.id){msg('Je bent al aan het handelen.');return}
+function tradeWith(e){if(!net.db||!net.on){msg('You are not connected to the world.','#ff8a6a');return}
+ if(TR.id){msg('You are already trading.');return}
  if(net.reqs[e.key]){acceptReq(e.key);return}
  const k=Math.random().toString(36).slice(2,12),name=pname(e);
  net.db.ref(`tradereq/${e.key}/${net.uid}`).set({n:net.uname,k,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{
-  msg(`Handelsverzoek gestuurd naar ${name}.`,'#c9a6ff');
+  msg(`Sending trade offer to ${name}…`,'#c9a6ff');
   if(TR.pending)TR.pending.ref.off();
   const id=tid(net.uid,e.key),ref=net.db.ref('trades/'+id);
   TR.pending={to:e.key,k,ref,name,until:Date.now()+60000};
   ref.on('value',s=>{const v=s.val();if(!TR.pending||TR.pending.k!==k)return;if(v&&v.k===k&&v.s==='offer'&&!TR.id){ref.off();TR.pending=null;openTrade(id,'a',e.key,name,k)}},()=>{});
   setTimeout(()=>{if(TR.pending&&TR.pending.k===k){TR.pending.ref.off();TR.pending=null;net.db.ref(`tradereq/${e.key}/${net.uid}`).remove().catch(()=>{})}},60000)
- }).catch(err=>msg('Handelsverzoek mislukt: '+fbErr(err),'#ff8a6a'))}
+ }).catch(err=>msg('Trade request failed: '+fbErr(err),'#ff8a6a'))}
 function acceptReq(from){const r=net.reqs[from];if(!r||TR.id)return;hideToast(from);
  const id=tid(net.uid,from);
  net.db.ref('trades/'+id).set({a:from,b:net.uid,na:r.n,nb:net.uname,k:r.k,s:'offer',oa:[],ob:[],ca:0,cb:0,acc:{a:false,b:false},mod:'',t:firebase.database.ServerValue.TIMESTAMP})
   .then(()=>{net.db.ref(`tradereq/${net.uid}/${from}`).remove().catch(()=>{});openTrade(id,'b',from,r.n,r.k)})
-  .catch(err=>msg('Handelen mislukt: '+fbErr(err),'#ff8a6a'))}
+  .catch(err=>msg('Trading failed: '+fbErr(err),'#ff8a6a'))}
 function declineReq(from){hideToast(from);net.db.ref(`tradereq/${net.uid}/${from}`).remove().catch(()=>{})}
 const TOASTS=$('#toasts');
-function showToast(from,name){hideToast(from);const d=el('div','toast');d.dataset.from=from;d.append(el('span',null,`${name} wil met je handelen.`));
- const y=el('button','pri','Handelen'),n=el('button',null,'Nee');y.onclick=()=>acceptReq(from);n.onclick=()=>declineReq(from);d.append(y,n);TOASTS.append(d);
+function showToast(from,name){hideToast(from);const d=el('div','toast');d.dataset.from=from;d.append(el('span',null,`${name} wishes to trade with you.`));
+ const y=el('button','pri','Trade'),n=el('button',null,'Decline');y.onclick=()=>acceptReq(from);n.onclick=()=>declineReq(from);d.append(y,n);TOASTS.append(d);
  setTimeout(()=>hideToast(from),60000)}
 function hideToast(from){for(const t of TOASTS.querySelectorAll('.toast'))if(t.dataset.from===from)t.remove()}
 function watchTrades(){let first=true;const rr=net.db.ref('tradereq/'+net.uid);
  rr.on('value',s=>{const v=s.val()||{};
   if(first){first=false;for(const f in v)net.db.ref(`tradereq/${net.uid}/${f}`).remove().catch(()=>{});net.reqs={};return}
   const next={};for(const from in v){const r=v[from];if(!r||typeof r.k!=='string')continue;
-   const n=String(r.n||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'Een speler';next[from]={n,k:r.k};
-   if(!net.reqs[from]||net.reqs[from].k!==r.k){msg(`${n} wil met je handelen. Rechtsklik op ${n} of tik op Handelen.`,'#c9a6ff');showToast(from,n)}}
+   const n=String(r.n||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'A player';next[from]={n,k:r.k};
+   if(!net.reqs[from]||net.reqs[from].k!==r.k){msg(`${n} wishes to trade with you. Right-click ${n} or press Trade.`,'#c9a6ff');showToast(from,n)}}
   for(const from in net.reqs)if(!next[from])hideToast(from);net.reqs=next},()=>{});
  const p=S.pendingTrade;if(p&&p.id){net.db.ref('trades/'+p.id).once('value').then(s=>{const v=s.val();if(v&&v.k===p.k&&v.s==='done')applyTrade(v,p.side);else{S.pendingTrade=null;dirty=true}}).catch(()=>{})}}
 function openTrade(id,side,other,oname,k){Object.assign(TR,{id,side,os:side==='a'?'b':'a',other,oname,k,v:null,stage:null,ref:net.db.ref('trades/'+id)});
  TR.ref.onDisconnect().update({s:'cancel'}).catch(()=>{});
- TR.ref.on('value',onTrade,()=>closeTrade('De handel is weggevallen.'));
- $('#trade').hidden=false;msg(`Je handelt met ${oname}.`,'#c9a6ff')}
+ TR.ref.on('value',onTrade,()=>closeTrade('The trade was interrupted.'));
+ $('#trade').hidden=false;msg(`Trading with ${oname}.`,'#c9a6ff')}
 function closeTrade(note){if(TR.ref){TR.ref.off();TR.ref.onDisconnect().cancel().catch(()=>{})}
  Object.assign(TR,{id:null,ref:null,v:null,stage:null});$('#trade').hidden=true;if(note)msg(note,'#c9a6ff')}
-function onTrade(s){const v=s.val();if(!TR.id)return;if(!v||v.k!==TR.k){closeTrade('De handel is gestopt.');return}TR.v=v;
- if(v.s==='cancel'){closeTrade('De handel is geannuleerd.');return}
+function onTrade(s){const v=s.val();if(!TR.id)return;if(!v||v.k!==TR.k){closeTrade('The trade has stopped.');return}TR.v=v;
+ if(v.s==='cancel'){closeTrade('Trade declined.');return}
  if(v.s==='done'){applyTrade(v,TR.side);closeTrade();return}
  if(v.s==='confirm'&&!(S.pendingTrade&&S.pendingTrade.k===v.k)){S.pendingTrade={id:TR.id,k:v.k,side:TR.side};save();cloudSave()}
  renderTrade()}
@@ -638,8 +640,8 @@ function theirOffer(){return TR.v?cleanList(TR.v['o'+TR.os]):[]}
 function availInv(){const left=countList(myOffer()),out=[];for(const i of S.inv){if(left[i]>0){left[i]--;continue}out.push(i)}return out}
 function setOffer(list,coins){const sd=TR.side;trTx(c=>{if(c.s!=='offer')return;c['o'+sd]=list;c['c'+sd]=coins;c.acc={a:false,b:false};c.mod=sd;return c})}
 function tradeAccept(){const v=TR.v;if(!v)return;
- if(v.s==='offer'){const free=24-(S.inv.length-myOffer().length);if(theirOffer().length>free){msg('Je hebt niet genoeg plek in je rugzak voor deze handel.','#ff8a6a');renderTrade('Niet genoeg plek in je rugzak.');return}
-  if((+v['c'+TR.side]||0)>S.coins){msg('Je hebt niet genoeg munten.','#ff8a6a');return}}
+ if(v.s==='offer'){const free=24-(S.inv.length-myOffer().length);if(theirOffer().length>free){msg("You don't have enough inventory space for this trade.",'#ff8a6a');renderTrade('Not enough inventory space.');return}
+  if((+v['c'+TR.side]||0)>S.coins){msg("You don't have enough coins.",'#ff8a6a');return}}
  const sd=TR.side,od=TR.os;trTx(c=>{const acc=Object.assign({a:false,b:false},c.acc);acc[sd]=true;
   if(c.s==='offer'){if(acc[od]){c.s='confirm';c.acc={a:false,b:false}}else c.acc=acc;return c}
   if(c.s==='confirm'){if(acc[od]){c.s='done';c.acc=acc}else c.acc=acc;return c}})}
@@ -649,52 +651,52 @@ function applyTrade(v,side){if(S.lastTradeK===v.k)return;const os=side==='a'?'b'
  for(const id of mine){const ix=S.inv.indexOf(id);if(ix>=0)S.inv.splice(ix,1)}
  S.coins=Math.max(0,S.coins-mc)+tc;for(const id of theirs)give(id,1);
  S.lastTradeK=v.k;S.pendingTrade=null;save();cloudSave();uiInv();uiCoins();
- msg(`Handel voltooid met ${side==='a'?v.nb:v.na}.`,'#9fe07a')}
-function describe(list,coins){const c=countList(list),out=Object.keys(c).map(i=>`${c[i]}× ${IT[i].n}`);if(coins>0)out.push(`${coins.toLocaleString('nl-BE')} munten`);return out.length?out:['Niets']}
+ msg(`Trade completed with ${side==='a'?v.nb:v.na}.`,'#9fe07a')}
+function describe(list,coins){const c=countList(list),out=Object.keys(c).map(i=>`${c[i]}× ${IT[i].n}`);if(coins>0)out.push(`${coins.toLocaleString('en-GB')} coins`);return out.length?out:['Absolutely nothing!']}
 function slot(id,onclick){const b=el('button','sl');b.innerHTML=ico(id);b.title=IT[id].n;b.setAttribute('aria-label',IT[id].n);if(onclick)b.onclick=onclick;else b.disabled=true;return b}
 function renderTrade(warn){const v=TR.v,box=$('#tbox');if(!v)return;const me=TR.side,ot=TR.os,acc=v.acc||{};
- let st='';if(acc[me]&&!acc[ot])st=`Wachten tot ${TR.oname} accepteert…`;else if(acc[ot]&&!acc[me])st=`${TR.oname} heeft geaccepteerd.`;else if(v.s==='offer'&&v.mod===ot)st=`${TR.oname} heeft het aanbod aangepast.`;if(warn)st=warn;
+ let st='';if(acc[me]&&!acc[ot])st=`Waiting for ${TR.oname}…`;else if(acc[ot]&&!acc[me])st=`${TR.oname} has accepted the trade.`;else if(v.s==='offer'&&v.mod===ot)st=`${TR.oname} has changed the offer.`;if(warn)st=warn;
  if(TR.stage!==v.s){TR.stage=v.s;
-  if(v.s==='offer'){box.replaceChildren();const h=el('h2',null,`Handelen met ${TR.oname}`);
-   const cols=el('div','tcols'),a=el('section'),b=el('section');a.append(el('h3',null,'Jouw aanbod'),el('div','tgrid tmy'));
-   const lab=el('label','tcl','Munten ');const inp=el('input');inp.type='number';inp.min='0';inp.inputMode='numeric';inp.id='tcoins';lab.append(inp);a.append(lab);
-   b.append(el('h3',null,`Aanbod van ${TR.oname}`),el('div','tgrid tthem'),el('p','tco'));cols.append(a,b);
-   const foot=el('div','mfoot'),d=el('button',null,'Weigeren'),ac=el('button','pri','Accepteren');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
-   box.append(h,cols,el('h3',null,'Jouw rugzak (tik om aan te bieden)'),el('div','tgrid tinv'),el('p','tst'),foot);
+  if(v.s==='offer'){box.replaceChildren();const h=el('h2',null,`Trading with ${TR.oname}`);
+   const cols=el('div','tcols'),a=el('section'),b=el('section');a.append(el('h3',null,'Your offer'),el('div','tgrid tmy'));
+   const lab=el('label','tcl','Coins ');const inp=el('input');inp.type='number';inp.min='0';inp.inputMode='numeric';inp.id='tcoins';lab.append(inp);a.append(lab);
+   b.append(el('h3',null,`${TR.oname}'s offer`),el('div','tgrid tthem'),el('p','tco'));cols.append(a,b);
+   const foot=el('div','mfoot'),d=el('button',null,'Decline'),ac=el('button','pri','Accept');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
+   box.append(h,cols,el('h3',null,'Your inventory (tap to offer)'),el('div','tgrid tinv'),el('p','tst'),foot);
    inp.addEventListener('change',()=>{let n=Math.floor(+inp.value||0);n=clamp(n,0,S.coins);inp.value=n||'';setOffer(myOffer(),n)})}
-  else{box.replaceChildren();const foot=el('div','mfoot'),d=el('button',null,'Weigeren'),ac=el('button','pri','Accepteren');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
+  else{box.replaceChildren();const foot=el('div','mfoot'),d=el('button',null,'Decline'),ac=el('button','pri','Accept');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
    const ul1=el('ul','tlist'),ul2=el('ul','tlist');
-   box.append(el('h2',null,'Handel bevestigen'),el('p','note',`Controleer goed wat je geeft en krijgt. Na deze stap wordt er meteen geruild.`),el('h3',null,'Jij geeft'),ul1,el('h3',null,`Je krijgt van ${TR.oname}`),ul2,el('p','tst'),foot)}}
+   box.append(el('h2',null,'Are you sure you want to make this trade?'),el('p','note',`Check carefully what you give and get. After this step the items are swapped right away.`),el('h3',null,'You are about to give'),ul1,el('h3',null,`In return you will receive from ${TR.oname}`),ul2,el('p','tst'),foot)}}
  if(v.s==='offer'){const mo=myOffer();
-  box.querySelector('.tmy').replaceChildren(...(mo.length?mo.map((id,i)=>slot(id,()=>{const l=myOffer();l.splice(i,1);setOffer(l,+v['c'+me]||0)})):[el('p','note','Tik op items in je rugzak.')]));
-  const to=theirOffer();box.querySelector('.tthem').replaceChildren(...(to.length?to.map(id=>slot(id)):[el('p','note','Nog niets.')]));
-  box.querySelector('.tco').textContent=`Munten: ${(+v['c'+ot]||0).toLocaleString('nl-BE')}`;
+  box.querySelector('.tmy').replaceChildren(...(mo.length?mo.map((id,i)=>slot(id,()=>{const l=myOffer();l.splice(i,1);setOffer(l,+v['c'+me]||0)})):[el('p','note','Tap items in your inventory.')]));
+  const to=theirOffer();box.querySelector('.tthem').replaceChildren(...(to.length?to.map(id=>slot(id)):[el('p','note','Nothing yet.')]));
+  box.querySelector('.tco').textContent=`Coins: ${(+v['c'+ot]||0).toLocaleString('en-GB')}`;
   const inp=box.querySelector('#tcoins');if(document.activeElement!==inp)inp.value=(+v['c'+me]||0)||'';
-  const av=availInv();box.querySelector('.tinv').replaceChildren(...(av.length?av.map(id=>slot(id,()=>{if(myOffer().length>=24)return;setOffer([...myOffer(),id],+v['c'+me]||0)})):[el('p','note','Je rugzak is leeg.')]))}
+  const av=availInv();box.querySelector('.tinv').replaceChildren(...(av.length?av.map(id=>slot(id,()=>{if(myOffer().length>=24)return;setOffer([...myOffer(),id],+v['c'+me]||0)})):[el('p','note','Your inventory is empty.')]))}
  else{const lis=a=>a.map(t=>el('li',null,t));const uls=box.querySelectorAll('.tlist');
   uls[0].replaceChildren(...lis(describe(myOffer(),+v['c'+me]||0)));uls[1].replaceChildren(...lis(describe(theirOffer(),+v['c'+ot]||0)))}
- box.querySelector('.tst').textContent=st;const ac=box.querySelector('#tacc');ac.disabled=!!acc[me];ac.textContent=acc[me]?'Geaccepteerd':'Accepteren'}
+ box.querySelector('.tst').textContent=st;const ac=box.querySelector('#tacc');ac.disabled=!!acc[me];ac.textContent=acc[me]?'Accepted':'Accept'}
 
 $('#chat').addEventListener('submit',e=>{e.preventDefault();const i=$('#say'),t=i.value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').trim().slice(0,80);if(!t)return;
  if(t.startsWith('::')){i.value='';msg(t,'#9fb8a8');runCmd(t.slice(2));return}
- P.say=t;P.sayT=Date.now();msg(`Jij: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg('(Niemand hoort je: je bent niet verbonden.)')});
+ P.say=t;P.sayT=Date.now();msg(`You: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg("(Nobody hears you: you're not connected.)")});
 function applySave(d){S=Object.assign(fresh(),d);S.inv=(Array.isArray(S.inv)?S.inv:[]).filter(i=>IT[i]).slice(0,24);for(const k in SK)S.xp[k]=Math.max(0,+(S.xp&&S.xp[k])||0);
  S.eq=Object.assign(fresh().eq,S.eq);S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
  if(!walk(S.x,S.y)){S.x=15;S.y=18}P.x=P.px=S.x;P.y=P.py=S.y;P.path=[];stop();uiInv();uiSk();uiCoins();dirty=false}
 async function cloudSave(){if(!net.ready||net.writing||!cloudDirty)return;net.writing=true;cloudDirty=false;let error=null;
  try{await net.db.ref('saves/'+net.uid).set({u:net.uname,d:JSON.stringify(S),tl:totalLv(),cb:combatLv(),t:firebase.database.ServerValue.TIMESTAMP})}catch(e){error=e}
- if(error){cloudDirty=true;if(!net.warned){net.warned=true;msg('Opslaan mislukt: '+error.message,'#ff8a6a')}}else net.warned=false;
+ if(error){cloudDirty=true;if(!net.warned){net.warned=true;msg('Saving failed: '+error.message,'#ff8a6a')}}else net.warned=false;
  net.writing=false}
 setInterval(()=>{if(dirty)save();cloudSave()},10000);
 setInterval(()=>{if(!$('#t-on').hidden)loadHi()},60000);
-function welcome(){msg('Welkom in Eikendal!','#f2c14e');msg('Tik op de grond om te lopen. Tik op een boom, rots, visplek of monster om aan de slag te gaan.');msg('Kook vis bij een kampvuur, verkoop je buit bij de handelaar en koop betere spullen.')}
+function welcome(){msg('Welcome to Eikendal!','#f2c14e');msg('Tap the ground to walk. Tap a tree, rock, fishing spot or monster to get started. Right-click (or long-press) for more options.');msg('Cook fish on a campfire, sell your loot to the shopkeeper and buy better gear.')}
 async function startSession(u){if(net.starting||net.ready)return;net.starting=true;net.uid=u.uid;
- net.uname=String(u.displayName||net.pendingName||(u.email||'speler').split('@')[0]).replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'speler';
- setLogin('Je wereld wordt geladen…');let v=null;
- try{v=(await net.db.ref('saves/'+u.uid).once('value')).val()}catch(e){net.starting=false;setLogin('',`Kon je voortgang niet laden: ${fbErr(e)}`);return}
+ net.uname=String(u.displayName||net.pendingName||(u.email||'player').split('@')[0]).replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'player';
+ setLogin('Loading your world…');let v=null;
+ try{v=(await net.db.ref('saves/'+u.uid).once('value')).val()}catch(e){net.starting=false;setLogin('',`Could not load your progress: ${fbErr(e)}`);return}
  let d=null;if(v&&typeof v.d==='string'){try{d=JSON.parse(v.d)}catch(e){}}
  P.col=colorFor(net.uname);
- if(d&&d.xp){applySave(d);msg(`Welkom terug, ${net.uname}!`,'#f2c14e')}else{applySave(fresh());welcome();cloudDirty=true}
+ if(d&&d.xp){applySave(d);msg(`Welcome back, ${net.uname}!`,'#f2c14e')}else{applySave(fresh());welcome();cloudDirty=true}
  net.ready=true;$('#login').hidden=true;const me=$('#me');me.textContent=net.uname;me.hidden=false;cloudSave();connectWorld();loadHi();uiOnline()}
 function connectWorld(){net.pref=net.db.ref('online/'+net.uid);
  net.db.ref('.info/connected').on('value',c=>{net.on=c.val()===true;
@@ -705,53 +707,53 @@ function connectWorld(){net.pref=net.db.ref('online/'+net.uid);
 let mode='in';
 function setLogin(note,err){$('#lnote').textContent=note||'';$('#lerr').textContent=err||'';$('#lgo').disabled=!!note&&!err}
 function setMode(m){mode=m;for(const b of document.querySelectorAll('.lt button'))b.setAttribute('aria-selected',b.dataset.m===m);
- $('#l2w').hidden=m!=='up';$('#lgo').textContent=m==='up'?'Account maken':'Inloggen';$('#lp').autocomplete=m==='up'?'new-password':'current-password';
- $('#lerr').textContent='';$('#lnote').textContent=m==='up'?'Kies een gebruikersnaam (3–16 tekens: letters, cijfers of _) en een wachtwoord van minstens 6 tekens. Er is geen e-mail nodig, dus onthoud je wachtwoord goed.':''}
+ $('#l2w').hidden=m!=='up';$('#lgo').textContent=m==='up'?'Create account':'Log in';$('#lp').autocomplete=m==='up'?'new-password':'current-password';
+ $('#lerr').textContent='';$('#lnote').textContent=m==='up'?'Choose a username (3–16 characters: letters, numbers or _) and a password of at least 6 characters. No email is needed, so remember your password well.':''}
 $('.lt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 const fbErr=e=>{const c=String(e&&e.code||''),m=String(e&&e.message||e||'');
- if(/email-already-in-use/.test(c))return'Die gebruikersnaam is al bezet.';
- if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return'Verkeerde gebruikersnaam of wachtwoord.';
- if(/weak-password/.test(c))return'Dat wachtwoord is te zwak: gebruik minstens 6 tekens.';
- if(/too-many-requests/.test(c))return'Te veel pogingen. Wacht even en probeer opnieuw.';
- if(/network/.test(c))return'Geen verbinding met de server.';
- if(/operation-not-allowed/.test(c))return'Inloggen met wachtwoord staat nog uit in Firebase (zie LEESMIJ).';
- if(/permission.denied|PERMISSION_DENIED/i.test(c+m))return'Geen toegang tot de databank. Controleer de regels (zie LEESMIJ).';
+ if(/email-already-in-use/.test(c))return'That username is already taken.';
+ if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return'Invalid username or password.';
+ if(/weak-password/.test(c))return'That password is too weak: use at least 6 characters.';
+ if(/too-many-requests/.test(c))return'Too many attempts. Wait a moment and try again.';
+ if(/network/.test(c))return'No connection to the server.';
+ if(/operation-not-allowed/.test(c))return'Password login is not enabled in Firebase yet (see README).';
+ if(/permission.denied|PERMISSION_DENIED/i.test(c+m))return'No access to the database. Check the rules (see README).';
  return m};
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();if(!net.auth)return;
  const u=$('#lu').value.trim(),pw=$('#lp').value;
- if(!/^[A-Za-z0-9_]{3,16}$/.test(u))return setLogin('','Gebruikersnaam: 3–16 tekens, alleen letters, cijfers en _.');
- if(pw.length<6)return setLogin('','Je wachtwoord moet minstens 6 tekens hebben.');
- if(mode==='up'&&pw!==$('#lp2').value)return setLogin('','De wachtwoorden zijn niet gelijk.');
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(u))return setLogin('','Username: 3–16 characters, only letters, numbers and _.');
+ if(pw.length<6)return setLogin('','Your password needs at least 6 characters.');
+ if(mode==='up'&&pw!==$('#lp2').value)return setLogin('',"The passwords don't match.");
  const email=u.toLowerCase()+'@spelers.eikendal.game';$('#lgo').disabled=true;$('#lerr').textContent='';
  try{
   if(mode==='up'){net.pendingName=u;const cred=await net.auth.createUserWithEmailAndPassword(email,pw);try{await cred.user.updateProfile({displayName:u})}catch(e){}await startSession(cred.user)}
   else{const cred=await net.auth.signInWithEmailAndPassword(email,pw);await startSession(cred.user)}
  }catch(err){net.pendingName='';setLogin('',fbErr(err))}finally{$('#lgo').disabled=false}});
-async function boot(){setMode('in');setLogin('Bezig met laden…');
- if(!CFG.apiKey||!CFG.databaseURL||/JOUW/.test(JSON.stringify(CFG))){setLogin('','Dit spel is nog niet gekoppeld aan een server. Vul bovenaan in index.html je Firebase-gegevens in (zie LEESMIJ).');$('#lgo').disabled=true;return}
- if(!window.firebase||!firebase.auth||!firebase.database){setLogin('','Kon Firebase niet laden. Controleer je internetverbinding.');return}
- try{firebase.initializeApp(CFG);net.auth=firebase.auth();net.db=firebase.database()}catch(e){setLogin('','Firebase-instellingen kloppen niet: '+fbErr(e));return}
+async function boot(){setMode('in');setLogin('Loading…');
+ if(!CFG.apiKey||!CFG.databaseURL||/JOUW/.test(JSON.stringify(CFG))){setLogin('','This game is not connected to a server yet. Fill in your Firebase config at the top of index.html (see README).');$('#lgo').disabled=true;return}
+ if(!window.firebase||!firebase.auth||!firebase.database){setLogin('','Could not load Firebase. Check your internet connection.');return}
+ try{firebase.initializeApp(CFG);net.auth=firebase.auth();net.db=firebase.database()}catch(e){setLogin('','Firebase settings are invalid: '+fbErr(e));return}
  let first=true;
  net.auth.onAuthStateChanged(u=>{if(u&&!net.ready&&!net.pendingName)startSession(u);else if(!u&&first){setLogin('');setMode('in')}first=false})}
 
 /* ---------- Panels ---------- */
 let dropMode=false;
-function uiInv(){let h='';for(let i=0;i<24;i++){const id=S.inv[i];h+=`<button class="sl${dropMode&&id?' drop':''}" data-i="${i}" aria-label="${id?IT[id].n:'Leeg vak'}" title="${id?IT[id].n:''}">${id?ico(id):''}</button>`}$('#inv').innerHTML=h}
+function uiInv(){let h='';for(let i=0;i<24;i++){const id=S.inv[i];h+=`<button class="sl${dropMode&&id?' drop':''}" data-i="${i}" aria-label="${id?IT[id].n:'Empty slot'}" title="${id?IT[id].n:''}">${id?ico(id):''}</button>`}$('#inv').innerHTML=h}
 $('#inv').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;const i=+b.dataset.i,id=S.inv[i];if(!id)return;
- if(dropMode){S.inv.splice(i,1);msg(`Je gooit ${IT[id].n.toLowerCase()} weg.`);dirty=true;uiInv();return}
- const it=IT[id];if(it.heal){const mx=lv('lev');if(S.hp>=mx){msg('Je bent al gezond.');return}S.inv.splice(i,1);S.hp=Math.min(mx,S.hp+it.heal);P.at=Math.max(P.at,1);msg(`Je eet ${it.n.toLowerCase()}. +${it.heal} levenspunten.`,'#cfe8b0');dirty=true;uiInv()}
- else if(it.raw)msg('Tik op een kampvuur om dit te koken.');else msg(`${it.n}: verkoop dit bij de handelaar of berg het op in de bank.`)});
+ if(dropMode){S.inv.splice(i,1);msg(`You drop the ${IT[id].n.toLowerCase()}.`);dirty=true;uiInv();return}
+ const it=IT[id];if(it.heal){const mx=lv('lev');if(S.hp>=mx){msg('You are already at full health.');return}S.inv.splice(i,1);S.hp=Math.min(mx,S.hp+it.heal);P.at=Math.max(P.at,1);msg(`You eat the ${it.n.toLowerCase()}. It heals ${it.heal} hitpoints.`,'#cfe8b0');dirty=true;uiInv()}
+ else if(it.raw)msg('Tap a campfire to cook this.');else msg(`${it.n}: sell it to the shopkeeper or store it in the bank.`)});
 $('#dropbtn').onclick=e=>{dropMode=!dropMode;e.currentTarget.setAttribute('aria-pressed',dropMode);uiInv()};
 function uiSk(){let h='',tot=0;for(const k in SK){const x=S.xp[k],l=lvOf(x);tot+=l;const a=XP[l],b=XP[Math.min(99,l+1)],p=l>=99?100:(x-a)/(b-a)*100;
- h+=`<div class="sk"><b>${SK[k].n}</b><span class="lv" style="color:${SK[k].c}">${l}</span><div><div class="bar"><i style="width:${p.toFixed(1)}%;background:${SK[k].c}"></i></div><small>${Math.floor(x).toLocaleString('nl-BE')} xp${l<99?` · nog ${Math.ceil(b-x).toLocaleString('nl-BE')} tot level ${l+1}`:''}</small></div></div>`}
- $('#t-sk').innerHTML=h+`<div class="tot">Totaal level: ${tot}</div>`;uiEq()}
+ h+=`<div class="sk"><b>${SK[k].n}</b><span class="lv" style="color:${SK[k].c}">${l}</span><div><div class="bar"><i style="width:${p.toFixed(1)}%;background:${SK[k].c}"></i></div><small>${Math.floor(x).toLocaleString('en-GB')} xp${l<99?` · ${Math.ceil(b-x).toLocaleString('en-GB')} to level ${l+1}`:''}</small></div></div>`}
+ $('#t-sk').innerHTML=h+`<div class="tot">Total level: ${tot}</div>`;uiEq()}
 function uiEq(){const e=S.eq,cb=Math.floor((lv('gev')*1.3+lv('lev'))/2.3);
- $('#t-eq').innerHTML=`<div class="eq"><b>Bijl</b><span>${TIER[e.axe]}</span></div><div class="eq"><b>Houweel</b><span>${TIER[e.pick]}</span></div><div class="eq"><b>Zwaard</b><span>${TIER[e.sword]}</span></div><div class="eq"><b>Visnet</b><span>Ja</span></div><div class="eq"><b>Hengel</b><span>${e.rod?'Ja':'Nee'}</span></div><div class="eq"><b>Gevechtslevel</b><span>${cb}</span></div><p style="color:var(--mut);font-size:13px">Betere spullen koop je bij de handelaar in het dorp.</p>`}
-const uiCoins=()=>{$('#cn').textContent=S.coins.toLocaleString('nl-BE');dirty=true};
+ $('#t-eq').innerHTML=`<div class="eq"><b>Axe</b><span>${TIER[e.axe]}</span></div><div class="eq"><b>Pickaxe</b><span>${TIER[e.pick]}</span></div><div class="eq"><b>Sword</b><span>${TIER[e.sword]}</span></div><div class="eq"><b>Fishing net</b><span>Yes</span></div><div class="eq"><b>Fishing rod</b><span>${e.rod?'Yes':'No'}</span></div><div class="eq"><b>Combat level</b><span>${cb}</span></div><p style="color:var(--mut);font-size:13px">Buy better gear from the shopkeeper in town.</p>`}
+const uiCoins=()=>{$('#cn').textContent=S.coins.toLocaleString('en-GB');dirty=true};
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-selected',x===b);for(const t of['inv','sk','eq','on'])$('#t-'+t).hidden=t!==b.dataset.tab});
 let hudS='';
 function hud(){const mx=lv('lev');S.hp=Math.min(S.hp,mx);const a=P.act;let st='';
- if(a&&a.t==='fight'&&!a.m.dead)st=`⚔ ${MON[a.m.k].n} (lvl ${MON[a.m.k].lvl}) ${a.m.hp}/${MON[a.m.k].hp}`;else if(a&&a.t==='res')st=RES[a.o.k].v+'…';else if(a&&a.t==='cook')st='Koken…';else if(a&&a.t==='follow'){const pe=net.peers.get(a.key);st=pe?`Volgt ${pname(pe)}`:''}
+ if(a&&a.t==='fight'&&!a.m.dead)st=`⚔ ${MON[a.m.k].n} (lvl ${MON[a.m.k].lvl}) ${a.m.hp}/${MON[a.m.k].hp}`;else if(a&&a.t==='res')st=RES[a.o.k].v+'…';else if(a&&a.t==='cook')st='Cooking…';else if(a&&a.t==='follow'){const pe=net.peers.get(a.key);st=pe?`Following ${pname(pe)}`:''}
  const k=S.hp+'|'+mx+'|'+st;if(k===hudS)return;hudS=k;$('#hpf').style.width=(S.hp/mx*100)+'%';$('#hpt').textContent=`${S.hp}/${mx}`;$('#st').textContent=st}
 
 /* ---------- Modals ---------- */
@@ -760,28 +762,28 @@ const close=()=>M.classList.remove('on');
 M.addEventListener('click',e=>{if(e.target===M)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const counts=a=>{const c={};for(const i of a)c[i]=(c[i]||0)+1;return c};
-function shop(){const c=counts(S.inv);let h=`<h2>Handelaar</h2><p style="margin:0;color:var(--mut)">Je hebt <b style="color:var(--gold)">${S.coins}</b> munten.</p><h3>Kopen</h3>`;
- h+=`<div class="row"><div class="ic">${ico('bread')}</div><div class="nm">Brood<small>Geneest 4 levenspunten</small></div><button data-buy="bread" ${S.coins<12||full()?'disabled':''}>12</button></div>`;
- SHOP.forEach((s,i)=>{const own=S.eq[s.k]>=s.t,lk=lv(s.s)<s.l;h+=`<div class="row"><div class="nm">${s.n}<small>${s.d}${lk?` · ${SK[s.s].n} ${s.l} nodig`:''}</small></div><button data-buy="${i}" ${own||lk||S.coins<s.p?'disabled':''}>${own?'In bezit':s.p}</button></div>`});
- h+=`<h3>Verkopen</h3>`;const ks=Object.keys(c);
- h+=ks.length?ks.map(k=>`<div class="row"><div class="ic">${ico(k)}</div><div class="nm">${IT[k].n} ×${c[k]}<small>${IT[k].v} per stuk</small></div><button data-sell="${k}">Verkoop (${IT[k].v*c[k]})</button></div>`).join(''):'<p style="color:var(--mut)">Je rugzak is leeg.</p>';
- h+=`<div class="mfoot">${ks.length?'<button data-sell="*">Verkoop alles</button>':''}<button data-x>Sluiten</button></div>`;MB.innerHTML=h;M.classList.add('on');MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+function shop(){const c=counts(S.inv);let h=`<h2>Shopkeeper</h2><p style="margin:0;color:var(--mut)">You have <b style="color:var(--gold)">${S.coins}</b> coins.</p><h3>Buy</h3>`;
+ h+=`<div class="row"><div class="ic">${ico('bread')}</div><div class="nm">Bread<small>Heals 4 hitpoints</small></div><button data-buy="bread" ${S.coins<12||full()?'disabled':''}>12</button></div>`;
+ SHOP.forEach((s,i)=>{const own=S.eq[s.k]>=s.t,lk=lv(s.s)<s.l;h+=`<div class="row"><div class="nm">${s.n}<small>${s.d}${lk?` · needs ${SK[s.s].n} ${s.l}`:''}</small></div><button data-buy="${i}" ${own||lk||S.coins<s.p?'disabled':''}>${own?'Owned':s.p}</button></div>`});
+ h+=`<h3>Sell</h3>`;const ks=Object.keys(c);
+ h+=ks.length?ks.map(k=>`<div class="row"><div class="ic">${ico(k)}</div><div class="nm">${IT[k].n} ×${c[k]}<small>${IT[k].v} each</small></div><button data-sell="${k}">Sell (${IT[k].v*c[k]})</button></div>`).join(''):'<p style="color:var(--mut)">Your inventory is empty.</p>';
+ h+=`<div class="mfoot">${ks.length?'<button data-sell="*">Sell all</button>':''}<button data-x>Close</button></div>`;MB.innerHTML=h;M.classList.add('on');MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if('x'in b.dataset)return close();
   if(b.dataset.buy==='bread'){S.coins-=12;add('bread');uiCoins();return shop()}
-  if(b.dataset.buy){const s=SHOP[+b.dataset.buy];S.coins-=s.p;S.eq[s.k]=s.t;msg(`Je koopt: ${s.n}.`,'#f2c14e');uiCoins();uiEq();return shop()}
-  if(b.dataset.sell){const k=b.dataset.sell;let g=0;S.inv=S.inv.filter(i=>{if(k==='*'||i===k){g+=IT[i].v;return false}return true});S.coins+=g;if(g)msg(`Verkocht voor ${g} munten.`,'#f2c14e');uiCoins();uiInv();shop()}}}
-function bank(){const ks=Object.keys(S.bank).filter(k=>S.bank[k]>0&&IT[k]);let h=`<h2>Bank</h2><p style="margin:0;color:var(--mut)">Veilig bewaren. Neem eruit wat je nodig hebt.</p><h3>In de bank</h3>`;
- h+=ks.length?ks.map(k=>`<div class="row"><div class="ic">${ico(k)}</div><div class="nm">${IT[k].n} ×${S.bank[k]}</div><button data-w="${k}" data-n="1">1</button><button data-w="${k}" data-n="99">Alles</button></div>`).join(''):'<p style="color:var(--mut)">De bank is leeg.</p>';
- h+=`<div class="mfoot"><button data-dep ${S.inv.length?'':'disabled'}>Alles opbergen</button><button data-x>Sluiten</button></div>`;MB.innerHTML=h;M.classList.add('on');MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.buy){const s=SHOP[+b.dataset.buy];S.coins-=s.p;S.eq[s.k]=s.t;msg(`You buy: ${s.n}.`,'#f2c14e');uiCoins();uiEq();return shop()}
+  if(b.dataset.sell){const k=b.dataset.sell;let g=0;S.inv=S.inv.filter(i=>{if(k==='*'||i===k){g+=IT[i].v;return false}return true});S.coins+=g;if(g)msg(`Sold for ${g} coins.`,'#f2c14e');uiCoins();uiInv();shop()}}}
+function bank(){const ks=Object.keys(S.bank).filter(k=>S.bank[k]>0&&IT[k]);let h=`<h2>Bank</h2><p style="margin:0;color:var(--mut)">Keep your items safe. Take out what you need.</p><h3>In the bank</h3>`;
+ h+=ks.length?ks.map(k=>`<div class="row"><div class="ic">${ico(k)}</div><div class="nm">${IT[k].n} ×${S.bank[k]}</div><button data-w="${k}" data-n="1">1</button><button data-w="${k}" data-n="99">All</button></div>`).join(''):'<p style="color:var(--mut)">The bank is empty.</p>';
+ h+=`<div class="mfoot"><button data-dep ${S.inv.length?'':'disabled'}>Deposit all</button><button data-x>Close</button></div>`;MB.innerHTML=h;M.classList.add('on');MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if('x'in b.dataset)return close();
-  if('dep'in b.dataset){for(const i of S.inv)S.bank[i]=(S.bank[i]||0)+1;S.inv=[];msg('Je bergt alles op in de bank.');dirty=true;uiInv();return bank()}
-  if(b.dataset.w){const k=b.dataset.w;let n=+b.dataset.n;while(n--&&S.bank[k]>0&&!full()){S.bank[k]--;S.inv.push(k)}if(full())msg('Je rugzak is vol.');dirty=true;uiInv();bank()}}}
-$('#me').onclick=()=>{MB.innerHTML=`<h2>Account</h2><p>Ingelogd als <b id="mnm"></b>.</p><div class="mfoot"><button data-reset>Opnieuw beginnen</button><button data-out>Uitloggen</button><button data-x>Sluiten</button></div>`;$('#mnm').textContent=net.uname;M.classList.add('on');
+  if('dep'in b.dataset){for(const i of S.inv)S.bank[i]=(S.bank[i]||0)+1;S.inv=[];msg('You deposit everything in the bank.');dirty=true;uiInv();return bank()}
+  if(b.dataset.w){const k=b.dataset.w;let n=+b.dataset.n;while(n--&&S.bank[k]>0&&!full()){S.bank[k]--;S.inv.push(k)}if(full())msg('Your inventory is full.');dirty=true;uiInv();bank()}}}
+$('#me').onclick=()=>{MB.innerHTML=`<h2>Account</h2><p>Logged in as <b id="mnm"></b>.</p><div class="mfoot"><button data-reset>Start over</button><button data-out>Log out</button><button data-x>Close</button></div>`;$('#mnm').textContent=net.uname;M.classList.add('on');
  MB.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if('x'in b.dataset)return close();
-  if('out'in b.dataset){b.disabled=true;b.textContent='Bezig…';if(dirty)save();await cloudSave();try{await net.pref.remove()}catch(err){}try{net.db.goOffline()}catch(err){}await net.auth.signOut();location.reload();return}
-  if('reset'in b.dataset){MB.innerHTML=`<h2>Opnieuw beginnen?</h2><p>Al je levels, spullen en munten gaan verloren. Je account blijft bestaan.</p><div class="mfoot"><button data-x>Annuleren</button><button data-ok style="background:var(--acc);color:#1a0b06;border-color:var(--acc)">Opnieuw beginnen</button></div>`;
-   MB.onclick=ev=>{const c=ev.target.closest('button');if(!c)return;if('ok'in c.dataset){applySave(fresh());save();cloudSave();logA.length=0;msg('Een nieuw avontuur begint!','#f2c14e')}close()}}}};
+  if('out'in b.dataset){b.disabled=true;b.textContent='Please wait…';if(dirty)save();await cloudSave();try{await net.pref.remove()}catch(err){}try{net.db.goOffline()}catch(err){}await net.auth.signOut();location.reload();return}
+  if('reset'in b.dataset){MB.innerHTML=`<h2>Start over?</h2><p>All your levels, items and coins will be lost. Your account stays.</p><div class="mfoot"><button data-x>Cancel</button><button data-ok style="background:var(--acc);color:#1a0b06;border-color:var(--acc)">Start over</button></div>`;
+   MB.onclick=ev=>{const c=ev.target.closest('button');if(!c)return;if('ok'in c.dataset){applySave(fresh());save();cloudSave();logA.length=0;msg('A new adventure begins!','#f2c14e')}close()}}}};
 
 /* ---------- Start ---------- */
 uiInv();uiSk();uiCoins();uiOnline();dirty=false;
