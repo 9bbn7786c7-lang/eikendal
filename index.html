@@ -1037,9 +1037,10 @@ const pname=e=>e.q.n||'Player';
 const colorFor=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return`hsl(${h%360},62%,48%)`};
 function myAct(){const a=P.act;if(!a||!P.acting)return'';if(a.t==='fight')return rangedW()&&!autoSpell()?'rng':'gev';if(a.t==='fletch')return'fletch';if(a.t==='cook')return'kook';if(a.t==='fm')return'fm';if(a.t==='altar')return'pray';if(a.t==='res')return RES[a.o.k].sk;return''}
 function pushPres(force){if(!net.pref||!net.on)return;
- const d={n:net.uname,x:P.x,y:P.y,f:P.face,a:myAct(),df:wearDef(),hp:S.duel?Math.max(0,S.hp):0,mh:S.duel?lv('lev'):0,cn:CN?[CN.x,CN.y]:0,cp:S.wear.cape?IT[S.wear.cape].c:'',c:P.col,w:S.wear.weapon?IT[S.wear.weapon].mt+1:0,ar:armIdx(),tl:totalLv(),cb:combatLv(),say:P.say,st:P.sayT,fi:tfires.filter(f=>f.mine).map(f=>[f.x,f.y,Math.round(f.until)]).slice(0,10),dep:objs.filter(o=>o.dep>0&&o.mine).map(o=>o.i).slice(0,60)};
+ const d={n:net.uname,x:P.x,y:P.y,f:P.face,a:myAct(),df:wearDef(),hp:S.duel?Math.max(0,S.hp):0,mh:S.duel?lv('lev'):0,cn:CN?[CN.x,CN.y]:0,cp:S.wear.cape?IT[S.wear.cape].c:'',c:P.col,w:S.wear.weapon&&Number.isInteger(IT[S.wear.weapon].mt)?IT[S.wear.weapon].mt+1:0,ar:armIdx(),tl:totalLv(),cb:combatLv(),say:P.say,st:P.sayT,fi:tfires.filter(f=>f.mine).map(f=>[f.x,f.y,Math.round(f.until)]).slice(0,10),dep:objs.filter(o=>o.dep>0&&o.mine).map(o=>o.i).slice(0,60)};
+ for(const k in d)if(typeof d[k]==='number'&&!Number.isFinite(d[k]))d[k]=0;
  const j=JSON.stringify(d),now=Date.now();if(!force&&(j===net.last||now-net.lastSend<250))return;net.last=j;net.lastSend=now;
- net.pref.set(d).catch(()=>{})}
+ try{net.pref.set(d).catch(()=>{})}catch(e){reportErr(e,'presence')}}
 const int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d;
 function readQ(r){r=r||{};return{n:typeof r.n==='string'?r.n.replace(/[^A-Za-z0-9_ ]/g,'').slice(0,16):'',df:int(r.df,0,400,0),hp:int(r.hp,0,99,0),mh:int(r.mh,0,99,0),cn:Array.isArray(r.cn)&&Number.isInteger(r.cn[0])&&Number.isInteger(r.cn[1])&&inb(r.cn[0],r.cn[1])?r.cn:null,cp:typeof r.cp==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(r.cp)?r.cp:'',x:int(r.x,0,W-1,15),y:int(r.y,0,H-1,18),f:r.f===-1?-1:1,a:ACTS.includes(r.a)?r.a:'',
  c:typeof r.c==='string'&&/^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([\d\s.,%]+\))$/.test(r.c)?r.c:'#8a8f98',w:int(r.w,0,6,0),ar:Array.isArray(r.ar)&&r.ar.length===6?r.ar.map(v=>int(v,-1,5,-1)):[-1,-1,-1,-1,-1,-1],tl:int(r.tl,6,999,0),cb:int(r.cb,1,99,0),
@@ -1371,7 +1372,7 @@ function drawMap(){const c=$('#wmc'),box=c.parentElement.getBoundingClientRect()
 const wornIds=()=>SLOTS.map(s=>S.wear[s]).filter(Boolean);
 const wearAtk=()=>wornIds().reduce((a,id)=>a+(IT[id].atk||0),0);
 const wearDef=()=>wornIds().reduce((a,id)=>a+(IT[id].def||0),0);
-const armIdx=()=>['weapon','shield','head','body','legs','feet'].map(s=>S.wear[s]?IT[S.wear[s]].mt:-1);
+const armIdx=()=>['weapon','shield','head','body','legs','feet'].map(s=>{const id=S.wear[s],t=id&&IT[id]?IT[id].mt:-1;return Number.isInteger(t)?t:-1});
 function wearItem(i){const id=S.inv[i],it=IT[id];if(!it||!it.slot)return;
  if(lv('gev')<it.wl){msg(`You need Combat level ${it.wl} to wear ${it.n.toLowerCase()}.`,'#ff8a6a');return}
  if(it.ml&&lv('mag')<it.ml){msg(`You need Magic level ${it.ml} to wear ${it.n.toLowerCase()}.`,'#ff8a6a');return}
