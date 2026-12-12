@@ -3,7 +3,8 @@
     "saves": {
       ".read": "auth != null",
       ".indexOn": [
-        "tl"
+        "tl",
+        "u"
       ],
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
@@ -14,7 +15,7 @@
       ".read": "auth != null",
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 16 && (!newData.child('say').exists() || newData.child('say').val().length <= 80)"
+        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 16 && (!newData.child('say').exists() || newData.child('say').val().length <= 80) && (!newData.child('say').exists() || newData.child('say').val() === '' || !(root.child('mutes').child(auth.uid).val() > now))"
       }
     },
     "admins": {
@@ -23,7 +24,7 @@
     },
     "announce": {
       ".read": "auth != null",
-      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('ranks').child(auth.uid).val() === 'moderator')",
       ".validate": "newData.hasChildren(['text', 't']) && newData.child('text').isString() && newData.child('text').val().length <= 120"
     },
     "tradereq": {
@@ -48,7 +49,7 @@
       ],
       "$k": {
         ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || now - data.child('t').val() > 119000)))",
-        ".validate": "newData.hasChildren(['id', 'x', 'y', 'by', 't']) && newData.child('t').val() === now && newData.child('id').isString() && newData.child('id').val().length <= 20 && newData.child('x').isNumber() && newData.child('y').isNumber()"
+        ".validate": "newData.hasChildren(['id', 'x', 'y', 'by', 't']) && newData.child('t').val() === now && newData.child('id').isString() && newData.child('id').val().length <= 40 && newData.child('x').isNumber() && newData.child('y').isNumber()"
       }
     },
     "ge": {
@@ -68,6 +69,36 @@
         "$k": {
           ".write": "auth != null && ((!data.exists() && newData.exists()) || (auth.uid === $uid && !newData.exists()))",
           ".validate": "newData.hasChildren(['c']) && newData.child('c').isNumber()"
+        }
+      }
+    },
+    "ranks": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".validate": "newData.isString() && (newData.val() === 'moderator' || newData.val() === 'donator')"
+      }
+    },
+    "mutes": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('ranks').child(auth.uid).val() === 'moderator')",
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "kicks": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('ranks').child(auth.uid).val() === 'moderator')",
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "pm": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$k": {
+          ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid && !(root.child('mutes').child(auth.uid).val() > now)) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "newData.hasChildren(['f','n','m']) && newData.child('m').isString() && newData.child('m').val().length <= 120 && newData.child('n').isString() && newData.child('n').val().length <= 16"
         }
       }
     }

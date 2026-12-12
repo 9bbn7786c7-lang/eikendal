@@ -157,6 +157,47 @@ Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het
 - **Small fishing net** voor shrimps, **fishing rod** voor trout en salmon, **lobster pot** voor lobsters.
 - Nieuwe spelers beginnen met een bronze axe, bronze pickaxe en small net. Bestaande spelers krijgen hun oude gereedschap automatisch als items (in de bank als de rugzak vol is).
 
+## Update: ranks, vrienden, GE 2.0, capes, cannon en arena
+
+**Commando's** — typ `::commands` voor een venster met alle commando's die jouw rank mag gebruiken.
+
+| Rank | Commando's |
+|---|---|
+| Iedereen | `::commands`, `::drop <monster>` (droptabel), `::players` |
+| Moderator (zilveren kroon) | `::announce <tekst>`, `::mute <naam> <minuten>`, `::unmute <naam>`, `::kick <naam>`, `::goto <naam>` |
+| Owner (gouden kroon) | alles, plus `::rank <naam> <normal\|donator\|moderator>` |
+
+**Gebruikersnamen** mogen nu spaties bevatten (bv. `The owner`). `The owner` en `theowner` zijn twee verschillende accounts.
+
+**Vrienden en privéberichten** — Online-tab: voeg vrienden toe op naam, zie wie online is en stuur een bericht.
+
+**Grand Exchange 2.0**
+- Zoek naar *elk* item in het spel en plaats een **kooporder** met je eigen prijs. Zodra iemand verkoopt voor jouw prijs of minder, krijg je het meteen. Bij meerdere kopers krijgt maar één speler het item.
+- Verkopen gaat eerst naar de hoogste kooporder.
+- Afgehandelde aanbiedingen verdwijnen vanzelf zodra je je munten/items ophaalt.
+- Nieuw tabblad **History**, en een **Bank**-knop (ook via rechtsklik op een GE Clerk).
+
+**Bank-notes** — kies in de bank *Withdraw as: Note* om items als stapel (note) op te nemen. Notes leg je terug met *Deposit all*, en je kunt ze op de GE verkopen.
+
+**Uitrusting**
+- Nieuwe vakken: **cape**, **gloves** en **ring** (ringen volgen later).
+- Bijlen en houwelen kun je ook in het wapenvak dragen (en dan gewoon hakken/mijnen).
+- **Magic-gear**: wizard-set en staffs (Wizard Wendell), mystic-set (Archmage Elara in Highkeep), staff of air/fire geven oneindig air/fire runes, ancient staff (drop). Magic bonus verhoogt raak- en schadekans van spreuken.
+- **Ranged-gear**: leather (Lumberjack Liam), green/blue d'hide (Highkeep Armoury), red/black d'hide (slayer-drops). Ranged bonus verhoogt raak- en schadekans.
+
+**Skillcapes** — **Cape Merchant Aldric** bij de Grand Exchange: een cape per skill bij level 99 (99.000 munten), de **Max cape** bij 99 in alles (2.277.000) en de **Quest point cape** bij alle quests. Capes zijn niet te ruilen, verkopen of droppen (wel te vernietigen en opnieuw te kopen).
+
+**Quests** — tik op een quest voor een stappenlijst; afgewerkte stappen zijn doorstreept.
+
+**Wereldkaart** — slepen met de muis, zoomen met het scrollwiel of − / +.
+
+**Dwarf multicannon** (zelf smeden)
+- Op het aambeeld: cannon base (4 adamant bars, Smithing 60), stand (4 adamant, 65), barrels (4 rune, 75), furnace (4 rune, 80).
+- Cannonballs: in de oven met een **ammo mould** (Smith Garrick / Foreman Duncan) en iron bars, Smithing 35, 4 per bar.
+- Tik de cannon base in je rugzak om hem op te zetten, tik de cannon om te laden (max 30) en te vuren. Hij schiet zelf op monsters binnen 6 vakjes; die komen dan allemaal op jou af (multi-combat). Rechtsklik → *Pick up* om hem op te ruimen.
+
+**Ironhold en de Duel Arena** — nieuwe stad ten westen (teleport: *Ironhold Teleport*, Magic 22, of `::tp ironhold`). Rechtsklik een speler in Ironhold → **Challenge**. Kies samen de inzet (munten en items), accepteer twee keer en vecht in de arena. De winnaar krijgt alles. Wie tijdens het gevecht uitlogt, verliest.
+
 ## Ranged
 
 - **Bogen** (vuren pijlen): shortbow, oak, willow, yew en magic shortbow. Hoe beter de boog, hoe betere pijlen hij aankan (shortbow tot iron, magic shortbow tot dragon).
@@ -256,6 +297,7 @@ De eigenaar typt commando's in de chat:
 | `::xp <skill> <amount>` | Geeft xp |
 | `::item <name\|all> [amount]` | Geeft items (wat niet past, gaat naar de bank) |
 | `::coins <amount>` | Geeft munten |
+| `::rank <naam> <rank>` | Geef iemand een rank (owner) |
 | `::gear` | Geeft een dragon axe, dragon pickaxe, hengel, visnet en lobster pot |
 | `::heal` | Volledig genezen |
 | `::tp <place>` of `::tp <x> <y>` | Teleporteren (oakvale, town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island, ge, highkeep, falconridge, sandport, willowmere, dunestead, desert, swamp, pines) |
