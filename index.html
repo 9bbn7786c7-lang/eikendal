@@ -138,6 +138,35 @@ nav button{padding:6px 4px;font-size:13px}#onc{color:var(--acc)}
 <button id="lgo">Inloggen</button>
 <p id="lnote">Bezig met laden…</p>
 </form></div>
+<style>
+#cmenu{position:fixed;z-index:8;min-width:190px;max-width:min(320px,94vw);background:#0d1d15;border:2px solid #5b4a2a;border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#cmenu[hidden]{display:none}
+.cmh{font:700 13px 'Pixelify Sans',sans-serif;color:#cdbb8c;padding:4px 8px;border-bottom:1px solid #2e3b2a;margin-bottom:2px}
+#cmenu button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;min-height:38px;padding:6px 10px;font-size:15px}
+#cmenu button:hover,#cmenu button:focus-visible{background:#24493a}
+#cmenu button b{color:#f2e27a;font-weight:800}
+#toasts{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:62px;display:grid;gap:8px;width:min(420px,94vw)}
+.toast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#2a1f3d;border:2px solid #9a7ad8;border-radius:12px;padding:8px 12px;font-weight:700}
+.toast span{flex:1;min-width:150px}.toast button{min-height:36px}
+button.pri{background:var(--acc);color:#1a0b06;border-color:var(--acc);font-weight:800}
+#trade{position:fixed;inset:0;z-index:6;background:rgba(5,12,8,.72);display:grid;place-items:center;padding:12px}
+#trade[hidden]{display:none}
+#tbox{background:var(--pan);border:2px solid #9a7ad8;border-radius:14px;width:min(620px,100%);max-height:92dvh;overflow:auto;padding:16px}
+#tbox h2{font:700 22px 'Pixelify Sans';margin:0 0 6px}#tbox h3{font-size:14px;color:var(--mut);margin:12px 0 6px;font-weight:800}
+.tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcols section{background:var(--slot);border-radius:10px;padding:4px 10px 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;min-height:48px}
+.tgrid .note{grid-column:1/-1;margin:6px 0}
+.tcl{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:14px}
+.tcl input{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:#0b1912;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.tco{margin:8px 0 0;font-weight:700;color:var(--gold)}
+.tlist{margin:0;padding-left:20px;font-size:16px;font-weight:700}.tlist li{padding:2px 0}
+.tst{min-height:1.4em;color:#e7d9ff;font-weight:700;margin:12px 0 0}
+@media(max-width:520px){.tcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="cmenu" role="menu" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="trade" role="dialog" aria-modal="true" hidden><div id="tbox"></div></div>
 <div id="modal" role="dialog" aria-modal="true"><div id="mb"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.4.0/firebase-app-compat.js"></script>
@@ -263,7 +292,6 @@ const stop=()=>{P.act=null};
 
 /* ---------- Input ---------- */
 let cam={x:0,y:0},ts=36,vw=1,vh=1,dpr=1;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();tap(Math.floor((e.clientX-r.left)/ts+cam.x),Math.floor((e.clientY-r.top)/ts+cam.y))});
 function tap(tx,ty){if(!inb(tx,ty))return;
  const m=mons.find(m=>!m.dead&&((m.x===tx&&m.y===ty)||(Math.round(m.px)===tx&&Math.round(m.py)===ty)));
  if(m){if(!goTo(adjG(m.x,m.y))){msg('Daar kun je niet bij.');return}m.f=true;P.act={t:'fight',m,rp:0};P.at=.3;return}
@@ -307,7 +335,8 @@ function upd(dt){time+=dt;P.acting=false;
  if(P.path.length){const[tx,ty]=P.path[0],dx=tx-P.px,dy=ty-P.py,d=Math.hypot(dx,dy),sp=4.3*dt;if(dx)P.face=Math.sign(dx);P.step+=dt;
   if(d<=sp){P.px=P.x=tx;P.py=P.y=ty;P.path.shift();S.x=tx;S.y=ty;dirty=true}else{P.px+=dx/d*sp;P.py+=dy/d*sp}}
  const a=P.act;
- if(a&&!P.path.length){
+ if(a&&a.t==='follow')followTick(a,dt);
+ else if(a&&!P.path.length){
   if(a.t==='fight'){const m=a.m;if(m.dead)stop();
    else if(!isAdj(P.x,P.y,m.x,m.y)){a.rp-=dt;if(a.rp<=0){a.rp=.35;if(!goTo(adjG(m.x,m.y))){msg('Je kunt het monster niet bereiken.');stop()}}}
    else{P.face=Math.sign(m.x-P.x)||P.face;P.acting=true;P.at-=dt;if(P.at<=0){P.at=1.5;hitM(m)}}}
@@ -525,6 +554,127 @@ function watchOwner(){
  net.db.ref('announce').on('value',s=>{const v=s.val();const first=!net.annInit;net.annInit=true;if(!v||typeof v.text!=='string')return;const t=+v.t||0;if(t<=net.annT)return;net.annT=t;
   if(first&&Date.now()-t>120000)return;const txt=v.text.replace(/[\u0000-\u001f\u007f-\u009f]/g,'').slice(0,120);banner(`Eigenaar: ${txt}`,7000);msg(`Mededeling van de eigenaar: ${txt}`,C)},()=>{})}
 
+/* ---------- Rechtsklikmenu, volgen en handelen ---------- */
+const tileAt=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/ts+cam.x),Math.floor((e.clientY-r.top)/ts+cam.y)]};
+const CM=$('#cmenu');
+function hideMenu(){CM.hidden=true}
+function walkHere(tx,ty){stop();P.path.length&&(P.path=[P.path[0]]);if(walk(tx,ty)){if(goTo((x,y)=>x===tx&&y===ty))P.mk={x:tx,y:ty,a:0}}else goTo(adjG(tx,ty))}
+function openMenu(cx,cy,t){if(!inb(t[0],t[1]))return;const[tx,ty]=t,opts=[];
+ for(const e of net.peers.values())if(Math.round(e.rx)===tx&&Math.round(e.ry)===ty){const n=pname(e);
+  opts.push(['Volg',n,()=>follow(e.key)],['Handel met',n,()=>tradeWith(e)])}
+ const m=mons.find(m=>!m.dead&&m.x===tx&&m.y===ty);if(m)opts.push(['Aanvallen',`${MON[m.k].n} (level ${MON[m.k].lvl})`,()=>tap(tx,ty)]);
+ if(tx===NPC.x&&ty===NPC.y)opts.push(['Handelen','Handelaar',()=>tap(tx,ty)]);
+ const o=og[I(tx,ty)];if(o){const r=RES[o.k];opts.push([r?r.v:o.k==='fire'?'Koken op':'Openen',r?r.n:o.k==='fire'?'Kampvuur':'Bank',()=>tap(tx,ty)])}
+ opts.push(['Loop hierheen','',()=>walkHere(tx,ty)],['Annuleren','',()=>{}]);
+ CM.replaceChildren(el('div','cmh','Kies een optie'),...opts.map(([v,n,f])=>{const b=el('button');b.append(el('span',null,v+(n?' ':'')));if(n)b.append(el('b',null,n));b.onclick=()=>{hideMenu();f()};return b}));
+ CM.hidden=false;const w=CM.offsetWidth,h=CM.offsetHeight;CM.style.left=clamp(cx-w/2,4,innerWidth-w-4)+'px';CM.style.top=clamp(cy-8,4,innerHeight-h-4)+'px'}
+addEventListener('pointerdown',e=>{if(!CM.hidden&&!CM.contains(e.target))hideMenu()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')hideMenu()});
+let lp=null;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button!==0)return;const t=tileAt(e);
+ lp={x:e.clientX,y:e.clientY,t,fired:false};lp.tm=setTimeout(()=>{if(lp){lp.fired=true;openMenu(lp.x,lp.y,lp.t)}},480)});
+cv.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>12){clearTimeout(lp.tm);lp=null}});
+cv.addEventListener('pointerup',()=>{if(!lp)return;clearTimeout(lp.tm);if(!lp.fired)tap(lp.t[0],lp.t[1]);lp=null});
+cv.addEventListener('pointercancel',()=>{if(lp){clearTimeout(lp.tm);lp=null}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(lp){clearTimeout(lp.tm);lp=null}openMenu(e.clientX,e.clientY,tileAt(e))});
+
+function follow(key){const e=net.peers.get(key);if(!e)return;stop();P.act={t:'follow',key,rp:0,lx:-1,ly:-1};msg(`Je volgt ${pname(e)}.`)}
+function followTick(a,dt){const e=net.peers.get(a.key);if(!e){msg('De speler die je volgde is weg.');stop();return}
+ a.rp-=dt;if(a.rp>0)return;a.rp=.3;const tx=e.q.x,ty=e.q.y;
+ if(tx===a.lx&&ty===a.ly&&(P.path.length||isAdj(P.x,P.y,tx,ty)||(P.x===tx&&P.y===ty)))return;
+ a.lx=tx;a.ly=ty;if(isAdj(P.x,P.y,tx,ty))return;if(!goTo(adjG(tx,ty)))goTo((x,y)=>Math.abs(x-tx)+Math.abs(y-ty)<=2)}
+
+/* Handel */
+const TR={id:null,ref:null,side:null,os:null,other:null,oname:'',k:null,v:null,stage:null,pending:null};
+net.reqs={};
+const tid=(x,y)=>x<y?`${x}_${y}`:`${y}_${x}`;
+const cleanList=l=>(Array.isArray(l)?l:l&&typeof l==='object'?Object.values(l):[]).filter(i=>IT[i]).slice(0,24);
+function countList(l){const c={};for(const i of l)c[i]=(c[i]||0)+1;return c}
+function tradeWith(e){if(!net.db||!net.on){msg('Je bent niet verbonden met de wereld.','#ff8a6a');return}
+ if(TR.id){msg('Je bent al aan het handelen.');return}
+ if(net.reqs[e.key]){acceptReq(e.key);return}
+ const k=Math.random().toString(36).slice(2,12),name=pname(e);
+ net.db.ref(`tradereq/${e.key}/${net.uid}`).set({n:net.uname,k,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{
+  msg(`Handelsverzoek gestuurd naar ${name}.`,'#c9a6ff');
+  if(TR.pending)TR.pending.ref.off();
+  const id=tid(net.uid,e.key),ref=net.db.ref('trades/'+id);
+  TR.pending={to:e.key,k,ref,name,until:Date.now()+60000};
+  ref.on('value',s=>{const v=s.val();if(!TR.pending||TR.pending.k!==k)return;if(v&&v.k===k&&v.s==='offer'&&!TR.id){ref.off();TR.pending=null;openTrade(id,'a',e.key,name,k)}},()=>{});
+  setTimeout(()=>{if(TR.pending&&TR.pending.k===k){TR.pending.ref.off();TR.pending=null;net.db.ref(`tradereq/${e.key}/${net.uid}`).remove().catch(()=>{})}},60000)
+ }).catch(err=>msg('Handelsverzoek mislukt: '+fbErr(err),'#ff8a6a'))}
+function acceptReq(from){const r=net.reqs[from];if(!r||TR.id)return;hideToast(from);
+ const id=tid(net.uid,from);
+ net.db.ref('trades/'+id).set({a:from,b:net.uid,na:r.n,nb:net.uname,k:r.k,s:'offer',oa:[],ob:[],ca:0,cb:0,acc:{a:false,b:false},mod:'',t:firebase.database.ServerValue.TIMESTAMP})
+  .then(()=>{net.db.ref(`tradereq/${net.uid}/${from}`).remove().catch(()=>{});openTrade(id,'b',from,r.n,r.k)})
+  .catch(err=>msg('Handelen mislukt: '+fbErr(err),'#ff8a6a'))}
+function declineReq(from){hideToast(from);net.db.ref(`tradereq/${net.uid}/${from}`).remove().catch(()=>{})}
+const TOASTS=$('#toasts');
+function showToast(from,name){hideToast(from);const d=el('div','toast');d.dataset.from=from;d.append(el('span',null,`${name} wil met je handelen.`));
+ const y=el('button','pri','Handelen'),n=el('button',null,'Nee');y.onclick=()=>acceptReq(from);n.onclick=()=>declineReq(from);d.append(y,n);TOASTS.append(d);
+ setTimeout(()=>hideToast(from),60000)}
+function hideToast(from){for(const t of TOASTS.querySelectorAll('.toast'))if(t.dataset.from===from)t.remove()}
+function watchTrades(){let first=true;const rr=net.db.ref('tradereq/'+net.uid);
+ rr.on('value',s=>{const v=s.val()||{};
+  if(first){first=false;for(const f in v)net.db.ref(`tradereq/${net.uid}/${f}`).remove().catch(()=>{});net.reqs={};return}
+  const next={};for(const from in v){const r=v[from];if(!r||typeof r.k!=='string')continue;
+   const n=String(r.n||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'Een speler';next[from]={n,k:r.k};
+   if(!net.reqs[from]||net.reqs[from].k!==r.k){msg(`${n} wil met je handelen. Rechtsklik op ${n} of tik op Handelen.`,'#c9a6ff');showToast(from,n)}}
+  for(const from in net.reqs)if(!next[from])hideToast(from);net.reqs=next},()=>{});
+ const p=S.pendingTrade;if(p&&p.id){net.db.ref('trades/'+p.id).once('value').then(s=>{const v=s.val();if(v&&v.k===p.k&&v.s==='done')applyTrade(v,p.side);else{S.pendingTrade=null;dirty=true}}).catch(()=>{})}}
+function openTrade(id,side,other,oname,k){Object.assign(TR,{id,side,os:side==='a'?'b':'a',other,oname,k,v:null,stage:null,ref:net.db.ref('trades/'+id)});
+ TR.ref.onDisconnect().update({s:'cancel'}).catch(()=>{});
+ TR.ref.on('value',onTrade,()=>closeTrade('De handel is weggevallen.'));
+ $('#trade').hidden=false;msg(`Je handelt met ${oname}.`,'#c9a6ff')}
+function closeTrade(note){if(TR.ref){TR.ref.off();TR.ref.onDisconnect().cancel().catch(()=>{})}
+ Object.assign(TR,{id:null,ref:null,v:null,stage:null});$('#trade').hidden=true;if(note)msg(note,'#c9a6ff')}
+function onTrade(s){const v=s.val();if(!TR.id)return;if(!v||v.k!==TR.k){closeTrade('De handel is gestopt.');return}TR.v=v;
+ if(v.s==='cancel'){closeTrade('De handel is geannuleerd.');return}
+ if(v.s==='done'){applyTrade(v,TR.side);closeTrade();return}
+ if(v.s==='confirm'&&!(S.pendingTrade&&S.pendingTrade.k===v.k)){S.pendingTrade={id:TR.id,k:v.k,side:TR.side};save();cloudSave()}
+ renderTrade()}
+function trTx(fn){if(!TR.ref)return;TR.ref.transaction(cur=>{if(!cur||cur.k!==TR.k)return cur;const r=fn(cur);return r===undefined?undefined:r}).catch(()=>{})}
+function myOffer(){return TR.v?cleanList(TR.v['o'+TR.side]):[]}
+function theirOffer(){return TR.v?cleanList(TR.v['o'+TR.os]):[]}
+function availInv(){const left=countList(myOffer()),out=[];for(const i of S.inv){if(left[i]>0){left[i]--;continue}out.push(i)}return out}
+function setOffer(list,coins){const sd=TR.side;trTx(c=>{if(c.s!=='offer')return;c['o'+sd]=list;c['c'+sd]=coins;c.acc={a:false,b:false};c.mod=sd;return c})}
+function tradeAccept(){const v=TR.v;if(!v)return;
+ if(v.s==='offer'){const free=24-(S.inv.length-myOffer().length);if(theirOffer().length>free){msg('Je hebt niet genoeg plek in je rugzak voor deze handel.','#ff8a6a');renderTrade('Niet genoeg plek in je rugzak.');return}
+  if((+v['c'+TR.side]||0)>S.coins){msg('Je hebt niet genoeg munten.','#ff8a6a');return}}
+ const sd=TR.side,od=TR.os;trTx(c=>{const acc=Object.assign({a:false,b:false},c.acc);acc[sd]=true;
+  if(c.s==='offer'){if(acc[od]){c.s='confirm';c.acc={a:false,b:false}}else c.acc=acc;return c}
+  if(c.s==='confirm'){if(acc[od]){c.s='done';c.acc=acc}else c.acc=acc;return c}})}
+function tradeDecline(){trTx(c=>{if(c.s==='offer'||c.s==='confirm'){c.s='cancel';return c}})}
+function applyTrade(v,side){if(S.lastTradeK===v.k)return;const os=side==='a'?'b':'a';
+ const mine=cleanList(v['o'+side]),theirs=cleanList(v['o'+os]),mc=Math.max(0,Math.floor(+v['c'+side]||0)),tc=Math.max(0,Math.floor(+v['c'+os]||0));
+ for(const id of mine){const ix=S.inv.indexOf(id);if(ix>=0)S.inv.splice(ix,1)}
+ S.coins=Math.max(0,S.coins-mc)+tc;for(const id of theirs)give(id,1);
+ S.lastTradeK=v.k;S.pendingTrade=null;save();cloudSave();uiInv();uiCoins();
+ msg(`Handel voltooid met ${side==='a'?v.nb:v.na}.`,'#9fe07a')}
+function describe(list,coins){const c=countList(list),out=Object.keys(c).map(i=>`${c[i]}× ${IT[i].n}`);if(coins>0)out.push(`${coins.toLocaleString('nl-BE')} munten`);return out.length?out:['Niets']}
+function slot(id,onclick){const b=el('button','sl');b.innerHTML=ico(id);b.title=IT[id].n;b.setAttribute('aria-label',IT[id].n);if(onclick)b.onclick=onclick;else b.disabled=true;return b}
+function renderTrade(warn){const v=TR.v,box=$('#tbox');if(!v)return;const me=TR.side,ot=TR.os,acc=v.acc||{};
+ let st='';if(acc[me]&&!acc[ot])st=`Wachten tot ${TR.oname} accepteert…`;else if(acc[ot]&&!acc[me])st=`${TR.oname} heeft geaccepteerd.`;else if(v.s==='offer'&&v.mod===ot)st=`${TR.oname} heeft het aanbod aangepast.`;if(warn)st=warn;
+ if(TR.stage!==v.s){TR.stage=v.s;
+  if(v.s==='offer'){box.replaceChildren();const h=el('h2',null,`Handelen met ${TR.oname}`);
+   const cols=el('div','tcols'),a=el('section'),b=el('section');a.append(el('h3',null,'Jouw aanbod'),el('div','tgrid tmy'));
+   const lab=el('label','tcl','Munten ');const inp=el('input');inp.type='number';inp.min='0';inp.inputMode='numeric';inp.id='tcoins';lab.append(inp);a.append(lab);
+   b.append(el('h3',null,`Aanbod van ${TR.oname}`),el('div','tgrid tthem'),el('p','tco'));cols.append(a,b);
+   const foot=el('div','mfoot'),d=el('button',null,'Weigeren'),ac=el('button','pri','Accepteren');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
+   box.append(h,cols,el('h3',null,'Jouw rugzak (tik om aan te bieden)'),el('div','tgrid tinv'),el('p','tst'),foot);
+   inp.addEventListener('change',()=>{let n=Math.floor(+inp.value||0);n=clamp(n,0,S.coins);inp.value=n||'';setOffer(myOffer(),n)})}
+  else{box.replaceChildren();const foot=el('div','mfoot'),d=el('button',null,'Weigeren'),ac=el('button','pri','Accepteren');d.onclick=tradeDecline;ac.onclick=tradeAccept;ac.id='tacc';foot.append(d,ac);
+   const ul1=el('ul','tlist'),ul2=el('ul','tlist');
+   box.append(el('h2',null,'Handel bevestigen'),el('p','note',`Controleer goed wat je geeft en krijgt. Na deze stap wordt er meteen geruild.`),el('h3',null,'Jij geeft'),ul1,el('h3',null,`Je krijgt van ${TR.oname}`),ul2,el('p','tst'),foot)}}
+ if(v.s==='offer'){const mo=myOffer();
+  box.querySelector('.tmy').replaceChildren(...(mo.length?mo.map((id,i)=>slot(id,()=>{const l=myOffer();l.splice(i,1);setOffer(l,+v['c'+me]||0)})):[el('p','note','Tik op items in je rugzak.')]));
+  const to=theirOffer();box.querySelector('.tthem').replaceChildren(...(to.length?to.map(id=>slot(id)):[el('p','note','Nog niets.')]));
+  box.querySelector('.tco').textContent=`Munten: ${(+v['c'+ot]||0).toLocaleString('nl-BE')}`;
+  const inp=box.querySelector('#tcoins');if(document.activeElement!==inp)inp.value=(+v['c'+me]||0)||'';
+  const av=availInv();box.querySelector('.tinv').replaceChildren(...(av.length?av.map(id=>slot(id,()=>{if(myOffer().length>=24)return;setOffer([...myOffer(),id],+v['c'+me]||0)})):[el('p','note','Je rugzak is leeg.')]))}
+ else{const lis=a=>a.map(t=>el('li',null,t));const uls=box.querySelectorAll('.tlist');
+  uls[0].replaceChildren(...lis(describe(myOffer(),+v['c'+me]||0)));uls[1].replaceChildren(...lis(describe(theirOffer(),+v['c'+ot]||0)))}
+ box.querySelector('.tst').textContent=st;const ac=box.querySelector('#tacc');ac.disabled=!!acc[me];ac.textContent=acc[me]?'Geaccepteerd':'Accepteren'}
+
 $('#chat').addEventListener('submit',e=>{e.preventDefault();const i=$('#say'),t=i.value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').trim().slice(0,80);if(!t)return;
  if(t.startsWith('::')){i.value='';msg(t,'#9fb8a8');runCmd(t.slice(2));return}
  P.say=t;P.sayT=Date.now();msg(`Jij: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg('(Niemand hoort je: je bent niet verbonden.)')});
@@ -549,7 +699,7 @@ async function startSession(u){if(net.starting||net.ready)return;net.starting=tr
 function connectWorld(){net.pref=net.db.ref('online/'+net.uid);
  net.db.ref('.info/connected').on('value',c=>{net.on=c.val()===true;
   if(net.on){net.pref.onDisconnect().remove().then(()=>{net.last='';pushPres(true)}).catch(()=>{})}uiOnline()});
- net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()});watchOwner()}
+ net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()});watchOwner();watchTrades()}
 
 /* ---------- Login screen ---------- */
 let mode='in';
@@ -601,7 +751,7 @@ const uiCoins=()=>{$('#cn').textContent=S.coins.toLocaleString('nl-BE');dirty=tr
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-selected',x===b);for(const t of['inv','sk','eq','on'])$('#t-'+t).hidden=t!==b.dataset.tab});
 let hudS='';
 function hud(){const mx=lv('lev');S.hp=Math.min(S.hp,mx);const a=P.act;let st='';
- if(a&&a.t==='fight'&&!a.m.dead)st=`⚔ ${MON[a.m.k].n} (lvl ${MON[a.m.k].lvl}) ${a.m.hp}/${MON[a.m.k].hp}`;else if(a&&a.t==='res')st=RES[a.o.k].v+'…';else if(a&&a.t==='cook')st='Koken…';
+ if(a&&a.t==='fight'&&!a.m.dead)st=`⚔ ${MON[a.m.k].n} (lvl ${MON[a.m.k].lvl}) ${a.m.hp}/${MON[a.m.k].hp}`;else if(a&&a.t==='res')st=RES[a.o.k].v+'…';else if(a&&a.t==='cook')st='Koken…';else if(a&&a.t==='follow'){const pe=net.peers.get(a.key);st=pe?`Volgt ${pname(pe)}`:''}
  const k=S.hp+'|'+mx+'|'+st;if(k===hudS)return;hudS=k;$('#hpf').style.width=(S.hp/mx*100)+'%';$('#hpt').textContent=`${S.hp}/${mx}`;$('#st').textContent=st}
 
 /* ---------- Modals ---------- */

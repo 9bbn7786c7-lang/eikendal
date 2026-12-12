@@ -65,6 +65,18 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 - **Voortgang:** wordt elke 10 seconden opgeslagen onder `saves/<speler>`, en ook bij het sluiten van het tabblad.
 - **Multiplayer:** iedere speler schrijft zijn positie naar `online/<speler>`. Bij het afsluiten verdwijnt die automatisch.
 
+## Andere spelers
+
+Klik met de rechtermuisknop op een speler, of druk er lang op op een telefoon:
+
+- **Volg** – je loopt achter de speler aan tot je ergens anders klikt.
+- **Handel met** – stuurt een handelsverzoek. De andere speler tikt op *Handelen* of klikt zelf ook op *Handel met*.
+- **Loop hierheen** – je loopt naar die plek.
+
+Bij een handel bieden beide spelers items en munten aan en accepteren ze allebei.
+Daarna volgt een bevestigingsscherm met de namen van alle items. Pas als beide spelers daar ook accepteren, wordt er geruild.
+Past een aanbod niet meer in je rugzak, dan kun je niet accepteren. Wordt een aanbod aangepast, dan moeten beide spelers opnieuw accepteren.
+
 ## Eigenaar en commando's
 
 Wie in de databank onder `admins/<uid>` de waarde `true` heeft, is eigenaar.
