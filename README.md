@@ -91,13 +91,38 @@ Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Eikenda
 | The Smith's Apprentice | Smith Sjef | 1 iron platebody | 3.000 Smithing xp, 1.500 Mining xp, 5 mithril bars |
 | Troll Trouble | Guard Gwen (bij de mijn) | 3 cave trolls doden | 1.500 munten, 6.000 Combat xp, 2.500 Hitpoints xp, Rune full helm |
 | Dragon Slayer | Guard Gwen (na Troll Trouble) | de Cave dragon doden | 5.000 munten, 15.000 Combat xp, 6.000 Hitpoints xp, Dragon sword |
+| Wolf Hunt | Captain Bram (Hoogburcht) | 10 wolven doden | 800 munten, 3.000 Combat xp, 1.200 Hitpoints xp, Mithril shield |
+| Lobster Dinner | Old Salty (Zandhaven) | 10 gekookte lobsters | 1.000 munten, 4.000 Fishing xp, 3.000 Cooking xp |
+| Sting Operation | Trader Yusuf (Duinstede) | 8 schorpioenen doden | 1.200 munten, 4.000 Combat xp, Ruby |
+| Bog Bother | Granny Wil (Wilgenmoer) | 6 bog crawlers doden | 900 munten, 5.000 Combat xp, 1.500 Prayer xp |
 
 De quests staan bovenaan `index.html` in `QUESTS` en zijn makkelijk aan te passen.
 
 ## De wereld
 
+De wereld is nu veel groter, met zes steden. Je begint (na Tutorial Island) in **Eikendal**, de startstad linksboven.
+
+| Stad | Ligging | Wat er is |
+|---|---|---|
+| Eikendal | noordwest (start) | bank, winkels, smidse, kapel, mijn met grot |
+| Hoogburcht | noordoost | bank, Armoury, rune-winkel, kasteel met Captain Bram; dennenbos met wolven en taxusbomen (yew) |
+| Valkenrode | oost | bank, Mining Co. met oven en aambeeld, mijnplaats; bandieten in de buurt |
+| Wilgenmoer | zuid-midden, aan het moeras | bank, kruidenwinkel; bog crawlers in het moeras |
+| Zandhaven | zuidwest, aan de kust | bank, vishandel (lobster pot), lobsters en shrimp vangen |
+| Duinstede | zuidoost, in de woestijn | bank, handelspost; schorpioenen in de woestijn |
+
+### Grand Exchange
+
+Midden op de kaart ligt de **Grand Exchange** (GE). Praat met een GE Clerk of tik op de GE-kraam.
+
+- **Sell:** kies een item, hoeveel en de prijs per stuk. De items gaan uit je rugzak naar de GE (max. 8 aanbiedingen).
+- **Buy:** zie wat andere spelers te koop zetten, zoek op naam en koop een aantal.
+- **My offers:** zie je aanbiedingen, annuleer ze (onverkochte items komen terug) en haal je geld op met *Collect*.
+- Je krijgt een melding zodra iemand iets van je koopt, ook als je op een andere plek bent.
+- Snel heen: de spreuk *Grand Exchange Teleport* (Magic 30). *Hoogburcht Teleport* op Magic 45.
+
 - **Wereldkaart:** klik op de wereldbol rechtsboven (of druk op `M`). Tik op de kaart om ergens heen te lopen.
-- **Eikendal (dorp):** zes huizen waar je in kunt lopen. Het dak verdwijnt als je binnen bent.
+- **Eikendal (startstad):** zes huizen waar je in kunt lopen. Het dak verdwijnt als je binnen bent.
   - *General Store* – Shopkeeper: brood, houwelen, zwaarden; koopt alles.
   - *Bank* – bankkist.
   - *Magic* – Wizard Wim: runen.
@@ -158,7 +183,7 @@ De eigenaar typt commando's in de chat:
 | `::coins <amount>` | Geeft munten |
 | `::gear` | Geeft de beste bijl, houweel, zwaard en een hengel |
 | `::heal` | Volledig genezen |
-| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island) |
+| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island, ge, hoogburcht, valkenrode, zandhaven, wilgenmoer, duinstede, desert, swamp, pines) |
 | `::empty` | Maakt je rugzak leeg |
 | `::items` | Venster met alle items, zoekbalk en *Take X* |
 | `::runes <amount>` | Geeft van elke rune dat aantal |

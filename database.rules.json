@@ -50,6 +50,26 @@
         ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || now - data.child('t').val() > 119000)))",
         ".validate": "newData.hasChildren(['id', 'x', 'y', 'by', 't']) && newData.child('t').val() === now && newData.child('id').isString() && newData.child('id').val().length <= 20 && newData.child('x').isNumber() && newData.child('y').isNumber()"
       }
+    },
+    "ge": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "s",
+        "id"
+      ],
+      "$o": {
+        ".write": "auth != null && ((!data.exists() && newData.child('s').val() === auth.uid) || (data.exists() && data.child('s').val() === auth.uid) || (data.exists() && newData.exists() && newData.child('s').val() === data.child('s').val() && newData.child('id').val() === data.child('id').val() && newData.child('p').val() === data.child('p').val() && newData.child('n').val() < data.child('n').val() && newData.child('n').val() >= 0))",
+        ".validate": "newData.hasChildren(['s','id','n','p','q']) && newData.child('n').isNumber() && newData.child('p').isNumber() && newData.child('p').val() >= 1"
+      }
+    },
+    "gecoll": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$k": {
+          ".write": "auth != null && ((!data.exists() && newData.exists()) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "newData.hasChildren(['c']) && newData.child('c').isNumber()"
+        }
+      }
     }
   }
 }

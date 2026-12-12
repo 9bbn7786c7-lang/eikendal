@@ -254,7 +254,7 @@ nav button[aria-selected=true]{background:#6e2c1e;color:#ffd23f;box-shadow:inset
 {
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
-const W=96,H=100,OH=72,G=0,PA=1,WA=2,SA=3,DI=5,BR=7,HW=8,HF=9,CF=10,VO=11;
+const W=192,H=172,OH=144,EH=72,G=0,PA=1,WA=2,SA=3,DI=5,BR=7,HW=8,HF=9,CF=10,VO=11,DS=12,SW=13,MT=14,PZ=15;
 const D4=[[1,0],[-1,0],[0,1],[0,-1]];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -277,6 +277,7 @@ const IT={
  coins:{n:'Coins',c:'#f2c14e',v:1,stack:1},cake:{n:'Cake',c:'#f3d6a6',v:20,heal:12},
  rsalmon:{n:'Raw salmon',c:'#e8a08a',v:15,fish:1,raw:'salmon',req:25,xp:90},salmon:{n:'Salmon',c:'#e0704a',v:30,fish:1,heal:9},
  goldbar:{n:'Gold bar',c:'#f2c83c',v:150,bar:'gold'},
+ yewlog:{n:'Yew logs',c:'#5a3a1c',v:150,fm:60,fx:200},rlobster:{n:'Raw lobster',c:'#b84a3a',v:40,fish:1,raw:'lobster',req:40,xp:120},lobster:{n:'Lobster',c:'#e0402a',v:80,fish:1,heal:12},lobsterpot:{n:'Lobster pot',c:'#8a6a3a',v:20},
  sapphire:{n:'Sapphire',c:'#3a6aff',v:250,gem:1},emerald:{n:'Emerald',c:'#2abf5a',v:500,gem:1},ruby:{n:'Ruby',c:'#e0304a',v:1000,gem:1},diamond:{n:'Diamond',c:'#dff4ff',v:2500,gem:1}
 };
 const RUNES={air:{n:'Air rune',c:'#dff3ff',p:4},mind:{n:'Mind rune',c:'#f0a040',p:3},fire:{n:'Fire rune',c:'#ff5a3a',p:5},law:{n:'Law rune',c:'#5a74ff',p:40},nature:{n:'Nature rune',c:'#3aa84a',p:30}};
@@ -287,7 +288,9 @@ const SPELLS=[
  {id:'firestrike',n:'Fire Strike',l:13,r:{air:2,fire:1,mind:1},max:4,xp:12,t:'combat'},
  {id:'alch',n:'Low Alchemy',l:21,r:{fire:3,nature:1},xp:31,t:'alch'},
  {id:'laketp',n:'Lake Teleport',l:25,r:{air:4,fire:1,law:1},xp:35,t:'tele',to:[57,22]},
- {id:'firebolt',n:'Fire Bolt',l:35,r:{air:3,fire:3,mind:2},max:8,xp:24,t:'combat'}];
+ {id:'getp',n:'Grand Exchange Teleport',l:30,r:{air:3,fire:1,law:1},xp:30,t:'tele',to:[104,90]},
+ {id:'firebolt',n:'Fire Bolt',l:35,r:{air:3,fire:3,mind:2},max:8,xp:24,t:'combat'},
+ {id:'hoogtp',n:'Hoogburcht Teleport',l:45,r:{air:5,law:2},xp:45,t:'tele',to:[156,37]}];
 
 function ico(id){const c=IT[id].c,it=IT[id];
  if(id==='coins')return`<svg viewBox="0 0 32 32"><ellipse cx="12" cy="22" rx="8" ry="3.5" fill="#b8860b"/><ellipse cx="12" cy="20" rx="8" ry="3.5" fill="#f2c14e"/><ellipse cx="20" cy="16" rx="8" ry="3.5" fill="#b8860b"/><ellipse cx="20" cy="14" rx="8" ry="3.5" fill="#ffd96a"/><ellipse cx="14" cy="10" rx="7" ry="3" fill="#b8860b"/><ellipse cx="14" cy="8.5" rx="7" ry="3" fill="#ffe58a"/></svg>`;
@@ -316,6 +319,8 @@ const RES={
  gold:{n:'Gold rock',sk:'mijn',req:30,xp:65,it:'gold',dep:1,resp:28,tool:'pick',v:'Mine'},
  shrimpspot:{n:'Fishing spot (shrimps)',sk:'vis',req:1,xp:10,it:'rshrimp',dep:0,tool:'net',v:'Fish at'},
  troutspot:{n:'Fishing spot (trout)',sk:'vis',req:20,xp:50,it:'rtrout',dep:0,tool:'rod',v:'Fish at'},
+ yew:{n:'Yew tree',sk:'hout',req:60,xp:175,it:'yewlog',dep:.08,resp:40,tool:'axe',v:'Chop down'},
+ lobsterspot:{n:'Fishing spot (lobster)',sk:'vis',req:40,xp:90,it:'rlobster',dep:0,tool:'pot',v:'Cage'},
  salmonspot:{n:'Fishing spot (salmon)',sk:'vis',req:30,xp:70,it:'rsalmon',dep:0,tool:'rod',v:'Fish at'}
 };
 const MON={
@@ -352,6 +357,10 @@ Object.assign(RES,{
  runite:{n:'Runite rock',sk:'mijn',req:70,xp:125,it:'runite',dep:1,resp:120,tool:'pick',v:'Mine'},
  dragonore:{n:'Dragon rock',sk:'mijn',req:85,xp:160,it:'dragonore',dep:1,resp:180,tool:'pick',v:'Mine'}});
 Object.assign(MON,{
+ wolf:{n:'Wolf',lvl:18,hp:24,atk:18,def:14,max:4,spd:1.7,resp:14,drop:[[1,'bones'],[.5,'coins',5,20]]},
+ bandit:{n:'Bandit',lvl:24,hp:32,atk:24,def:20,max:5,spd:2,resp:18,drop:[[1,'coins',20,80],[1,'bones'],[.12,'iron_sword'],[.08,'mithril_helm'],[.2,'rune:law',1,2]]},
+ scorpion:{n:'Desert scorpion',lvl:27,hp:34,atk:27,def:26,max:5,spd:1.6,resp:16,drop:[[1,'coins',10,40],[.4,'rune:fire',5,15],[.1,'gold']]},
+ crawler:{n:'Bog crawler',lvl:34,hp:46,atk:34,def:30,max:7,spd:1.9,resp:20,drop:[[1,'coins',30,90],[.6,'bones'],[.25,'rune:nature',2,5],[.15,'adamantite']]},
  irat:{n:'Giant rat',lvl:1,hp:4,atk:1,def:1,max:1,spd:2.4,resp:6,drop:[[1,'bones'],[1,'coins',1,3]]},
  dragon:{n:'Cave dragon',lvl:62,hp:110,atk:58,def:52,max:14,spd:2.4,resp:45,drop:[[1,'coins',150,400],[1,'bigbones'],[.3,'dragonore'],[.25,'runebar'],[.2,'rune:law',3,8],[.2,'rune:nature',5,10]]}});
 
@@ -364,11 +373,15 @@ const QUESTS=[
  {id:'bones',n:'Rest in Peace',npc:'Brother Ansel',qp:2,d:'The orcs and trolls leave big bones everywhere. Bring me 8 big bones so I can lay them to rest.',need:'bigbones',num:8,rw:{coins:500,xp:{pray:4000}}},
  {id:'apprentice',n:"The Smith's Apprentice",npc:'Smith Sjef',qp:2,d:'Prove you can smith! Make an iron platebody at my anvil and bring it to me.',need:'iron_body',num:1,rw:{xp:{smith:3000,mijn:1500},items:[['mithrilbar',5]]}},
  {id:'trolls',n:'Troll Trouble',npc:'Guard Gwen',qp:3,d:'Cave trolls are coming up through the mine. Kill 3 of them in the troll lair, deep in the cave.',kill:'troll',num:3,rw:{coins:1500,xp:{gev:6000,lev:2500},items:[['rune_helm',1]]}},
+ {id:'wolves',n:'Wolf Hunt',npc:'Captain Bram',qp:2,d:'Wolves from the pine forest attack travellers on the road to Hoogburcht. Kill 10 of them.',kill:'wolf',num:10,rw:{coins:800,xp:{gev:3000,lev:1200},items:[['mithril_shield',1]]}},
+ {id:'lobster',n:'Lobster Dinner',npc:'Old Salty',qp:1,d:'My old bones cannot pull up the cages any more. Bring me 10 cooked lobsters.',need:'lobster',num:10,rw:{coins:1000,xp:{vis:4000,kook:3000}}},
+ {id:'scorpions',n:'Sting Operation',npc:'Trader Yusuf',qp:2,d:'Desert scorpions keep raiding my caravans. Kill 8 of them.',kill:'scorpion',num:8,rw:{coins:1200,xp:{gev:4000},items:[['ruby',1]]}},
+ {id:'bog',n:'Bog Bother',npc:'Granny Wil',qp:2,d:'Something crawls out of the bog at night. Kill 6 bog crawlers.',kill:'crawler',num:6,rw:{coins:900,xp:{gev:5000,pray:1500}}},
  {id:'dragon',n:'Dragon Slayer',npc:'Guard Gwen',qp:5,after:'trolls',d:'A cave dragon guards the dragon rocks in the far east of the cave. Slay it!',kill:'dragon',num:1,rw:{coins:5000,xp:{gev:15000,lev:6000},items:[['dragon_sword',1]]}}];
-const GREETQ={'Brother Ansel':'Peace be with you, traveller.','Guard Gwen':'Halt! Oh, an adventurer. Good, we need help.','Guide Gert':'Welcome to Tutorial Island!','Smith Sjef':'Clang, clang! Need anything smithed?'};
+const GREETQ={'Captain Bram':'Hoogburcht stands strong, but the roads are not safe.','GE Clerk':'Welcome to the Grand Exchange!','Brother Ansel':'Peace be with you, traveller.','Guard Gwen':'Halt! Oh, an adventurer. Good, we need help.','Guide Gert':'Welcome to Tutorial Island!','Smith Sjef':'Clang, clang! Need anything smithed?'};
 
 /* ---------- Tutorial ---------- */
-const ISLE=[80,86];
+const ISLE=[80,158];
 const TUT=[
  {t:'Talk to Guide Gert (tap him) to begin.',ev:'talk',hint:'guide'},
  {t:'Chop down a tree. Tap a tree next to you.',ev:'chop',hint:'tree'},
@@ -387,6 +400,12 @@ const TIER=['','Bronze','Iron','Mithril'];
 const EQ=(k,t,n,p,s,l,d)=>({eq:[k,t],n,p,s,l,d});
 const SHOPS={
  general:{n:'General Store',npc:'Shopkeeper',col:'#6d3f9a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'hammer',p:8},{it:'bronze_sword',p:40},{it:'bronze_shield',p:60},EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster')],buy:'all',m:1},
+ hoogarm:{n:'Hoogburcht Armoury',npc:'Armourer Ida',col:'#7a2a2a',sell:[{it:'iron_sword',p:120},{it:'iron_shield',p:220},{it:'iron_helm',p:200},{it:'mithril_sword',p:500},{it:'mithril_shield',p:900}],buy:'smith',m:1},
+ hoogrune:{n:'Royal Runes',npc:'Archmage Elin',col:'#3a2a8a',sell:Object.keys(RUNES).map(k=>({rune:k,p:Math.max(2,Math.round(RUNES[k].p*.9))})),buy:[],m:1},
+ vsmith:{n:'Valkenrode Mining Co.',npc:'Foreman Dirk',col:'#6a5030',sell:[EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster'),{it:'hammer',p:5},{it:'ironbar',p:70},{it:'mithrilbar',p:220}],buy:'smith',m:1.15},
+ zfish:{n:'Zandhaven Fishmonger',npc:'Old Salty',col:'#2a5a7a',sell:[{it:'lobsterpot',p:40},EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','rlobster','shrimp','trout','salmon','lobster'],m:1.4},
+ wherb:{n:'Wilgenmoer Provisions',npc:'Granny Wil',col:'#4a6a3a',sell:[{it:'bread',p:10},{it:'cake',p:35},{it:'tinderbox',p:15}],buy:'all',m:.9},
+ dtrade:{n:'Desert Trader',npc:'Trader Yusuf',col:'#a8742a',sell:[{it:'cake',p:45},{it:'sapphire',p:400},{it:'emerald',p:800}],buy:'all',m:1.05},
  smith:{n:"Sjef's Smithy",npc:'Smith Sjef',col:'#5a4a3a',sell:[{it:'hammer',p:5},{it:'bronzebar',p:30},{it:'ironbar',p:75}],buy:'smith',m:1.1},
  wood:{n:'Axes & Logs',npc:'Lumberjack Lars',col:'#8a3a2a',sell:[EQ('axe',2,'Iron axe',150,'hout',10,'Chops faster'),EQ('axe',3,'Mithril axe',800,'hout',25,'Chops even faster')],buy:['log','oaklog','willowlog'],m:1.3},
  fish:{n:'Fishing Supplies',npc:'Fisher Fenna',col:'#2a6a8a',sell:[EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','shrimp','trout','salmon'],m:1.3},
@@ -401,26 +420,42 @@ for(let i=0;i<W*H;i++)vr[i]=R()*4|0;
 for(let y=OH;y<H;y++)for(let x=0;x<W;x++)map[I(x,y)]=VO;
 for(let y=0;y<OH;y++)for(let x=0;x<W;x++){const d=((x-70)/9)**2+((y-17)/10)**2;if(d<1)map[I(x,y)]=WA;else if(d<1.45)map[I(x,y)]=SA}
 for(let y=24;y<OH;y++){map[I(70,y)]=WA;map[I(71,y)]=WA;for(const x of[69,72])if(map[I(x,y)]===G)map[I(x,y)]=SA}
-for(let y=50;y<OH;y++)for(let x=1;x<=18;x++)map[I(x,y)]=DI;
+for(let y=50;y<EH;y++)for(let x=1;x<=18;x++)map[I(x,y)]=DI;
+/* ---------- New lands ---------- */
+for(let y=0;y<OH;y++)for(let x=0;x<W;x++){const coast=129+Math.round(Math.sin(x*.13)*2+Math.sin(x*.05)*2);if(y>=coast+3)map[I(x,y)]=WA;else if(y>=coast&&map[I(x,y)]!==WA)map[I(x,y)]=SA}
+for(let y=94;y<OH;y++)for(let x=124;x<W;x++){const e=x-124+(y-94)*.6+Math.sin(y*.4)*3;if(e>6&&map[I(x,y)]===G)map[I(x,y)]=DS}
+for(let y=104;y<132;y++)for(let x=78;x<124;x++){const d=((x-100)/22)**2+((y-119)/10)**2;if(d<1&&map[I(x,y)]===G)map[I(x,y)]=R()<.07?WA:SW}
+for(let y=0;y<64;y++){const cx=118+Math.round(Math.sin(y*.27)*2.5);for(let x=cx-2;x<=cx+2;x++)if(R()<.92||Math.abs(x-cx)<2)map[I(x,y)]=MT}
+for(let y=40;y<52;y++)for(let x=118;x<150;x++)if(Math.abs(y-46+Math.sin(x*.4)*2)<1.5&&R()<.9)map[I(x,y)]=MT;
+for(let y=77;y<=91;y++)for(let x=97;x<=111;x++)map[I(x,y)]=PZ;
+for(let y=94;y<OH;y++){map[I(140,y)]=map[I(140,y)]===WA?WA:map[I(140,y)]}
+
 const road=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=I(x,y);map[i]=map[i]===WA?BR:PA}};
 road(3,36,90,36);road(26,3,26,68);road(10,58,92,58);road(55,17,55,35);road(55,17,59,17);
+road(91,36,170,36);road(104,36,104,77);road(92,58,92,84);road(92,84,97,84);road(111,84,180,84);road(161,82,161,84);road(172,82,172,84);road(104,91,104,111);road(94,111,112,111);road(144,12,144,36);road(144,21,171,21);road(156,34,156,36);road(26,68,26,122);road(26,122,50,122);road(33,120,33,122);road(43,120,43,122);road(166,85,166,120);road(150,120,166,120);road(153,118,153,120);road(161,118,161,120);
 const HOUSES=[
  {x:14,y:28,w:7,h:6,n:'General Store',sn:'Shop',shop:'general'},{x:30,y:28,w:7,h:6,n:'Bank',sn:'Bank',bank:1},{x:38,y:28,w:6,h:6,n:'Magic',sn:'Magic',shop:'magic'},
- {x:14,y:39,w:7,h:6,n:'Axes & Logs',sn:'Axes',shop:'wood'},{x:30,y:39,w:7,h:6,n:'Fishing',sn:'Fish',shop:'fish'},{x:38,y:39,w:6,h:6,n:'Chapel',sn:'Chapel',altar:1},{x:47,y:28,w:7,h:6,n:'Smithy',sn:'Smithy',shop:'smith'}];
+ {x:14,y:39,w:7,h:6,n:'Axes & Logs',sn:'Axes',shop:'wood'},{x:30,y:39,w:7,h:6,n:'Fishing',sn:'Fish',shop:'fish'},{x:38,y:39,w:6,h:6,n:'Chapel',sn:'Chapel',altar:1},{x:47,y:28,w:7,h:6,n:'Smithy',sn:'Smithy',shop:'smith'},
+ {x:146,y:14,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1},{x:155,y:14,w:7,h:6,n:'Armoury',sn:'Armoury',shop:'hoogarm'},{x:164,y:14,w:6,h:6,n:'Runes',sn:'Runes',shop:'hoogrune'},{x:150,y:25,w:13,h:9,n:'Hoogburcht Castle',sn:'Castle'},
+ {x:158,y:76,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1},{x:168,y:76,w:8,h:6,n:'Mining Co.',sn:'Mining',shop:'vsmith'},
+ {x:94,y:104,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1},{x:106,y:104,w:7,h:6,n:'Provisions',sn:'Shop',shop:'wherb'},
+ {x:30,y:114,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1},{x:40,y:114,w:7,h:6,n:'Fishmonger',sn:'Fish',shop:'zfish'},
+ {x:150,y:112,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1},{x:158,y:112,w:7,h:6,n:'Desert Trader',sn:'Trader',shop:'dtrade'}];
 HOUSES.forEach((h,k)=>{h.dx=h.x+(h.w>>1);h.dy=h.y+h.h-1;h.cx=h.x+(h.w>>1);h.cy=h.y+2;
  for(let j=0;j<h.h;j++)for(let i=0;i<h.w;i++){const x=h.x+i,y=h.y+j,edge=i===0||j===0||i===h.w-1||j===h.h-1;map[I(x,y)]=edge&&!(x===h.dx&&y===h.dy)?HW:HF;hid[I(x,y)]=k+1}
- for(let y=h.dy+1;y<=h.dy+1;y++)if(map[I(h.dx,y)]===G)map[I(h.dx,y)]=PA});
+ for(let y=h.dy+1;y<=h.dy+1;y++)if(map[I(h.dx,y)]!==WA&&map[I(h.dx,y)]!==MT)map[I(h.dx,y)]=PA});
 const NPCS=HOUSES.filter(h=>h.shop).map(h=>({x:h.cx,y:h.cy,shop:h.shop,n:SHOPS[h.shop].npc,col:SHOPS[h.shop].col}));
-NPCS.push({x:42,y:42,n:'Brother Ansel',col:'#e8e2c8'},{x:7,y:62,n:'Guard Gwen',col:'#3a5a8a'},{x:79,y:84,n:'Guide Gert',col:'#2a7a4a',guide:1});
+NPCS.push({x:42,y:42,n:'Brother Ansel',col:'#e8e2c8'},{x:7,y:62,n:'Guard Gwen',col:'#3a5a8a'},{x:79,y:156,n:'Guide Gert',col:'#2a7a4a',guide:1},{x:156,y:28,n:'Captain Bram',col:'#8a2a2a'},
+ {x:102,y:84,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:106,y:84,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:104,y:82,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:104,y:86,n:'GE Clerk',col:'#2a6a4a',ge:1});
 /* cave */
 const carve=(cx,cy,rx,ry)=>{for(let y=cy-ry-1;y<=cy+ry+1;y++)for(let x=cx-rx-1;x<=cx+rx+1;x++){if(!inb(x,y)||y<OH+1||y>H-2||x<1||x>W-2)continue;const d=((x-cx)/rx)**2+((y-cy)/ry)**2;if(d<1-R()*.15)map[I(x,y)]=CF}};
 const tunnel=(a,b)=>{const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));for(let k=0;k<=n;k++){const x=Math.round(a[0]+(b[0]-a[0])*k/n),y=Math.round(a[1]+(b[1]-a[1])*k/n);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inb(x+dx,y+dy)&&y+dy>OH)map[I(x+dx,y+dy)]=CF}};
-const CH={A:[8,80,5,4],B:[24,82,7,5],C:[42,79,7,4],D:[22,93,8,4],E:[48,92,9,5]};
+const CH={A:[8,152,5,4],B:[24,154,7,5],C:[42,151,7,4],D:[22,165,8,4],E:[48,164,9,5]};
 for(const k in CH)carve(...CH[k]);
-tunnel([8,80],[24,82]);tunnel([24,82],[42,79]);tunnel([24,82],[22,93]);tunnel([22,93],[48,92]);tunnel([42,79],[48,92]);
+tunnel([8,152],[24,154]);tunnel([24,154],[42,151]);tunnel([24,154],[22,165]);tunnel([22,165],[48,164]);tunnel([42,151],[48,164]);
 for(const k in CH){const[cx,cy]=CH[k];map[I(cx,cy)]=CF}
 /* extra cave chamber + tutorial island */
-carve(56,79,5,3);tunnel([42,79],[56,79]);map[I(56,79)]=CF;
+carve(56,151,5,3);tunnel([42,151],[56,151]);map[I(56,151)]=CF;
 const REG=(x,y)=>y<OH?0:x>=64?2:1;
 const RB=[[0,0,W,OH],[0,OH,64,H],[64,OH,W,H]];
 for(let y=OH;y<H;y++)for(let x=64;x<W;x++){const d=((x-ISLE[0])/12)**2+((y-ISLE[1])/9)**2;map[I(x,y)]=d<1?G:d<1.4?SA:WA}
@@ -429,36 +464,50 @@ for(let y=OH;y<H;y++)for(let x=64;x<W;x++){const d=((x-ISLE[0])/12)**2+((y-ISLE[
 const objs=[],og=new Array(W*H).fill(null);
 const addO=(k,x,y)=>{if(!inb(x,y)||og[I(x,y)])return;const o={k,x,y,dep:0,i:objs.length,mine:false};objs.push(o);og[I(x,y)]=o};
 const town=(x,y)=>x>=11&&x<=55&&y>=25&&y<=47;
-addO('chest',33,30);addO('altar',40,41);addO('fire',22,38);addO('fire',57,20);addO('cavein',4,64);addO('caveout',5,80);addO('furnace',48,30);addO('anvil',52,30);
+addO('chest',33,30);addO('altar',40,41);addO('fire',22,38);addO('fire',57,20);addO('cavein',4,64);addO('caveout',5,152);addO('furnace',48,30);addO('anvil',52,30);
 for(let y=2;y<=24;y++)for(let x=2;x<=52;x++)if(map[I(x,y)]===G&&Math.abs(x-26)>1&&R()<.2)addO(R()<(y<12?.4:.15)?'oak':'tree',x,y);
 const nb=(x,y,f)=>D4.some(([a,b])=>inb(x+a,y+b)&&f(map[I(x+a,y+b)]));
 for(let y=0;y<=34;y++)for(let x=56;x<W;x++)if(map[I(x,y)]===G&&nb(x,y,t=>t===SA)&&R()<.3)addO('willow',x,y);
-for(let y=26;y<OH;y++)for(let x=2;x<=66;x++)if(map[I(x,y)]===G&&!town(x,y)&&!nb(x,y,t=>t===PA)&&R()<.03)addO('tree',x,y);
-for(let y=50;y<OH;y++)for(let x=1;x<=18;x++)if(map[I(x,y)]===DI&&!og[I(x,y)]&&R()<.18)addO(y<57?(R()<.5?'copper':'tin'):y<64?(R()<.6?'iron':'copper'):(R()<.5?'gold':'iron'),x,y);
-{let s=0,t=0,tr=0;for(let y=0;y<OH;y++)for(let x=0;x<W;x++){if(map[I(x,y)]!==WA||!nb(x,y,t=>t!==WA&&t!==BR))continue;
+for(let y=26;y<EH;y++)for(let x=2;x<=66;x++)if(map[I(x,y)]===G&&!town(x,y)&&!nb(x,y,t=>t===PA)&&R()<.03)addO('tree',x,y);
+for(let y=50;y<EH;y++)for(let x=1;x<=18;x++)if(map[I(x,y)]===DI&&!og[I(x,y)]&&R()<.18)addO(y<57?(R()<.5?'copper':'tin'):y<64?(R()<.6?'iron':'copper'):(R()<.5?'gold':'iron'),x,y);
+{let s=0,t=0,tr=0;for(let y=0;y<EH;y++)for(let x=0;x<96;x++){if(map[I(x,y)]!==WA||!nb(x,y,t=>t!==WA&&t!==BR))continue;
  if(y<=27){if(x<70&&s<8&&R()<.3){addO('shrimpspot',x,y);s++}else if(x>=70&&t<5&&R()<.35){addO('troutspot',x,y);t++}}
  else if(tr<8&&Math.abs(y-36)>1&&Math.abs(y-58)>1&&R()<.12){addO(tr%2?'salmonspot':'troutspot',x,y);tr++}}}
-{const CH2=Object.assign({},CH,{F:[56,79]}),ROCKS={A:['iron','tin'],B:['iron','mithril'],C:['mithril','adamantite'],D:['iron','gold','mithril'],E:['adamantite','runite','gold'],F:['runite','dragonore']};
+{const CH2=Object.assign({},CH,{F:[56,151]}),ROCKS={A:['iron','tin'],B:['iron','mithril'],C:['mithril','adamantite'],D:['iron','gold','mithril'],E:['adamantite','runite','gold'],F:['runite','dragonore']};
  const chOf=(x,y)=>{let b='A',bd=1e9;for(const k in CH2){const d=(x-CH2[k][0])**2+(y-CH2[k][1])**2;if(d<bd){bd=d;b=k}}return b};
  for(let y=OH;y<H;y++)for(let x=0;x<64;x++)if(map[I(x,y)]===CF&&!og[I(x,y)]&&nb(x,y,t=>t===VO)&&x>12&&R()<(chOf(x,y)==='F'?.25:.08)){const l=ROCKS[chOf(x,y)];addO(l[R()*l.length|0],x,y)}}
+/* new lands: objects */
+addO('gebooth',104,84);for(const[dx,dy]of[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]])addO('geblock',104+dx,84+dy);
+for(const h of HOUSES)if(h.chest)addO('chest',h.cx,h.cy);
+addO('furnace',170,78);addO('anvil',174,78);addO('fire',100,94);addO('fire',38,124);addO('fire',150,38);addO('fire',160,124);
+const townN=(x,y)=>(x>=138&&x<=176&&y>=10&&y<=38)||(x>=154&&x<=180&&y>=72&&y<=86)||(x>=26&&x<=52&&y>=110&&y<=124)||(x>=88&&x<=116&&y>=100&&y<=113)||(x>=146&&x<=172&&y>=106&&y<=122)||(x>=94&&x<=114&&y>=74&&y<=94);
+for(let y=2;y<=70;y++)for(let x=124;x<W-1;x++)if(map[I(x,y)]===G&&!townN(x,y)&&!nb(x,y,t=>t===PA)&&R()<.13){const r=R();addO(r<.06?'yew':r<.3?'oak':'tree',x,y)}
+for(let y=2;y<=92;y++)for(let x=96;x<117;x++)if(map[I(x,y)]===G&&!townN(x,y)&&!nb(x,y,t=>t===PA)&&R()<.05)addO('tree',x,y);
+for(let y=72;y<128;y++)for(let x=2;x<W-1;x++)if(map[I(x,y)]===G&&!townN(x,y)&&!nb(x,y,t=>t===PA)&&R()<.025)addO(R()<.08?'yew':'tree',x,y);
+for(let y=100;y<132;y++)for(let x=76;x<126;x++)if(map[I(x,y)]===G&&nb(x,y,t=>t===SW)&&R()<.25)addO('willow',x,y);
+for(let y=86;y<104;y++)for(let x=170;x<W-1;x++)if(map[I(x,y)]!==PA&&map[I(x,y)]!==WA&&!og[I(x,y)]&&R()<.16){const r=R();map[I(x,y)]=DI;addO(r<.35?'iron':r<.6?'mithril':r<.78?'adamantite':r<.86?'runite':r<.95?'gold':'copper',x,y)}
+for(let y=96;y<OH;y++)for(let x=126;x<W-1;x++)if(map[I(x,y)]===DS&&!townN(x,y)&&!nb(x,y,t=>t===PA)&&R()<.025)addO('cactus',x,y);
+{let lb=0,sh=0;for(let y=120;y<OH;y++)for(let x=4;x<90;x++){if(map[I(x,y)]!==WA||!nb(x,y,t=>t===SA))continue;if(x>=18&&x<=64&&lb<6&&R()<.12){addO('lobsterspot',x,y);lb++}else if(sh<6&&R()<.04){addO('shrimpspot',x,y);sh++}}}
+
 /* tutorial island objects */
-addO('furnace',75,90);addO('anvil',77,90);addO('fire',73,86);
-for(const[x,y]of[[76,81],[79,79],[83,80],[86,82],[72,82],[89,86]])addO('tree',x,y);
-for(const[x,y,k]of[[84,90,'copper'],[85,92,'copper'],[87,89,'tin'],[88,91,'tin']])addO(k,x,y);
-{const c=[];for(let y=OH;y<H;y++)for(let x=64;x<W;x++)if(map[I(x,y)]===WA&&nb(x,y,t=>t===SA)&&x>=86&&y<=86)c.push([x,y]);for(let i=0;i<c.length;i+=Math.max(1,Math.floor(c.length/3)))addO('shrimpspot',...c[i])}
+addO('furnace',75,162);addO('anvil',77,162);addO('fire',73,158);
+for(const[x,y]of[[76,153],[79,151],[83,152],[86,154],[72,154],[89,158]])addO('tree',x,y);
+for(const[x,y,k]of[[84,162,'copper'],[85,164,'copper'],[87,161,'tin'],[88,163,'tin']])addO(k,x,y);
+{const c=[];for(let y=OH;y<H;y++)for(let x=64;x<W;x++)if(map[I(x,y)]===WA&&nb(x,y,t=>t===SA)&&x>=86&&y<=158)c.push([x,y]);for(let i=0;i<c.length;i+=Math.max(1,Math.floor(c.length/3)))addO('shrimpspot',...c[i])}
 
 const tfires=[];
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
 const fireAt=(x,y)=>tfires.find(f=>f.x===x&&f.y===y);
-function walk(x,y){if(!inb(x,y))return false;const t=map[I(x,y)];if(t===WA||t===HW||t===VO)return false;if(og[I(x,y)])return false;if(npcAt(x,y))return false;return!fireAt(x,y)}
+function walk(x,y){if(!inb(x,y))return false;const t=map[I(x,y)];if(t===WA||t===HW||t===VO||t===MT)return false;if(og[I(x,y)])return false;if(npcAt(x,y))return false;return!fireAt(x,y)}
 
 const mons=[];
 function spawnM(k,x0,y0,x1,y1,n){let c=0,g=0;while(c<n&&g++<1500){const x=x0+(R()*(x1-x0+1)|0),y=y0+(R()*(y1-y0+1)|0);if(walk(x,y)&&map[I(x,y)]!==PA&&!hid[I(x,y)]&&!mons.some(m=>m.x===x&&m.y===y)){mons.push({k,x,y,px:x,py:y,hx:x,hy:y,hp:MON[k].hp,dead:0,rt:0,f:false,at:1,mt:R()*3,ct:0,face:1});c++}}}
 spawnM('rat',34,48,62,56,9);spawnM('kobold',76,28,92,48,7);spawnM('ork',76,52,94,70,6);
-spawnM('goblin',4,77,31,87,7);spawnM('spider',35,75,49,83,4);spawnM('spider',14,89,30,97,4);spawnM('irat',70,80,76,84,4);spawnM('dragon',53,77,60,81,1);spawnM('troll',39,87,57,97,3);
+spawnM('goblin',4,149,31,159,7);spawnM('spider',35,147,49,155,4);spawnM('spider',14,161,30,169,4);spawnM('irat',70,152,76,156,4);spawnM('dragon',53,149,60,153,1);spawnM('troll',39,159,57,169,3);
+spawnM('wolf',126,2,190,70,12);spawnM('bandit',106,38,140,70,6);spawnM('scorpion',130,96,190,128,10);spawnM('crawler',82,112,120,128,7);spawnM('rat',28,100,60,118,5);
 
 /* ---------- State ---------- */
-const fresh=()=>({xp:{gev:0,lev:XP[10],mag:0,pray:0,hout:0,fm:0,mijn:0,smith:0,vis:0,kook:0},inv:['tinderbox','hammer'],coins:25,eq:{axe:1,pick:1,rod:0},bank:{},runes:{air:20,mind:20},ac:null,wear:{},q:{},tut:0,x:ISLE[0],y:ISLE[1],hp:10,mv:2});
+const fresh=()=>({xp:{gev:0,lev:XP[10],mag:0,pray:0,hout:0,fm:0,mijn:0,smith:0,vis:0,kook:0},inv:['tinderbox','hammer'],coins:25,eq:{axe:1,pick:1,rod:0},bank:{},runes:{air:20,mind:20},ac:null,wear:{},q:{},tut:0,x:ISLE[0],y:ISLE[1],hp:10,mv:3});
 let S=fresh(),dirty=false;
 let cloudDirty=false;
 const save=()=>{S.t=Date.now();dirty=false;cloudDirty=true};
@@ -501,19 +550,21 @@ function tap(tx,ty){if(!inb(tx,ty))return;
  if(o){const r=RES[o.k];
   if(r){if(o.dep){msg(`This ${r.n.toLowerCase()} is depleted. Wait a moment.`);return}
    if(lv(r.sk)<r.req){msg(`You need ${SK[r.sk].n} level ${r.req}.`,'#ff8a6a');return}
+   if(r.tool==='pot'&&!S.inv.includes('lobsterpot')){msg('You need a lobster pot. Old Salty in Zandhaven sells them.','#ff8a6a');return}
    if(r.tool==='rod'&&!S.eq.rod){msg('You need a fishing rod. Fisher Fenna sells them.','#ff8a6a');return}
    if(full()){msg('Your inventory is full.','#ff8a6a');return}
    if(!goTo(adjG(tx,ty))){msg("You can't reach that.");return}P.act={t:'res',o,tm:0};return}
   if(o.k==='fire'){startCook(o);return}
   if(o.k==='chest'){if(isAdj(P.x,P.y,tx,ty)){bank();return}if(goTo(adjG(tx,ty)))P.act={t:'open',w:'bank',o};return}
   if(o.k==='altar'){if(!S.inv.some(i=>IT[i].pray)){msg('You have no bones to offer. Bring bones to the altar for double Prayer xp.');return}if(isAdj(P.x,P.y,tx,ty)||goTo(adjG(tx,ty)))P.act={t:'altar',o,tm:0};return}
+  if(o.k==='gebooth'||o.k==='geblock'){if(Math.max(Math.abs(P.x-104),Math.abs(P.y-84))<=2){stop();geUI()}else if(goTo((x,y)=>walk(x,y)&&Math.max(Math.abs(x-104),Math.abs(y-84))<=2))P.act={t:'open',fn:geUI};return}
   if(o.k==='furnace'||o.k==='anvil'){const f=()=>o.k==='furnace'?furnaceUI(o):anvilUI(o);if(isAdj(P.x,P.y,tx,ty))f();else if(goTo(adjG(tx,ty)))P.act={t:'open',fn:f,o};return}
   if(o.k==='cavein'||o.k==='caveout'){if(isAdj(P.x,P.y,tx,ty)){useLadder(o.k);return}if(goTo(adjG(tx,ty)))P.act={t:'open',w:o.k,o};return}
  }
  const g=groundAt(tx,ty);if(g.length){pickUp(g[0]);return}
  if(walk(tx,ty)){stop();if(goTo((x,y)=>x===tx&&y===ty))P.mk={x:tx,y:ty,a:0}}
 }
-function useLadder(k){if(k==='cavein')teleport(7,80,'You climb down into the dark cave…');else teleport(5,65,'You climb back up into the daylight.')}
+function useLadder(k){if(k==='cavein')teleport(7,152,'You climb down into the dark cave…');else teleport(5,65,'You climb back up into the daylight.')}
 
 /* ---------- Game logic ---------- */
 function hitM(m,sp){const d=MON[m.k],L=lv('gev');let dmg;
@@ -600,7 +651,7 @@ function tile(x,y,sx,sy,s){const i=I(x,y),t=map[i],v=vr[i];
   if(!inb(x,y+1)||map[I(x,y+1)]!==HO){ctx.fillStyle='#e3d3b0';ctx.fillRect(sx,sy+s*.45,s+1,s*.55);ctx.fillStyle='#c4b28c';ctx.fillRect(sx,sy+s*.45,s+1,3);
    if(doors.has(i)){ctx.fillStyle='#5a3a22';rr(sx+s*.3,sy+s*.58,s*.4,s*.42,[s*.2,s*.2,0,0]);ctx.fill()}else{ctx.fillStyle='#6b4a2a';ctx.fillRect(sx+s*.28,sy+s*.58,s*.44,s*.28);ctx.fillStyle='#86b6d4';ctx.fillRect(sx+s*.32,sy+s*.62,s*.36,s*.2)}}}
 }
-function drawObj(o,sx,sy,s){const cx=sx+s/2;if(drawObjX(o,sx,sy,s)||drawSmithObj(o,sx,sy,s))return;
+function drawObj(o,sx,sy,s){const cx=sx+s/2;if(o.k==='geblock')return;if(drawObjX(o,sx,sy,s)||drawSmithObj(o,sx,sy,s)||drawObjN(o,sx,sy,s))return;
  if(o.k==='tree'||o.k==='oak'||o.k==='willow'){
   ctx.fillStyle='rgba(0,0,0,.22)';ell(cx,sy+s*.88,s*.34,s*.1);
   if(o.dep){ctx.fillStyle='#6e4a2a';ell(cx,sy+s*.78,s*.2,s*.1);ctx.fillRect(cx-s*.2,sy+s*.66,s*.4,s*.12);ctx.fillStyle='#c79a62';ell(cx,sy+s*.66,s*.2,s*.08);return}
@@ -623,7 +674,7 @@ function drawObj(o,sx,sy,s){const cx=sx+s/2;if(drawObjX(o,sx,sy,s)||drawSmithObj
  if(o.k==='chest'){ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,sy+s*.86,s*.36,s*.08);ctx.fillStyle='#7a4a22';ctx.fillRect(sx+s*.15,sy+s*.42,s*.7,s*.42);ctx.fillStyle='#93592a';rr(sx+s*.15,sy+s*.26,s*.7,s*.2,[s*.12,s*.12,0,0]);ctx.fill();
   ctx.fillStyle='#e0ae3e';ctx.fillRect(sx+s*.15,sy+s*.44,s*.7,s*.05);ctx.fillRect(cx-s*.06,sy+s*.42,s*.12,s*.16)}
 }
-function tileX(x,y,sx,sy,s,t,v){
+function tileX(x,y,sx,sy,s,t,v){if(tileN(x,y,sx,sy,s,t,v))return;
  if(t===HW){ctx.fillStyle='#5a3a22';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#71492b';ctx.fillRect(sx+2,sy+2,s-4,s-4);ctx.fillStyle='#4a2f1b';ctx.fillRect(sx,sy+s*.5,s+1,2)}
  else if(t===HF){ctx.fillStyle=v&1?'#a3784a':'#9b7245';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#845c34';for(let k=1;k<4;k++)ctx.fillRect(sx,sy+k*s/4,s+1,1.5);ctx.fillRect(sx+((x*7+y*3)%4)*s/4,sy,1.5,s/4)}
  else if(t===CF){ctx.fillStyle=v&1?'#4d433b':'#494038';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#3c342e';circ(sx+s*(.2+v*.15),sy+s*.35,s*.06);circ(sx+s*.7,sy+s*(.7-v*.08),s*.05);ctx.fillStyle='#5a4f46';circ(sx+s*.45,sy+s*.6,s*.03)}
@@ -670,6 +721,28 @@ function armour(cx,by,o,k,b){const A=o.arm;if(!A)return;const mc=t=>METALS[t].c;
  if(A[0]>=0&&!o.tool){ctx.fillStyle=mc(A[0]);const hx=cx+o.f*k*.24;ctx.save();ctx.translate(hx,by-k*.4+b);ctx.rotate(o.f*.25);ctx.fillRect(-k*.03,-k*.42,k*.06,k*.36);ctx.fillStyle='#6b4a2a';ctx.fillRect(-k*.09,-k*.08,k*.18,k*.04);ctx.restore()}}
 function tutArrow(X,Y,s){const t=tutTarget();if(!t)return;const x=X(t[0])+s/2,y=Y(t[1])-s*.55+Math.sin(time*5)*s*.12;
  ctx.fillStyle='#ffd23f';ctx.strokeStyle='#5a3a00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+s*.3);ctx.lineTo(x-s*.25,y);ctx.lineTo(x-s*.1,y);ctx.lineTo(x-s*.1,y-s*.3);ctx.lineTo(x+s*.1,y-s*.3);ctx.lineTo(x+s*.1,y);ctx.lineTo(x+s*.25,y);ctx.closePath();ctx.fill();ctx.stroke()}
+function tileN(x,y,sx,sy,s,t,v){
+ if(t===DS){ctx.fillStyle=v&1?'#e6cf8e':'#e1c886';ctx.fillRect(sx,sy,s+1,s+1);ctx.strokeStyle='rgba(170,130,60,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(sx+s*.1,sy+s*(.4+v*.1));ctx.quadraticCurveTo(sx+s*.5,sy+s*(.25+v*.1),sx+s*.9,sy+s*(.45+v*.1));ctx.stroke();return true}
+ if(t===SW){ctx.fillStyle=v&1?'#4a5e3a':'#465936';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#3a4a2c';circ(sx+s*(.25+v*.1),sy+s*.6,s*.08);ctx.strokeStyle='#6a7a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx+s*.7,sy+s*.8);ctx.lineTo(sx+s*.66,sy+s*.45);ctx.moveTo(sx+s*.76,sy+s*.8);ctx.lineTo(sx+s*.8,sy+s*.5);ctx.stroke();return true}
+ if(t===MT){ctx.fillStyle='#5c564e';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#7a736a';ctx.beginPath();ctx.moveTo(sx,sy+s);ctx.lineTo(sx+s*(.35+v*.05),sy+s*.15);ctx.lineTo(sx+s*.7,sy+s*.55);ctx.lineTo(sx+s,sy+s*.3);ctx.lineTo(sx+s,sy+s);ctx.fill();ctx.fillStyle='#ece8e0';ctx.beginPath();ctx.moveTo(sx+s*(.35+v*.05),sy+s*.15);ctx.lineTo(sx+s*(.27+v*.05),sy+s*.3);ctx.lineTo(sx+s*(.43+v*.05),sy+s*.3);ctx.fill();return true}
+ if(t===PZ){ctx.fillStyle=(x+y)&1?'#bdb4a4':'#b3aa99';ctx.fillRect(sx,sy,s+1,s+1);ctx.strokeStyle='rgba(90,80,60,.35)';ctx.lineWidth=1;ctx.strokeRect(sx+.5,sy+.5,s,s);return true}
+ return false}
+function drawObjN(o,sx,sy,s){const cx=sx+s/2;
+ if(o.k==='gebooth'){const r=s*1.45,cy=sy+s*.5;ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,cy+s*.5,r,r*.35);ctx.fillStyle='#6e2c1e';ell(cx,cy+s*.2,r,r*.45);ctx.fillStyle='#e0b23a';ell(cx,cy,r*.92,r*.4);ctx.fillStyle='#3a6a4a';ell(cx,cy-s*.05,r*.7,r*.28);
+  ctx.fillStyle='#f2c14e';ctx.font=`800 ${Math.round(s*.34)}px 'Pixelify Sans',Nunito,sans-serif`;ctx.textAlign='center';ctx.fillText('GE',cx,cy+s*.07);label('Grand Exchange',cx,sy-s*.9);return true}
+ if(o.k==='cactus'){ctx.fillStyle='rgba(0,0,0,.2)';ell(cx,sy+s*.88,s*.24,s*.07);ctx.fillStyle='#3f7a3a';rr(cx-s*.09,sy+s*.15,s*.18,s*.75,s*.09);ctx.fill();rr(cx-s*.32,sy+s*.35,s*.12,s*.3,s*.06);ctx.fill();rr(cx+s*.2,sy+s*.25,s*.12,s*.32,s*.06);ctx.fill();ctx.fillRect(cx-s*.25,sy+s*.58,s*.2,s*.08);ctx.fillRect(cx+s*.05,sy+s*.5,s*.2,s*.08);return true}
+ if(o.k==='yew'){ctx.fillStyle='rgba(0,0,0,.22)';ell(cx,sy+s*.88,s*.4,s*.1);if(o.dep){ctx.fillStyle='#5a3a1a';ell(cx,sy+s*.78,s*.24,s*.1);ctx.fillRect(cx-s*.24,sy+s*.64,s*.48,s*.14);ctx.fillStyle='#b88a52';ell(cx,sy+s*.64,s*.24,s*.08);return true}
+  ctx.fillStyle='#4a2e18';ctx.fillRect(cx-s*.1,sy+s*.4,s*.2,s*.48);const r=s*.52,y0=sy+s*.05;ctx.fillStyle='#173f22';circ(cx-r*.5,y0+r*.35,r*.7);circ(cx+r*.5,y0+r*.35,r*.7);circ(cx,y0-r*.1,r*.85);ctx.fillStyle='#24583a';circ(cx-r*.25,y0-r*.25,r*.45);circ(cx+r*.35,y0+r*.1,r*.3);return true}
+ if(o.k==='lobsterspot'){ctx.strokeStyle='rgba(255,220,200,.75)';ctx.lineWidth=1.6;for(let k=0;k<2;k++){const p=(time*.7+k*.5)%1;ctx.globalAlpha=1-p;ctx.beginPath();ctx.ellipse(cx,sy+s/2,s*(.1+p*.32),s*(.05+p*.16),0,0,7);ctx.stroke()}ctx.globalAlpha=1;ctx.fillStyle='#8a6a3a';ctx.fillRect(cx-s*.12,sy+s*.42,s*.24,s*.14);return true}
+ return false}
+function quad(cx,by,f,c1,c2,sc){const k=ts*sc;ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,by,k*.3,k*.07);ctx.fillStyle=c1;
+ const w=Math.sin(time*8)*k*.03;ctx.fillRect(cx-k*.2,by-k*.2+w,k*.07,k*.2);ctx.fillRect(cx+k*.13,by-k*.2-w,k*.07,k*.2);ell(cx,by-k*.27,k*.28,k*.13);
+ ctx.strokeStyle=c1;ctx.lineWidth=k*.06;ctx.beginPath();ctx.moveTo(cx-f*k*.26,by-k*.3);ctx.quadraticCurveTo(cx-f*k*.42,by-k*.38,cx-f*k*.44,by-k*.22);ctx.stroke();
+ ctx.fillStyle=c2;ell(cx+f*k*.27,by-k*.36,k*.12,k*.09);ctx.beginPath();ctx.moveTo(cx+f*k*.22,by-k*.42);ctx.lineTo(cx+f*k*.2,by-k*.54);ctx.lineTo(cx+f*k*.29,by-k*.44);ctx.fill();ctx.fillStyle='#ffd23a';circ(cx+f*k*.3,by-k*.38,k*.02)}
+function scorp(cx,by,f,c){const k=ts;ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,by,k*.3,k*.07);ctx.strokeStyle=c;ctx.lineWidth=k*.05;
+ for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(cx-k*.05,by-k*.15);ctx.lineTo(cx-k*.3,by-k*(.05-i*.06));ctx.moveTo(cx+k*.05,by-k*.15);ctx.lineTo(cx+k*.3,by-k*(.05-i*.06));ctx.stroke()}
+ ctx.fillStyle=c;ell(cx,by-k*.17,k*.18,k*.1);ctx.lineWidth=k*.08;ctx.beginPath();ctx.moveTo(cx-f*k*.15,by-k*.18);ctx.quadraticCurveTo(cx-f*k*.4,by-k*.55,cx-f*k*.05,by-k*.6+Math.sin(time*6)*k*.03);ctx.stroke();
+ ctx.fillStyle='#2a1a10';circ(cx-f*k*.05,by-k*.6,k*.04);ctx.fillStyle=c;circ(cx+f*k*.28,by-k*.2,k*.07);circ(cx+f*k*.28,by-k*.1,k*.07)}
 function label(t,x,y,col){ctx.font=`800 ${Math.round(ts*.3)}px Nunito`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.strokeText(t,x,y);ctx.fillStyle=col||'#fff3c8';ctx.fillText(t,x,y)}
 function person(cx,by,o){const k=ts*(o.sc||1),b=o.walk?Math.sin(o.walk*16)*k*.04:0;
  ctx.fillStyle='rgba(0,0,0,.28)';ell(cx,by,k*.26,k*.08);
@@ -714,7 +787,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const s=ts,tw=vw/s,th=vh/s;
  for(const f of tfires)if(f.y>=top&&f.y<bot&&f.x>=lft&&f.x<rgt)L.push([f.y+.01,()=>drawObj(f,X(f.x),Y(f.y),s)]);
  for(const g of GI.items.values())if(g.y>=y0&&g.y<=y1&&g.x>=x0&&g.x<=x1&&gVisible(g)){const im=itemImg(g.id);if(im.complete)ctx.drawImage(im,X(g.x)+s*.2,Y(g.y)+s*.3,s*.6,s*.6)}
  for(const m of mons)if(!m.dead&&m.px>=x0-1&&m.px<=x1+1)L.push([m.py+.5,()=>{const cx=X(m.px)+s/2,by=Y(m.py)+s*.92;
-  if(m.k==='rat'||m.k==='irat')rat(cx,by,m.face,m);else if(m.k==='spider')spider(cx,by,m.face);else if(m.k==='dragon')dragonDraw(cx,by,m.face);else if(m.k==='goblin')person(cx,by,{sc:.78,body:'#556b3a',skin:'#8fae5a',leg:'#3a2a1a',f:m.face,tool:'spear',ears:1,eye:'#ff3a2a',walk:m.px!==m.x||m.py!==m.y?time:0,belt:'#3a2a1a'});else if(m.k==='troll')person(cx,by,{sc:1.38,body:'#5a6a7a',skin:'#8a9aa8',leg:'#3a3a44',f:m.face,tool:'club',tusk:1,belt:'#2a2a33',walk:m.px!==m.x||m.py!==m.y?time:0});else if(m.k==='kobold')person(cx,by,{sc:.82,body:'#b86a34',skin:'#d98c4f',leg:'#6a3a1a',f:m.face,tool:'spear',ears:1,eye:'#ffe14a',walk:m.px!==m.x||m.py!==m.y?time:0,belt:'#5a3a1a'});
+  if(m.k==='rat'||m.k==='irat')rat(cx,by,m.face,m);else if(m.k==='spider')spider(cx,by,m.face);else if(m.k==='dragon')dragonDraw(cx,by,m.face);else if(m.k==='wolf')quad(cx,by,m.face,'#6a6a72','#8c8c96',1.15);else if(m.k==='crawler')quad(cx,by,m.face,'#34502a','#5a7a3a',1.25);else if(m.k==='scorpion')scorp(cx,by,m.face,'#b8742a');else if(m.k==='bandit')person(cx,by,{body:'#2a2a2e',hair:'#8a1a1a',hat:1,skin:'#d8a880',leg:'#1a1a1e',f:m.face,tool:'sword',tc:'#8e939c',belt:'#5a3a1a',walk:m.px!==m.x||m.py!==m.y?time:0});else if(m.k==='goblin')person(cx,by,{sc:.78,body:'#556b3a',skin:'#8fae5a',leg:'#3a2a1a',f:m.face,tool:'spear',ears:1,eye:'#ff3a2a',walk:m.px!==m.x||m.py!==m.y?time:0,belt:'#3a2a1a'});else if(m.k==='troll')person(cx,by,{sc:1.38,body:'#5a6a7a',skin:'#8a9aa8',leg:'#3a3a44',f:m.face,tool:'club',tusk:1,belt:'#2a2a33',walk:m.px!==m.x||m.py!==m.y?time:0});else if(m.k==='kobold')person(cx,by,{sc:.82,body:'#b86a34',skin:'#d98c4f',leg:'#6a3a1a',f:m.face,tool:'spear',ears:1,eye:'#ffe14a',walk:m.px!==m.x||m.py!==m.y?time:0,belt:'#5a3a1a'});
   else person(cx,by,{sc:1.18,body:'#4e5f2e',skin:'#7d9a4a',leg:'#3a2a1a',f:m.face,tool:'club',tusk:1,belt:'#2e2010',walk:m.px!==m.x||m.py!==m.y?time:0});
   if(m.f||m.hp<MON[m.k].hp)hpbar(cx,by-s*(m.k==='dragon'?1.7:m.k==='ork'?1.25:m.k==='troll'?1.45:m.k==='rat'||m.k==='spider'?.6:.95),m.hp,MON[m.k].hp)}]);
  for(const n of NPCS)L.push([n.y+.5,()=>{const cx=X(n.x)+s/2,by=Y(n.y)+s*.92;person(cx,by,{body:n.col,hair:'#2e2350',hat:1,f:1,belt:'#e0ae3e'});TOP.push(()=>{if(hid[I(P.x,P.y)]===hid[I(n.x,n.y)])label(n.n,cx,by-s*1.08,'#ffe08a')})}]);
@@ -795,12 +868,12 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b
 net.admins={};net.admin=false;net.annT=0;net.annInit=false;net.admMsg=false;
 const isAdm=uid=>!!(uid&&net.admins&&net.admins[uid]===true);
 const SKA={hout:'hout',wc:'hout',woodcutting:'hout',mijn:'mijn',mining:'mijn',vis:'vis',fishing:'vis',kook:'kook',cooking:'kook',gev:'gev',combat:'gev',attack:'gev',lev:'lev',hitpoints:'lev',hp:'lev',houthakken:'hout',mijnbouw:'mijn',vissen:'vis',koken:'kook',gevecht:'gev',levenspunten:'lev'};
-const PLACES={town:[26,37],forest:[22,12],mine:[10,60],lake:[57,22],rats:[46,50],kobolds:[84,38],orcs:[84,62],shop:[17,34],bank:[33,34],chapel:[40,45],cave:[9,81],trolls:[48,92],dragon:[52,79],smithy:[50,34],island:[80,86]};
+const PLACES={town:[26,37],eikendal:[26,37],forest:[22,12],mine:[10,60],lake:[57,22],rats:[46,50],kobolds:[84,38],orcs:[84,62],shop:[17,34],bank:[33,34],chapel:[40,45],smithy:[50,34],cave:[9,153],trolls:[48,164],dragon:[52,151],island:[80,158],ge:[104,90],hoogburcht:[156,37],valkenrode:[165,86],zandhaven:[38,123],wilgenmoer:[104,112],duinstede:[160,121],desert:[150,100],swamp:[100,122],pines:[160,55]};
 const ALL=w=>w==='all'||w==='alles';
 function nearWalk(x,y){for(let r=0;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(walk(x+dx,y+dy))return[x+dx,y+dy]}return null}
 function findItem(q){q=q.toLowerCase();if(IT[q])return q;const ids=Object.keys(IT);return ids.find(i=>IT[i].n.toLowerCase()===q)||ids.find(i=>IT[i].n.toLowerCase().startsWith(q))||ids.find(i=>IT[i].n.toLowerCase().includes(q))||null}
 function give(id,n){if(IT[id]&&IT[id].stack){stackAdd(id,n);return[n,0]}let inv=0,bk=0;for(let k=0;k<n;k++){if(!full()){S.inv.push(id);inv++}else{S.bank[id]=(S.bank[id]||0)+1;bk++}}return[inv,bk]}
-const CMDHELP=['::level <skill|all> <1-99>','::xp <skill> <amount>','::item <name|all> [amount]','::coins <amount>','::gear  (best axe, pickaxe, sword and a fishing rod)','::heal','::tp <town|forest|mine|lake|rats|kobolds|orcs|shop|bank|chapel|cave|trolls>  or  ::tp <x> <y>','::empty  (empty your inventory)','::items  (browse and take any item)','::runes <amount>  (all rune types)','::armour <bronze|iron|mithril|adamant|rune|dragon>  (full set)','::skiptut  (finish Tutorial Island)','::announce <text>  (message to all players)','Skills: wc, mining, fishing, cooking, combat, hp'];
+const CMDHELP=['::level <skill|all> <1-99>','::xp <skill> <amount>','::item <name|all> [amount]','::coins <amount>','::gear  (best axe, pickaxe, sword and a fishing rod)','::heal','::tp <place>  (eikendal, ge, hoogburcht, valkenrode, zandhaven, wilgenmoer, duinstede, cave, island, …)  or  ::tp <x> <y>','::empty  (empty your inventory)','::items  (browse and take any item)','::runes <amount>  (all rune types)','::armour <bronze|iron|mithril|adamant|rune|dragon>  (full set)','::skiptut  (finish Tutorial Island)','::announce <text>  (message to all players)','Skills: wc, mining, fishing, cooking, combat, hp'];
 const C='#f2c14e';
 const where=r=>`${r[0]} in your inventory${r[1]?`, ${r[1]} in the bank`:''}`;
 function runCmd(line){const a=line.trim().split(/\s+/),cmd=(a.shift()||'').toLowerCase();
@@ -850,7 +923,7 @@ function openMenu(cx,cy,t){if(!inb(t[0],t[1]))return;const[tx,ty]=t,opts=[];
  const np=npcAt(tx,ty);if(np){opts.push(['Talk to',np.n,()=>npcGo(np,()=>npcTalk(np))]);if(np.shop)opts.push(['Trade',np.n,()=>npcGo(np,()=>shop(np.shop))])}
  if(fireAt(tx,ty))opts.push(['Cook on','Fire',()=>tap(tx,ty)]);
  for(const g of groundAt(tx,ty))opts.push(['Take',(IT[g.id].stack?g.n.toLocaleString('en-GB')+' ':'')+IT[g.id].n,()=>pickUp(g)]);
- const o=og[I(tx,ty)];if(o){const r=RES[o.k];opts.push([r?r.v:({fire:'Cook on',chest:'Open',altar:'Pray at',cavein:'Climb down',caveout:'Climb up',furnace:'Smelt',anvil:'Smith'})[o.k]||'Use',r?r.n:({fire:'Campfire',chest:'Bank chest',altar:'Altar',cavein:'Cave entrance',caveout:'Ladder',furnace:'Furnace',anvil:'Anvil'})[o.k]||o.k,()=>tap(tx,ty)])}
+ const o=og[I(tx,ty)];if(o){const r=RES[o.k];opts.push([r?r.v:({fire:'Cook on',chest:'Open',altar:'Pray at',cavein:'Climb down',caveout:'Climb up',furnace:'Smelt',anvil:'Smith',gebooth:'Use',geblock:'Use',cactus:'Examine'})[o.k]||'Use',r?r.n:({fire:'Campfire',chest:'Bank chest',altar:'Altar',cavein:'Cave entrance',caveout:'Ladder',furnace:'Furnace',anvil:'Anvil',gebooth:'Grand Exchange',geblock:'Grand Exchange',cactus:'Cactus'})[o.k]||o.k,()=>tap(tx,ty)])}
  opts.push(['Walk here','',()=>walkHere(tx,ty)],['Cancel','',()=>{}]);
  showMenu(cx,cy,opts)}
 addEventListener('pointerdown',e=>{if(!CM.hidden&&!CM.contains(e.target))hideMenu()},true);
@@ -1045,23 +1118,27 @@ function shop(key){const sh=SHOPS[key];if(!sh)return;const c=counts(S.inv),rows=
 function sellAll(k,pr){let g=0;S.inv=S.inv.filter(i=>{if(i===k){g+=pr;return false}return true});S.coins+=g;uiCoins();uiInv();return g}
 
 /* ---------- World map ---------- */
-const TC={[G]:'#4f8a3c',[PA]:'#c9a76b',[WA]:'#2f6fa3',[SA]:'#e2cd8c',[DI]:'#7a5c44',[BR]:'#a87542',[HW]:'#5b3a22',[HF]:'#9c3f2e',[CF]:'#6a5d52',[VO]:'#120f0d'};
-const AREAS=[['Eikendal',28,48],['Forest',18,7],['Oak woods',40,5],['Lake',70,15],['Mine',9,52],['Rat fields',48,53],['Kobold camp',84,29],['Orc hills',85,54],['Cave',28,76],['Troll lair',48,98],['Dragon',56,75],['Smithy',50,26],['Tutorial Island',80,75]];
+const TC={[DS]:'#e1c886',[SW]:'#465936',[MT]:'#6a645c',[PZ]:'#bdb4a4',[G]:'#4f8a3c',[PA]:'#c9a76b',[WA]:'#2f6fa3',[SA]:'#e2cd8c',[DI]:'#7a5c44',[BR]:'#a87542',[HW]:'#5b3a22',[HF]:'#9c3f2e',[CF]:'#6a5d52',[VO]:'#120f0d'};
+const AREAS=[['Eikendal (start)',28,50,1],['Grand Exchange',104,75,1],['Hoogburcht',157,9,1],['Valkenrode',166,72,1],['Zandhaven',40,111,1],['Wilgenmoer',103,101,1],['Duinstede',157,108,1],['Forest',18,7],['Lake',70,15],['Mine',9,52],['Rat fields',48,53],['Kobold camp',84,29],['Orc hills',85,54],['Pine forest',165,58],['Mountains',119,66],['Swamp',100,130],['Desert',176,116],['Mining site',182,100],['Bandit woods',122,58],['Cave',28,148],['Troll lair',48,170],['Dragon',56,147],['Tutorial Island',80,147]];
 let wmT=null;
 function openMap(){$('#wmap').hidden=false;drawMap();clearInterval(wmT);wmT=setInterval(drawMap,500)}
 function closeMap(){$('#wmap').hidden=true;clearInterval(wmT)}
+let mapCache=null;
+function mapBase(k){if(mapCache&&mapCache.k===k)return mapCache.c;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.fillStyle=TC[map[I(x,y)]]||'#000';g.fillRect(x*k,y*k,k,k)}
+ for(const o of objs){const r=RES[o.k];if(o.k==='geblock')continue;g.fillStyle=o.k==='tree'?'#2e6b2a':o.k==='oak'?'#21501f':o.k==='yew'?'#123a1c':o.k==='willow'?'#6f8f34':o.k==='cactus'?'#3f7a3a':r&&r.sk==='mijn'?'#d8d0c6':r?'#e8f6ff':o.k==='fire'?'#ff8a2a':'#ffe9a0';g.fillRect(o.x*k+k*.15,o.y*k+k*.15,k*.7,k*.7)}
+ g.fillStyle='#ffe066';for(const o of objs)if(o.k==='cavein'||o.k==='caveout'){g.beginPath();g.arc(o.x*k+k/2,o.y*k+k/2,k*1.6,0,7);g.fill()}
+ g.fillStyle='#f2c14e';g.beginPath();g.arc(104*k+k/2,84*k+k/2,k*2.4,0,7);g.fill();g.fillStyle='#6e2c1e';g.beginPath();g.arc(104*k+k/2,84*k+k/2,k*1.3,0,7);g.fill();
+ g.textAlign='center';g.lineWidth=3;const lab=(t,x,y,col,f)=>{g.font=f;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(t,x*k,y*k);g.fillStyle=col;g.fillText(t,x*k,y*k)};
+ for(const[t,x,y,town]of AREAS)lab(t,x,y,town?'#ffe08a':'#fff3c8',`800 ${Math.max(town?12:10,k*(town?3.2:2.4))}px Nunito,sans-serif`);
+ for(const h of HOUSES)lab(h.sn,h.x+h.w/2,h.y-0.4,'#ffd27a',`700 ${Math.max(8,k*1.5)}px Nunito,sans-serif`);
+ g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,OH*k,W*k,2);lab('Underground & Tutorial Island',W/2,OH+3,'#c8b8a8',`700 ${Math.max(10,k*2.2)}px Nunito,sans-serif`);
+ mapCache={k,c};return c}
 function drawMap(){const c=$('#wmc'),box=c.parentElement.getBoundingClientRect(),k=Math.max(2,Math.floor(Math.min(box.width/W,(box.height-8)/H)));
- const d=Math.min(2,devicePixelRatio||1);c.width=W*k*d;c.height=H*k*d;c.style.width=W*k+'px';c.style.height=H*k+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.dataset.k=k;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.fillStyle=TC[map[I(x,y)]]||'#000';g.fillRect(x*k,y*k,k+.5,k+.5)}
- for(const o of objs){const r=RES[o.k];g.fillStyle=o.k==='tree'?'#2e6b2a':o.k==='oak'?'#21501f':o.k==='willow'?'#6f8f34':r&&r.sk==='mijn'?'#b8b0a6':r?'#d8eef8':o.k==='fire'?'#ff8a2a':'#ffe9a0';g.fillRect(o.x*k+k*.15,o.y*k+k*.15,k*.7,k*.7)}
- g.fillStyle='#ffe066';for(const o of objs)if(o.k==='cavein'||o.k==='caveout'){g.beginPath();g.arc(o.x*k+k/2,o.y*k+k/2,k*1.4,0,7);g.fill()}
- g.font=`800 ${Math.max(10,k*2.2)}px Nunito,sans-serif`;g.textAlign='center';g.lineWidth=3;
- const lab=(t,x,y,col)=>{g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(t,x*k,y*k);g.fillStyle=col||'#fff3c8';g.fillText(t,x*k,y*k)};
- for(const[t,x,y]of AREAS)lab(t,x,y);
- g.font=`700 ${Math.max(9,k*1.6)}px Nunito,sans-serif`;for(const h of HOUSES)lab(h.sn,h.x+h.w/2,h.y-0.4,'#ffd27a');
- g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,OH*k,W*k,1.5);lab('Underground',W-10,OH+2.6,'#c8b8a8');
- for(const e of net.peers.values()){g.fillStyle=e.q.c;g.beginPath();g.arc(e.rx*k+k/2,e.ry*k+k/2,k*.9,0,7);g.fill()}
- const pulse=(Date.now()/500%2)<1;g.fillStyle='#fff';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k*(pulse?1.6:1.2),0,7);g.fill();g.fillStyle='#ff3b30';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k,0,7);g.fill()}
+ const d=Math.min(2,devicePixelRatio||1);if(c.width!==W*k*d){c.width=W*k*d;c.height=H*k*d;c.style.width=W*k+'px';c.style.height=H*k+'px'}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.dataset.k=k;
+ g.drawImage(mapBase(k),0,0);
+ for(const e of net.peers.values()){g.fillStyle=e.q.c;g.beginPath();g.arc(e.rx*k+k/2,e.ry*k+k/2,k*1.1,0,7);g.fill()}
+ const pulse=(Date.now()/500%2)<1;g.fillStyle='#fff';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k*(pulse?2:1.5),0,7);g.fill();g.fillStyle='#ff3b30';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k*1.2,0,7);g.fill()}
 
 /* ---------- Equipment ---------- */
 const wornIds=()=>SLOTS.map(s=>S.wear[s]).filter(Boolean);
@@ -1128,7 +1205,7 @@ function uiQuests(){const t=$('#t-qst');if(!t)return;const kids=[el('div','tot',
  kids.push(el('p','note','Quest givers are in town, in the shops, the chapel and near the mine.'));t.replaceChildren(...kids)}
 
 /* ---------- NPC dialogue ---------- */
-function npcTalk(n){if(n.guide){guideTalk();return}
+function npcTalk(n){if(n.guide){guideTalk();return}if(n.ge){geUI();return}
  const rows=[el('h2',null,n.n),el('p','note',`“${n.shop?GREET[n.shop]:GREETQ[n.n]||'Hello there.'}”`)],foot=el('div','mfoot');
  for(const q of QUESTS.filter(q=>q.npc===n.n)){const st=qState(q.id);if(q.after&&qState(q.after)!=='done'&&st==='new')continue;
   const box=el('div','qbox');box.append(el('b',null,`Quest: ${q.n}`));
@@ -1187,11 +1264,62 @@ function sim(now){let dt=(now-lastSim)/1000;lastSim=now;if(!(dt>0))return;dt=Mat
 try{const wk=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},250)'],{type:'text/javascript'})));wk.onmessage=()=>{if(document.hidden)sim(performance.now())}}
 catch(e){setInterval(()=>{if(document.hidden)sim(performance.now())},1000)}
 
+/* ---------- Grand Exchange ---------- */
+const GE={offers:new Map(),coll:new Map(),tab:'buy',q:'',watching:false};
+function watchGE(){if(GE.watching||!net.db)return;GE.watching=true;
+ net.db.ref('ge').on('value',s=>{const v=s.val()||{},m=new Map();for(const k in v){const o=v[k];if(!o||!IT[o.id]||o.id==='coins'||typeof o.p!=='number'||typeof o.n!=='number')continue;
+  m.set(k,{k,id:o.id,n:Math.max(0,Math.floor(o.n)),q:Math.max(1,Math.floor(o.q||o.n)),p:Math.max(1,Math.floor(o.p)),s:String(o.s||''),sn:String(o.sn||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'Player'})}
+  GE.offers=m;if(!$('#modal').classList.contains('on')||!MB.querySelector('.getabs'))return;geUI()},()=>{});
+ let first=true;net.db.ref('gecoll/'+net.uid).on('value',s=>{const v=s.val()||{},m=new Map();for(const k in v){const c=v[k];if(c&&typeof c.c==='number')m.set(k,{k,c:Math.floor(c.c),id:IT[c.id]?c.id:null,q:Math.floor(+c.q||0),b:String(c.b||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)})}
+  if(!first)for(const[k,c]of m)if(!GE.coll.has(k))msg(`Grand Exchange: ${c.b||'Someone'} bought ${c.q}× ${c.id?IT[c.id].n:'item'} from you for ${c.c.toLocaleString('en-GB')} coins. Collect it at a GE clerk.`,'#9fe07a');
+  first=false;GE.coll=m;if(MB.querySelector('.getabs'))geUI()},()=>{})}
+const myOffers=()=>[...GE.offers.values()].filter(o=>o.s===net.uid);
+const invCount=id=>IT[id].stack?stackCount(id):S.inv.filter(i=>i===id).length;
+function geUI(){if(!net.db||!net.ready){msg('The Grand Exchange needs a connection to the server.','#ff8a6a');return}watchGE();
+ const tabs=el('div','chips getabs'),pend=[...GE.coll.values()].reduce((a,c)=>a+c.c,0);
+ for(const[k,l]of[['buy','Buy'],['sell','Sell'],['mine',`My offers${pend?' •':''}`]]){const b=el('button','chip'+(GE.tab===k?' on':''),l);b.onclick=()=>{GE.tab=k;geUI()};tabs.append(b)}
+ const rows=[el('h2',null,'Grand Exchange'),el('p','note',`You have ${S.coins.toLocaleString('en-GB')} coins.`),tabs];
+ const row=(id,name,sub,btns)=>{const d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(id);const nm=el('div','nm',name);nm.append(el('small',null,sub));d.append(ic,nm,...btns);return d};
+ if(GE.tab==='buy'){const q=el('input');q.type='search';q.className='numin';q.placeholder='Search offers…';q.value=GE.q;
+  const list=el('div','ilist');const draw=()=>{GE.q=q.value;const s=q.value.trim().toLowerCase();
+   const os=[...GE.offers.values()].filter(o=>o.n>0&&o.s!==net.uid&&(!s||IT[o.id].n.toLowerCase().includes(s))).sort((a,b)=>IT[a.id].n.localeCompare(IT[b.id].n)||a.p-b.p).slice(0,80);
+   list.replaceChildren(...os.map(o=>{const b=el('button','pri','Buy');b.disabled=S.coins<o.p;b.onclick=()=>askNum(`Buy ${IT[o.id].n} at ${o.p.toLocaleString('en-GB')} each`,Math.max(1,Math.min(o.n,Math.floor(S.coins/o.p))),n=>geBuy(o,n),'Buy');
+    return row(o.id,`${IT[o.id].n} ×${o.n.toLocaleString('en-GB')}`,`${o.p.toLocaleString('en-GB')} coins each · sold by ${o.sn}`,[b])}),...(os.length?[]:[el('p','note',s?'No offers match your search.':'Nobody is selling anything yet. Be the first: open the Sell tab.')]))};
+  q.oninput=draw;draw();rows.push(q,list)}
+ else if(GE.tab==='sell'){const ids=[...new Set([...stackList().map(s=>s[0]).filter(i=>i!=='coins'),...S.inv])];
+  rows.push(el('p','note','Choose an item to sell. It leaves your inventory until it is bought or you cancel the offer.'));
+  if(myOffers().length>=8)rows.push(el('p','note','You already have 8 offers. Cancel one first.'));
+  for(const id of ids){const n=invCount(id),b=el('button','pri','Sell');b.disabled=myOffers().length>=8;b.onclick=()=>geSellForm(id);rows.push(row(id,`${IT[id].n} ×${n.toLocaleString('en-GB')}`,`Shop value ${IT[id].v} coins`,[b]))}
+  if(!ids.length)rows.push(el('p','note','Your inventory is empty.'))}
+ else{const c=[...GE.coll.values()],tot=c.reduce((a,x)=>a+x.c,0);
+  if(tot){const b=el('button','pri',`Collect ${tot.toLocaleString('en-GB')} coins`);b.onclick=geCollect;rows.push(el('div','qbox'),b)}
+  const mine=myOffers();if(!mine.length)rows.push(el('p','note','You have no offers. Open the Sell tab to list an item.'));
+  for(const o of mine){const b=el('button',null,o.n?'Cancel':'Remove');b.onclick=()=>geCancel(o);rows.push(row(o.id,`${IT[o.id].n} · ${(o.q-o.n).toLocaleString('en-GB')}/${o.q.toLocaleString('en-GB')} sold`,`${o.p.toLocaleString('en-GB')} coins each${o.n?` · ${o.n.toLocaleString('en-GB')} left`:' · finished'}`,[b]))}}
+ const f=el('div','mfoot'),cl=el('button',null,'Close');cl.onclick=close;f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
+function geSellForm(id){const max=invCount(id),qn=el('input'),pr=el('input'),tot=el('p','note');qn.type=pr.type='number';qn.className=pr.className='numin';qn.min=pr.min='1';qn.max=String(max);qn.value=String(max);pr.value=String(Math.max(1,IT[id].v));
+ const upd=()=>{const a=Math.floor(+qn.value)||0,b=Math.floor(+pr.value)||0;tot.textContent=`Total: ${(a*b).toLocaleString('en-GB')} coins`};qn.oninput=pr.oninput=upd;upd();
+ const ok=el('button','pri','List offer'),bk=el('button',null,'Back');bk.onclick=()=>geUI();ok.onclick=()=>{const a=Math.floor(+qn.value),b=Math.floor(+pr.value);if(!(a>=1&&a<=invCount(id))){qn.focus();return}if(!(b>=1&&b<=2e9)){pr.focus();return}geSell(id,a,b)};
+ const f=el('div','mfoot');f.append(bk,ok);const l1=el('label','tcl','Amount '),l2=el('label','tcl','Price each ');l1.append(qn);l2.append(pr);
+ const ic=el('div','ic big');ic.innerHTML=ico(id);MB.replaceChildren(el('h2',null,`Sell ${IT[id].n}`),ic,l1,l2,tot,el('p','note',`You have ${max.toLocaleString('en-GB')}. Shop value is ${IT[id].v} coins each.`),f)}
+function geSell(id,n,p){if(IT[id].stack)stackTake(id,n);else takeN(id,n);save();uiInv();
+ net.db.ref('ge').push({s:net.uid,sn:net.uname,id,n,q:n,p,t:firebase.database.ServerValue.TIMESTAMP}).then(()=>{msg(`You list ${n.toLocaleString('en-GB')}× ${IT[id].n} for ${p.toLocaleString('en-GB')} coins each.`,'#9fe07a');cloudSave();GE.tab='mine';geUI()})
+  .catch(e=>{give(id,n);uiInv();msg('Listing failed: '+fbErr(e),'#ff8a6a')})}
+async function geBuy(o,n){const cost=n*o.p;if(S.coins<cost){msg("You don't have enough coins.",'#ff8a6a');return}
+ let got=false;try{await net.db.ref('ge/'+o.k).transaction(c=>{got=false;if(!c)return c;if(c.s===net.uid||!(c.n>=n))return;c.n-=n;got=true;return c})}catch(e){got=false}
+ if(!got){msg('That offer has just changed. Try again.','#ff8a6a');geUI();return}
+ S.coins-=cost;const r=give(o.id,n);uiCoins();uiInv();save();cloudSave();
+ net.db.ref('gecoll/'+o.s).push({c:cost,id:o.id,q:n,b:net.uname,t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});
+ msg(`You buy ${n.toLocaleString('en-GB')}× ${IT[o.id].n} for ${cost.toLocaleString('en-GB')} coins${r[1]?` (${r[1]} went to your bank)`:''}.`,'#9fe07a');geUI()}
+async function geCancel(o){let left=0;try{await net.db.ref('ge/'+o.k).transaction(c=>{left=0;if(!c||c.s!==net.uid)return;left=Math.max(0,Math.floor(c.n));return null})}catch(e){msg('Cancelling failed.','#ff8a6a');return}
+ if(left){const r=give(o.id,left);msg(`Offer cancelled: ${left.toLocaleString('en-GB')}× ${IT[o.id].n} returned${r[1]?` (${r[1]} to your bank)`:''}.`);uiInv();save();cloudSave()}geUI()}
+async function geCollect(){let tot=0;for(const c of GE.coll.values()){try{await net.db.ref(`gecoll/${net.uid}/${c.k}`).remove();tot+=c.c}catch(e){}}
+ if(tot){S.coins+=tot;uiCoins();uiInv();save();cloudSave();msg(`You collect ${tot.toLocaleString('en-GB')} coins from the Grand Exchange.`,'#f2c14e')}geUI()}
+
 $('#chat').addEventListener('submit',e=>{e.preventDefault();const i=$('#say'),t=i.value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,'').trim().slice(0,80);if(!t)return;
  if(t.startsWith('::')){i.value='';msg(t,'#9fb8a8');runCmd(t.slice(2));return}
  P.say=t;P.sayT=Date.now();msg(`You: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg("(Nobody hears you: you're not connected.)")});
 function applySave(d){const old=d&&d.xp&&d.tut===undefined;S=Object.assign(fresh(),d);if(old)S.tut='done';S.wear=S.wear&&typeof S.wear==='object'?S.wear:{};for(const k in S.wear)if(!IT[S.wear[k]]||IT[S.wear[k]].slot!==k)delete S.wear[k];if(old&&d.eq&&d.eq.sword>=2&&!S.wear.weapon)S.wear.weapon='iron_sword';S.q=S.q&&typeof S.q==='object'?S.q:{};if(S.tut!=='done')S.tut=clamp(Math.floor(+S.tut||0),0,TUT.length-1);S.inv=(Array.isArray(S.inv)?S.inv:[]).filter(i=>IT[i]&&!IT[i].stack).slice(0,28);for(const k in SK)S.xp[k]=Math.max(0,+(S.xp&&S.xp[k])||0);
- S.eq=Object.assign(fresh().eq,S.eq);S.runes=Object.assign({},S.runes&&typeof S.runes==='object'?S.runes:{});for(const k in S.runes)S.runes[k]=Math.max(0,Math.floor(+S.runes[k]||0));if(S.mv!==2){S.x=SPAWN[0];S.y=SPAWN[1];S.mv=2}S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
+ S.eq=Object.assign(fresh().eq,S.eq);S.runes=Object.assign({},S.runes&&typeof S.runes==='object'?S.runes:{});for(const k in S.runes)S.runes[k]=Math.max(0,Math.floor(+S.runes[k]||0));if(S.mv===2){if(S.y>=72)S.y+=72;S.mv=3}else if(S.mv!==3){S.x=SPAWN[0];S.y=SPAWN[1];S.mv=3}S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
  if(!walk(S.x,S.y)){S.x=SPAWN[0];S.y=SPAWN[1]}P.x=P.px=S.x;P.y=P.py=S.y;P.path=[];stop();uiInv();uiSk();uiCoins();uiMagic();uiEq();uiQuests();uiTut();dirty=false}
 async function cloudSave(){if(!net.ready||net.writing||!cloudDirty)return;net.writing=true;cloudDirty=false;let error=null;
  try{await net.db.ref('saves/'+net.uid).set({u:net.uname,d:JSON.stringify(S),tl:totalLv(),cb:combatLv(),t:firebase.database.ServerValue.TIMESTAMP})}catch(e){error=e}
@@ -1211,7 +1339,7 @@ async function startSession(u){if(net.starting||net.ready)return;net.starting=tr
 function connectWorld(){net.pref=net.db.ref('online/'+net.uid);
  net.db.ref('.info/connected').on('value',c=>{net.on=c.val()===true;
   if(net.on){net.pref.onDisconnect().remove().then(()=>{net.last='';pushPres(true)}).catch(()=>{})}uiOnline()});
- net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()});watchOwner();watchTrades();watchGround()}
+ net.db.ref('online').on('value',onSync,()=>{net.peers.clear();uiOnline()});watchOwner();watchTrades();watchGround();watchGE()}
 
 /* ---------- Login screen ---------- */
 let mode='in';
@@ -1284,7 +1412,7 @@ function uiSk(){const t=$('#t-sk');let tot=0;const grid=el('div','skg');
  const tc=el('div','skc tot');tc.append(el('small',null,'Total level'),el('b',null,String(tot)));grid.append(tc);
  const kids=[grid];if(skSel){const x=S.xp[skSel],l=lvOf(x),b=XP[Math.min(99,l+1)],info=el('div','skinfo');info.append(el('b',null,SK[skSel].n),el('span',null,`Level ${l} · ${Math.floor(x).toLocaleString('en-GB')} xp`),el('span',null,l<99?`${Math.ceil(b-x).toLocaleString('en-GB')} xp to level ${l+1}`:'Maximum level!'));kids.push(info)}
  else kids.push(el('p','note','Tap a skill for details.'));t.replaceChildren(...kids);uiEq();if(typeof uiMagic==='function')uiMagic()}
-const SPI={wind:['#dff3ff','#9fd0ff'],firestrike:['#ff7a2a','#ffd24a'],firebolt:['#c8352a','#ff9a3a'],hometp:['#5a74ff','#b9c2ff'],laketp:['#3aa8d8','#b0eaff'],alch:['#f2c14e','#fff0b0']};
+const SPI={wind:['#dff3ff','#9fd0ff'],firestrike:['#ff7a2a','#ffd24a'],firebolt:['#c8352a','#ff9a3a'],hometp:['#5a74ff','#b9c2ff'],laketp:['#3aa8d8','#b0eaff'],alch:['#f2c14e','#fff0b0'],getp:['#2a8a5a','#bff0d0'],hoogtp:['#8a2a2a','#ffb0a0']};
 function uiMagic(){const t=$('#t-mag');if(!t)return;const L=lv('mag'),g=el('div','spg');
  for(const sp of SPELLS){const ok=L>=sp.l,b=el('button','spi'+(S.ac===sp.id?' on':'')+(ok?'':' locked')+(ok&&!hasRunes(sp.r)?' short':''));const[c1,c2]=SPI[sp.id]||['#888','#ccc'];
   b.innerHTML=`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="${c1}"/><circle cx="13" cy="12" r="5" fill="${c2}" opacity=".8"/>${sp.t==='tele'?'<path d="M16 6v20M6 16h20" stroke="#fff" stroke-width="2.5"/>':sp.t==='alch'?'<circle cx="16" cy="16" r="5" fill="none" stroke="#7a5a00" stroke-width="2.5"/>':'<path d="M9 23l14-14" stroke="#fff" stroke-width="3"/>'}</svg>`;
