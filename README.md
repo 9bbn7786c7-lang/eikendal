@@ -69,7 +69,7 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 
 Nieuwe spelers beginnen op Tutorial Island en kunnen daar niet weg (geen teleport, geen pad) tot ze bij Guide Gert alle stappen hebben gedaan:
 boom hakken, vuur maken, vissen, koken, koper en tin mijnen, een bronze bar smelten, een item smeden, een rat doden, de botten begraven.
-Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Eikendal gebracht. Bestaande accounts slaan de tutorial over.
+Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Oakvale gebracht. Bestaande accounts slaan de tutorial over.
 
 ## Smithing en uitrusting
 
