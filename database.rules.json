@@ -40,6 +40,16 @@
         ".read": "auth != null && $tid.contains(auth.uid)",
         ".write": "auth != null && $tid.contains(auth.uid)"
       }
+    },
+    "ground": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "t"
+      ],
+      "$k": {
+        ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('by').val() === auth.uid || now - data.child('t').val() > 119000)))",
+        ".validate": "newData.hasChildren(['id', 'x', 'y', 'by', 't']) && newData.child('t').val() === now && newData.child('id').isString() && newData.child('id').val().length <= 20 && newData.child('x').isNumber() && newData.child('y').isNumber()"
+      }
     }
   }
 }

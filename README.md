@@ -65,6 +65,32 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 - **Voortgang:** wordt elke 10 seconden opgeslagen onder `saves/<speler>`, en ook bij het sluiten van het tabblad.
 - **Multiplayer:** iedere speler schrijft zijn positie naar `online/<speler>`. Bij het afsluiten verdwijnt die automatisch.
 
+## De wereld
+
+- **Wereldkaart:** klik op de wereldbol rechtsboven (of druk op `M`). Tik op de kaart om ergens heen te lopen.
+- **Eikendal (dorp):** zes huizen waar je in kunt lopen. Het dak verdwijnt als je binnen bent.
+  - *General Store* – Shopkeeper: brood, houwelen, zwaarden; koopt alles.
+  - *Bank* – bankkist.
+  - *Magic* – Wizard Wim: runen.
+  - *Axes & Logs* – Lumberjack Lars: bijlen; koopt hout (betaalt meer).
+  - *Fishing* – Fisher Fenna: hengel; koopt vis (betaalt meer).
+  - *Chapel* – altaar: botten offeren geeft dubbele Prayer-xp.
+- **Grot:** ingang in de mijn (linksonder). Cave goblins, giant spiders en cave trolls; ijzer en goud.
+
+## Vaardigheden
+
+Combat, Hitpoints, Magic, Prayer, Woodcutting, Firemaking, Mining, Fishing, Cooking.
+
+- **Magic:** koop runen bij Wizard Wim (monsters laten ze ook vallen). Tik op een aanvalsspreuk om hem automatisch te gebruiken in gevechten (bereik 5 tegels). Teleports en Low Alchemy werken meteen.
+- **Firemaking:** maak een tinderbox van 1 copper ore + 1 logs (rechtsklik op het erts), tik dan op hout in je rugzak. Op het vuur kun je koken.
+- **Prayer:** tik op botten om ze te begraven, of offer ze bij het altaar in de Chapel voor dubbele xp.
+
+## Items op de grond
+
+Rechtsklik op een item in je rugzak > *Drop* (of zet de Drop-knop aan).
+Een gevallen item is 2 minuten alleen voor jou zichtbaar, daarna 2 minuten voor iedereen, en dan verdwijnt het.
+Is je rugzak vol als een monster iets laat vallen, dan komt het op de grond terecht.
+
 ## Andere spelers
 
 Klik met de rechtermuisknop op een speler, of druk er lang op op een telefoon:
@@ -92,8 +118,9 @@ De eigenaar typt commando's in de chat:
 | `::coins <amount>` | Geeft munten |
 | `::gear` | Geeft de beste bijl, houweel, zwaard en een hengel |
 | `::heal` | Volledig genezen |
-| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank) |
+| `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls) |
 | `::empty` | Maakt je rugzak leeg |
+| `::runes <amount>` | Geeft van elke rune dat aantal |
 | `::announce <text>` | Mededeling voor alle spelers |
 
 Skills: wc, mining, fishing, cooking, combat, hp. De oude Nederlandse namen werken ook nog.
