@@ -199,6 +199,8 @@ nav button{font-size:12px;padding:6px 2px}
 .qrow.active{border-left-color:#f2c14e}.qrow.done{border-left-color:#4ccf4c;opacity:.85}
 .qbox{background:#163023;border:1px solid #2e5642;border-radius:10px;padding:10px 12px;margin:10px 0}.qbox p{margin:6px 0}.qbox small{display:block;color:#e9d27a;margin-bottom:8px}
 #coins{display:none!important}
+@media(min-width:821px){#modal.bk{right:340px}}
+.bkinv{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px}.bkinv .sl{position:relative;min-height:52px;padding:4px}.bkinv .sl svg{width:100%;height:100%}
 .qsteps{padding-left:22px;margin:8px 0}.qsteps li{margin:6px 0;color:#cfe8b0}.qsteps li.dn{text-decoration:line-through;opacity:.55}.qsteps li.cur{color:#ffe08a;font-weight:700}.qdone{color:#4cdf5a;font-weight:800}
 .qrow{cursor:pointer}.qrow:hover{filter:brightness(1.15)}
 .frbox{margin-bottom:10px}.frrow{display:flex;gap:6px;margin:6px 0}.frrow input{flex:1;min-width:0}.frbox .pl button{min-height:30px;padding:2px 8px;font-size:12px}
@@ -1573,9 +1575,10 @@ function uiInv(){const st=stackList(),cells=[];
 function stackOpts(id){const n=stackCount(id),o=[];if(IT[id].ammo)o.push(['Wield',IT[id].n,()=>wieldAmmo(id)]);if(FLETCH.some(r=>r.need[id]))o.push(['Fletch',IT[id].n,()=>fletchUI(id)]);o.push(['Drop 1',IT[id].n,()=>dropStack(id,1)]);if(n>=10)o.push(['Drop 10',IT[id].n,()=>dropStack(id,10)]);
  o.push(['Drop X',IT[id].n,()=>askNum(`Drop ${IT[id].n}`,n,k=>dropStack(id,k),'Drop')],['Drop all',IT[id].n,()=>dropStack(id,n)],['Examine',IT[id].n,()=>msg(`${n.toLocaleString('en-GB')} ${IT[id].n.toLowerCase()}${n>1&&id!=='coins'?'s':''}.`)],['Cancel','',()=>{}]);return o}
 function dropStack(id,n){n=stackTake(id,n);if(n<1)return;if(dropGround(id,P.x,P.y,n))msg(`You drop ${n.toLocaleString('en-GB')} ${IT[id].n.toLowerCase()}${n>1&&id!=='coins'?'s':''}.`);else stackAdd(id,n)}
-const slotOpts=b=>b.dataset.s?stackOpts(b.dataset.s):itemOpts(+b.dataset.i);
+const slotOpts=b=>bankOpen()?depOpts(b.dataset.s||S.inv[+b.dataset.i]):b.dataset.s?stackOpts(b.dataset.s):itemOpts(+b.dataset.i);
 const slotName=b=>b.dataset.s?IT[b.dataset.s].n:IT[S.inv[+b.dataset.i]].n;
 $('#inv').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b||b.dataset.lp||b.classList.contains('empty'))return;
+ if(bankOpen()){bankDep(b.dataset.s||S.inv[+b.dataset.i],1);return}
  if(b.dataset.s){if(dropMode)askNum(`Drop ${IT[b.dataset.s].n}`,stackCount(b.dataset.s),k=>dropStack(b.dataset.s,k),'Drop');else if(IT[b.dataset.s].ammo)wieldAmmo(b.dataset.s);else if(FLETCH.some(r=>r.need[b.dataset.s]))fletchUI(b.dataset.s);else msg(`${stackCount(b.dataset.s).toLocaleString('en-GB')} ${IT[b.dataset.s].n.toLowerCase()}. Right-click (or long-press) for options.`);return}
  itemDefault(+b.dataset.i)});
 $('#inv').addEventListener('contextmenu',e=>{const b=e.target.closest('.sl');if(!b||b.classList.contains('empty'))return;e.preventDefault();showMenu(e.clientX,e.clientY,slotOpts(b),slotName(b))});
@@ -1618,14 +1621,26 @@ function hud(){const mx=lv('lev');S.hp=Math.min(S.hp,mx);const a=P.act;let st=''
 
 /* ---------- Modals ---------- */
 const M=$('#modal'),MB=$('#mb');
-const close=()=>M.classList.remove('on');
+const close=()=>{M.classList.remove('on');M.classList.remove('bk')};
 M.addEventListener('click',e=>{if(e.target===M)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const counts=a=>{const c={};for(const i of a)c[i]=(c[i]||0)+1;return c};
 let bankNote=false;
-function bank(){const ks=Object.keys(S.bank).filter(k=>S.bank[k]>0&&IT[k]);let h=`<h2>Bank</h2><p style="margin:0;color:var(--mut)">Keep your items safe. Take out what you need.</p><div class="chips"><span style="align-self:center;color:var(--mut)">Withdraw as:</span><button class="chip${bankNote?'':' on'}" data-nt="0">Item</button><button class="chip${bankNote?' on':''}" data-nt="1">Note</button></div><h3>In the bank</h3>`;
+const bankOpen=()=>M.classList.contains('on')&&!!MB.querySelector('.bankw');
+function bankDep(id,n){if(!id||!IT[id])return;const base=IT[id].noted||id;let k=0;
+ if(IT[id].stack)k=stackTake(id,Math.min(n,stackCount(id)));else for(let j=S.inv.length-1;j>=0&&k<n;j--)if(S.inv[j]===id){S.inv.splice(j,1);k++}
+ if(k>0){S.bank[base]=(S.bank[base]||0)+k;dirty=true;uiInv();msg(`You deposit ${k.toLocaleString('en-GB')}× ${IT[base].n}.`)}bank()}
+const invHave=id=>IT[id].stack?stackCount(id):S.inv.filter(i=>i===id).length;
+function depOpts(id){if(!id||!IT[id])return[];const n=IT[id].n;return[['Deposit-1',n,()=>bankDep(id,1)],['Deposit-5',n,()=>bankDep(id,5)],['Deposit-X',n,()=>askNum(`Deposit ${n}`,invHave(id),k=>bankDep(id,k),'Deposit')],['Deposit-All',n,()=>bankDep(id,Infinity)],['Cancel','',()=>{}]]}
+function bank(){const ks=Object.keys(S.bank).filter(k=>S.bank[k]>0&&IT[k]);let h=`<h2 class="bankw">Bank</h2><p style="margin:0;color:var(--mut)">Keep your items safe. Take out what you need.</p><div class="chips"><span style="align-self:center;color:var(--mut)">Withdraw as:</span><button class="chip${bankNote?'':' on'}" data-nt="0">Item</button><button class="chip${bankNote?' on':''}" data-nt="1">Note</button></div><h3>In the bank</h3>`;
  h+=ks.length?ks.map(k=>`<div class="row"><div class="ic">${ico(k)}</div><div class="nm">${IT[k].n} ×${S.bank[k].toLocaleString('en-GB')}</div><button data-w="${k}" data-n="1">1</button><button data-w="${k}" data-n="10">10</button><button data-w="${k}" data-n="99">All</button></div>`).join(''):'<p style="color:var(--mut)">The bank is empty.</p>';
- h+=`<div class="mfoot"><button data-dep ${usedSlots()?'':'disabled'}>Deposit all</button><button data-depw ${wornIds().length||S.wear.ammo?'':'disabled'}>Deposit worn items</button><button data-x>Close</button></div>`;MB.innerHTML=h;M.classList.add('on');MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ h+=`<div class="mfoot"><button data-dep ${usedSlots()?'':'disabled'}>Deposit all</button><button data-depw ${wornIds().length||S.wear.ammo?'':'disabled'}>Deposit worn items</button><button data-x>Close</button></div>`;
+ const st=stackList(),cells=[...st.map(([id,n])=>`<button class="sl" data-ds="${id}" title="${IT[id].n}">${ico(id)}<span class="cnt" style="color:${colN(n)}">${fmtN(n)}</span></button>`),...S.inv.map(id=>`<button class="sl" data-di="${id}" title="${IT[id].n}">${ico(id)}</button>`)];
+ h+=`<h3>Your inventory</h3><p class="note" style="margin:0 0 6px">Click an item to deposit 1. Right-click (or long-press) for Deposit-1, 5, X or All.</p><div class="bkinv">${cells.join('')||'<p class="note">Your inventory is empty.</p>'}</div>`;
+ MB.innerHTML=h;M.classList.add('on');M.classList.add('bk');selTab('inv');
+ MB.oncontextmenu=e=>{const c=e.target.closest('[data-ds],[data-di]');if(!c)return;e.preventDefault();showMenu(e.clientX,e.clientY,depOpts(c.dataset.ds||c.dataset.di),IT[c.dataset.ds||c.dataset.di].n)};
+ MB.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ds||b.dataset.di){bankDep(b.dataset.ds||b.dataset.di,1);return}
   if('x'in b.dataset)return close();
   if(b.dataset.nt!==undefined){bankNote=b.dataset.nt==='1';return bank()}
   if('depw'in b.dataset){for(const sl of SLOTS){const id=S.wear[sl];if(id){S.bank[id]=(S.bank[id]||0)+1;delete S.wear[sl]}}if(S.wear.ammo){S.bank[S.wear.ammo]=(S.bank[S.wear.ammo]||0)+S.ammo;delete S.wear.ammo;S.ammo=0}msg('You deposit your worn items.');dirty=true;uiEq();pushPres(true);return bank()}
