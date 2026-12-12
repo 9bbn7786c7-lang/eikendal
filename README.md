@@ -114,11 +114,22 @@ Combat, Hitpoints, Magic, Prayer, Woodcutting, Firemaking, Mining, Fishing, Cook
 - **Firemaking:** maak een tinderbox van 1 copper ore + 1 logs (rechtsklik op het erts), tik dan op hout in je rugzak. Op het vuur kun je koken.
 - **Prayer:** tik op botten om ze te begraven, of offer ze bij het altaar in de Chapel voor dubbele xp.
 
+## Rugzak, munten en runen
+
+- De rugzak heeft 28 vakken (4 × 7), zoals in RuneScape.
+- Munten en runen zijn stapelbare items: ze nemen één vak in, hoeveel je er ook hebt. Rechtsklik voor *Drop 1 / 10 / X / all*.
+- Nieuwe items: Cake (General Store), Raw salmon en Salmon (zalmplekken in de rivier, Fishing 30), Gold bar (oven, Smithing 40) en edelstenen (Sapphire, Emerald, Ruby, Diamond) die je soms vindt bij het mijnen of als drop.
+
+## Op de achtergrond
+
+Als je naar een ander tabblad gaat, loopt het spel door: hakken, mijnen, vissen, smelten en vechten gaan verder.
+Sluit je het tabblad of de browser, dan stopt het. Op iPhone en iPad pauzeert Safari pagina's op de achtergrond altijd.
+
 ## Items op de grond
 
 Rechtsklik op een item in je rugzak > *Drop* (of zet de Drop-knop aan).
 Een gevallen item is 2 minuten alleen voor jou zichtbaar, daarna 2 minuten voor iedereen, en dan verdwijnt het.
-Is je rugzak vol als een monster iets laat vallen, dan komt het op de grond terecht.
+Alles wat een monster laat vallen (ook munten en runen) komt op de grond. Jij ziet het meteen, anderen pas na 2 minuten.
 
 ## Andere spelers
 
@@ -149,6 +160,7 @@ De eigenaar typt commando's in de chat:
 | `::heal` | Volledig genezen |
 | `::tp <place>` of `::tp <x> <y>` | Teleporteren (town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island) |
 | `::empty` | Maakt je rugzak leeg |
+| `::items` | Venster met alle items, zoekbalk en *Take X* |
 | `::runes <amount>` | Geeft van elke rune dat aantal |
 | `::armour <metal>` | Geeft een volledige set (bronze t/m dragon) |
 | `::skiptut` | Slaat Tutorial Island over |
