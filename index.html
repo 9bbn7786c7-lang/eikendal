@@ -2004,7 +2004,7 @@ function useCannon(){if(!CN)return;const have=stackCount('cannonball');if(CN.b<3
 function pickupCannon(){if(!CN)return;if(28-usedSlots()<4){msg('You need 4 free inventory slots to pick up the cannon.','#ff8a6a');return}
  const b=CN.b;removeCannon();for(const id of CPARTS)S.inv.push(id);if(b)stackAdd('cannonball',b);uiInv();save();pushPres(true);msg('You pick up your cannon.')}
 function cannonTick(dt){if(!CN||!CN.on)return;if(REG(P.x,P.y)!==REG(CN.x,CN.y)||Math.max(Math.abs(P.x-CN.x),Math.abs(P.y-CN.y))>16)return;
- CN.ang+=dt*4;CN.ft-=dt;if(CN.ft>0)return;CN.ft=1.2;
+ CN.ang+=dt*4;CN.ft-=dt;if(CN.ft>0)return;CN.ft=2.4;
  const tg=mons.filter(m=>!m.dead&&MON[m.k].lvl>1&&Math.max(Math.abs(m.x-CN.x),Math.abs(m.y-CN.y))<=6&&!(MON[m.k].sl&&lv('slay')<MON[m.k].sl)).sort((a,b)=>(b.ag?1:0)-(a.ag?1:0))[0];if(!tg)return;
  CN.ang=Math.atan2(tg.py-CN.y,tg.px-CN.x);CN.b--;S.cannon.b=CN.b;dirty=true;bolts.push({x0:CN.x,y0:CN.y,x1:tg.px,y1:tg.py,a:0,c:'#3a3e46'});
  const d=MON[tg.k],dmg=Math.min(tg.hp,Math.random()<clamp(.7+(lv('rng')-d.def)*.01,.3,.95)?Math.floor(Math.random()*(5+Math.floor(lv('rng')/6))):0);

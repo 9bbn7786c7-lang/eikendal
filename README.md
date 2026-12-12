@@ -195,7 +195,7 @@ Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het
 **Dwarf multicannon** (zelf smeden)
 - Op het aambeeld: cannon base (4 adamant bars, Smithing 60), stand (4 adamant, 65), barrels (4 rune, 75), furnace (4 rune, 80).
 - Cannonballs: in de oven met een **ammo mould** (Smith Garrick / Foreman Duncan) en iron bars, Smithing 35, 4 per bar.
-- Tik de cannon base in je rugzak om hem op te zetten, tik de cannon om te laden (max 30) en te vuren. Hij schiet zelf op monsters binnen 6 vakjes; die komen dan allemaal op jou af (multi-combat). Rechtsklik → *Pick up* om hem op te ruimen.
+- Tik de cannon base in je rugzak om hem op te zetten, tik de cannon om te laden (max 30) en te vuren. Hij schiet om de 2,4 seconden zelf op monsters binnen 6 vakjes; die komen dan allemaal op jou af (multi-combat). Rechtsklik → *Pick up* om hem op te ruimen.
 
 **Ironhold en de Duel Arena** — nieuwe stad ten westen (teleport: *Ironhold Teleport*, Magic 22, of `::tp ironhold`). Rechtsklik een speler in Ironhold → **Challenge**. Kies samen de inzet (munten en items), accepteer twee keer en vecht in de arena. De winnaar krijgt alles. Wie tijdens het gevecht uitlogt, verliest.
 
