@@ -262,7 +262,7 @@ nav button[aria-selected=true]{background:#6e2c1e;color:#ffd23f;box-shadow:inset
 {
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
-const W=192,H=172,OH=144,EH=72,G=0,PA=1,WA=2,SA=3,DI=5,BR=7,HW=8,HF=9,CF=10,VO=11,DS=12,SW=13,MT=14,PZ=15;
+const W=192,H=172,OH=144,EH=72,G=0,PA=1,WA=2,SA=3,DI=5,BR=7,HW=8,HF=9,CF=10,VO=11,DS=12,SW=13,MT=14,PZ=15,TW=16;
 const D4=[[1,0],[-1,0],[0,1],[0,-1]];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -300,6 +300,7 @@ const SPELLS=[
  {id:'laketp',n:'Lake Teleport',l:25,r:{air:4,fire:1,law:1},xp:35,t:'tele',to:[57,22]},
  {id:'getp',n:'Grand Exchange Teleport',l:30,r:{air:3,fire:1,law:1},xp:30,t:'tele',to:[104,90]},
  {id:'willowtp',n:'Willowmere Teleport',l:33,r:{air:4,nature:1,law:1},xp:38,t:'tele',to:[104,112]},
+ {id:'mortmiretp',n:'Mortmire Teleport',l:35,r:{air:3,nature:2,law:1},xp:38,t:'tele',to:[46,90]},
  {id:'firebolt',n:'Fire Bolt',l:35,r:{air:3,fire:3,mind:2},max:8,xp:24,t:'combat'},
  {id:'falcontp',n:'Falconridge Teleport',l:40,r:{air:4,fire:2,law:2},xp:42,t:'tele',to:[165,86]},
  {id:'hoogtp',n:'Highkeep Teleport',l:45,r:{air:5,law:2},xp:45,t:'tele',to:[156,37]},
@@ -598,7 +599,7 @@ for(const[x,y,k]of[[84,162,'copper'],[85,164,'copper'],[87,161,'tin'],[88,163,'t
 const tfires=[];
 const npcAt=(x,y)=>NPCS.find(n=>n.x===x&&n.y===y);
 const fireAt=(x,y)=>tfires.find(f=>f.x===x&&f.y===y);
-function walk(x,y){if(!inb(x,y))return false;const t=map[I(x,y)];if(t===WA||t===HW||t===VO||t===MT)return false;if(og[I(x,y)])return false;if(npcAt(x,y))return false;return!fireAt(x,y)}
+function walk(x,y){if(!inb(x,y))return false;const t=map[I(x,y)];if(t===WA||t===HW||t===VO||t===MT||t===TW)return false;if(og[I(x,y)])return false;if(npcAt(x,y))return false;return!fireAt(x,y)}
 
 const mons=[];
 function spawnM(k,x0,y0,x1,y1,n){let c=0,g=0;while(c<n&&g++<1500){const x=x0+(R()*(x1-x0+1)|0),y=y0+(R()*(y1-y0+1)|0);if(walk(x,y)&&map[I(x,y)]!==PA&&!hid[I(x,y)]&&!mons.some(m=>m.x===x&&m.y===y)){mons.push({k,x,y,px:x,py:y,hx:x,hy:y,hp:MON[k].hp,dead:0,rt:0,f:false,at:1,mt:R()*3,ct:0,face:1});c++}}}
@@ -659,6 +660,7 @@ SHOPS.magic.sell.push({it:'wizard_hat',p:40},{it:'wizard_robe',p:60},{it:'wizard
 SHOPS.hoogrune.sell.push({it:'mystic_hat',p:4500},{it:'mystic_top',p:13000},{it:'mystic_bottom',p:10000},{it:'mystic_gloves',p:3500},{it:'mystic_boots',p:3500});
 SHOPS.wood.sell.push({it:'leather_cowl',p:24},{it:'leather_body',p:30},{it:'leather_chaps',p:28},{it:'leather_vambraces',p:20},{it:'leather_boots',p:12});
 SHOPS.hoogarm.sell.push({it:'green_dhide_body',p:4200},{it:'green_dhide_chaps',p:2200},{it:'green_dhide_vambraces',p:1400},{it:'blue_dhide_body',p:9800},{it:'blue_dhide_chaps',p:4900},{it:'blue_dhide_vambraces',p:3200});
+SHOPS.mortmire={n:'Mortmire Supplies',npc:'Witch Morwen',col:'#3a5a3a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'lobster',p:150},{it:'knife',p:6},{it:'feather',p:3},{it:'iron_arrow',p:7},{it:'mithril_arrow',p:20},{it:'iron_bolts',p:7},{it:'cannonball',p:20},{it:'slayer_ring_8',p:25000}],buy:'all',m:.9};
 SHOPS.smith.sell.push({it:'ammo_mould',p:5});SHOPS.vsmith.sell.push({it:'ammo_mould',p:5});SHOPS.general.sell.push({it:'leather_gloves',p:10});
 
 /* ---------- skills update: world content (placed after the seeded world so nothing else moves) ---------- */
@@ -684,7 +686,7 @@ const RCALT=[];for(const[r,x,y,n]of[['air',14,10,'Air altar'],['mind',62,62,'Min
  T('knight',153,29,{body:'#c8ccd8',hair:'#8e939c',hat:1,belt:'#2a4a8a'},true);T('knight',159,29,{body:'#c8ccd8',hair:'#8e939c',hat:1,belt:'#2a4a8a'},true);
  T('merchant',155,121,{body:'#d8a84a',hair:'#f0e8d8',hat:1,belt:'#8a2a2a',skin:'#b07848'});T('hero',97,81,{body:'#7a2aa8',hair:'#f2c14e',hat:0,belt:'#f2c14e'})}
 /* new monsters */
-spawnM('chicken',3,38,12,48,6);spawnM('cavebug',4,149,14,156,4);spawnM('banshee',82,112,120,128,5);spawnM('basilisk',170,106,190,128,4);spawnM('gargoyle',124,28,140,42,3);spawnM('abyssal',14,161,30,169,3);
+spawnM('chicken',3,38,12,48,6);
 
 /* ---------- Ironhold: arena town (built after the seeded world) ---------- */
 const AR={x0:7,y0:85,x1:21,y1:97};
@@ -700,6 +702,29 @@ function addHouseLate(h){const k=HOUSES.length;HOUSES.push(h);h.dx=h.x+(h.w>>1);
  addHouseLate({x:4,y:74,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1});
  for(const[x,y]of[[18,76],[22,77],[3,88],[24,94],[3,99]])addO('tree',x,y);addO('fire',20,80);
  const ap=freeT(14,80);if(ap)NPCS.push({x:ap[0],y:ap[1],n:'Arena Master Brutus',col:'#8a2a1a',arena:1,look:{hair:'#3a2a1a',hat:0,belt:'#f2c14e',skin:'#c88a5a'}})}
+/* ---------- Mortmire: swamp town with the Slayer Tower ---------- */
+const TOWER={x0:52,y0:78,x1:66,y1:102};
+{const clr=(x,y)=>{const o=og[I(x,y)];if(o){og[I(x,y)]=null;o.k='gone'}};
+ for(let y=73;y<=107;y++)for(let x=39;x<=67;x++){clr(x,y);map[I(x,y)]=SW}
+ /* murky pools */
+ for(let y=74;y<=106;y++)for(let x=40;x<=50;x++){if(y>=87&&y<=93)continue;if(x>=43&&x<=51&&y>=79&&y<=86)continue;const h=(x*37+y*61)%23;if(h<3&&!(x===47&&y===86))map[I(x,y)]=WA}
+ for(let y=104;y<=107;y++)for(let x=52;x<=67;x++)if((x*13+y*7)%5<2)map[I(x,y)]=WA;
+ /* road from the main road into town */
+ for(let x=27;x<=51;x++)map[I(x,90)]=PA;for(let y=86;y<=90;y++)map[I(47,y)]=PA;
+ /* the tower */
+ for(let y=TOWER.y0;y<=TOWER.y1;y++)for(let x=TOWER.x0;x<=TOWER.x1;x++){const edge=x===TOWER.x0||x===TOWER.x1||y===TOWER.y0||y===TOWER.y1;map[I(x,y)]=edge?TW:CF}
+ map[I(52,89)]=CF;map[I(52,90)]=CF; /* entrance */
+ for(let x=53;x<=65;x++){map[I(x,85)]=TW;map[I(x,92)]=TW;map[I(x,97)]=TW}
+ for(let y=79;y<=84;y++)map[I(59,y)]=TW;
+ map[I(55,85)]=CF;map[I(63,85)]=CF;map[I(59,92)]=CF;map[I(59,97)]=CF; /* doorways */
+ addHouseLate({x:43,y:80,w:7,h:6,n:'Bank',sn:'Bank',bank:1,chest:1});
+ const sh={x:40,y:93,w:7,h:6,n:'Mortmire Supplies',sn:'Shop',shop:'mortmire'};addHouseLate(sh);NPCS.push({x:sh.cx,y:sh.cy,shop:'mortmire',n:SHOPS.mortmire.npc,col:SHOPS.mortmire.col});
+ for(const[x,y]of[[41,76],[50,75],[45,103],[41,101],[50,98],[38,86],[66,75],[61,105]])if(map[I(x,y)]===SW||map[I(x,y)]===G)addO('willow',x,y);
+ addO('fire',49,92)}
+/* move Slayer Master Varga into the tower hall */
+{const v=NPCS.find(n=>n.slay);if(v){v.x=54;v.y=88}}
+for(const m of mons){const inT=m.x>=TOWER.x0&&m.x<=TOWER.x1&&m.y>=TOWER.y0&&m.y<=TOWER.y1;const t=map[I(m.x,m.y)];if(t===WA||t===TW||t===HW||t===HF||(inT&&!MON[m.k].sl)){const p=freeT(m.x<TOWER.x0||!inT?m.x:TOWER.x0-2,m.y);if(p){m.x=m.px=m.hx=p[0];m.y=m.py=m.hy=p[1]}}}
+spawnM('cavebug',53,98,65,101,4);spawnM('banshee',53,98,65,101,4);spawnM('basilisk',53,93,65,96,4);spawnM('gargoyle',53,79,58,84,3);spawnM('abyssal',60,79,65,84,3);
 /* cape merchant at the Grand Exchange */
 {let p=null;for(const[x,y]of[[110,90],[98,90],[110,78],[98,78]])if(map[I(x,y)]===PZ&&!og[I(x,y)]&&!npcAt(x,y)){p=[x,y];break}
  if(p)NPCS.push({x:p[0],y:p[1],n:'Cape Merchant Aldric',col:'#7a1022',cape:1,look:{hair:'#d8d8d8',hat:0,belt:'#f2c14e'}})}
@@ -882,7 +907,7 @@ function drawObj(o,sx,sy,s){const cx=sx+s/2;if(o.k==='geblock')return;if(drawObj
  if(o.k==='chest'){ctx.fillStyle='rgba(0,0,0,.25)';ell(cx,sy+s*.86,s*.36,s*.08);ctx.fillStyle='#7a4a22';ctx.fillRect(sx+s*.15,sy+s*.42,s*.7,s*.42);ctx.fillStyle='#93592a';rr(sx+s*.15,sy+s*.26,s*.7,s*.2,[s*.12,s*.12,0,0]);ctx.fill();
   ctx.fillStyle='#e0ae3e';ctx.fillRect(sx+s*.15,sy+s*.44,s*.7,s*.05);ctx.fillRect(cx-s*.06,sy+s*.42,s*.12,s*.16)}
 }
-function tileX(x,y,sx,sy,s,t,v){if(tileN(x,y,sx,sy,s,t,v))return;
+function tileX(x,y,sx,sy,s,t,v){if(t===TW){ctx.fillStyle='#6e6a64';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#8a857e';const o=(y&1)*s/4;for(let r=0;r<3;r++)for(let c=-1;c<3;c++)ctx.fillRect(sx+c*s/2+o+(r&1)*s/4+1,sy+r*s/3+1,s/2-2,s/3-2);ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(sx,sy+s-3,s+1,3);return}if(tileN(x,y,sx,sy,s,t,v))return;
  if(t===HW){ctx.fillStyle='#5a3a22';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#71492b';ctx.fillRect(sx+2,sy+2,s-4,s-4);ctx.fillStyle='#4a2f1b';ctx.fillRect(sx,sy+s*.5,s+1,2)}
  else if(t===HF){ctx.fillStyle=v&1?'#a3784a':'#9b7245';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#845c34';for(let k=1;k<4;k++)ctx.fillRect(sx,sy+k*s/4,s+1,1.5);ctx.fillRect(sx+((x*7+y*3)%4)*s/4,sy,1.5,s/4)}
  else if(t===CF){ctx.fillStyle=v&1?'#4d433b':'#494038';ctx.fillRect(sx,sy,s+1,s+1);ctx.fillStyle='#3c342e';circ(sx+s*(.2+v*.15),sy+s*.35,s*.06);circ(sx+s*.7,sy+s*(.7-v*.08),s*.05);ctx.fillStyle='#5a4f46';circ(sx+s*.45,sy+s*.6,s*.03)}
@@ -1084,7 +1109,7 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b
 net.admins={};net.admin=false;net.annT=0;net.annInit=false;net.admMsg=false;
 const isAdm=uid=>!!(uid&&net.admins&&net.admins[uid]===true);
 const SKA={rng:'rng',ranged:'rng',range:'rng',fletch:'fletch',fletching:'fletch',thief:'thief',thieving:'thief',rc:'rc',runecrafting:'rc',runecraft:'rc',slay:'slay',slayer:'slay',mag:'mag',magic:'mag',pray:'pray',prayer:'pray',fm:'fm',firemaking:'fm',smith:'smith',smithing:'smith',hout:'hout',wc:'hout',woodcutting:'hout',mijn:'mijn',mining:'mijn',vis:'vis',fishing:'vis',kook:'kook',cooking:'kook',gev:'gev',combat:'gev',attack:'gev',lev:'lev',hitpoints:'lev',hp:'lev',houthakken:'hout',mijnbouw:'mijn',vissen:'vis',koken:'kook',gevecht:'gev',levenspunten:'lev'};
-const PLACES={ironhold:[14,81],arena:[14,81],town:[26,37],oakvale:[26,37],eikendal:[26,37],forest:[22,12],mine:[10,60],lake:[57,22],rats:[46,50],kobolds:[84,38],orcs:[84,62],shop:[17,34],bank:[33,34],chapel:[40,45],smithy:[50,34],cave:[9,153],trolls:[48,164],dragon:[52,151],island:[80,158],ge:[104,90],highkeep:[156,37],falconridge:[165,86],sandport:[38,123],willowmere:[104,112],dunestead:[160,121],hoogburcht:[156,37],valkenrode:[165,86],zandhaven:[38,123],wilgenmoer:[104,112],duinstede:[160,121],desert:[150,100],swamp:[100,122],pines:[160,55]};
+const PLACES={mortmire:[46,90],tower:[54,89],slayer:[54,89],ironhold:[14,81],arena:[14,81],town:[26,37],oakvale:[26,37],eikendal:[26,37],forest:[22,12],mine:[10,60],lake:[57,22],rats:[46,50],kobolds:[84,38],orcs:[84,62],shop:[17,34],bank:[33,34],chapel:[40,45],smithy:[50,34],cave:[9,153],trolls:[48,164],dragon:[52,151],island:[80,158],ge:[104,90],highkeep:[156,37],falconridge:[165,86],sandport:[38,123],willowmere:[104,112],dunestead:[160,121],hoogburcht:[156,37],valkenrode:[165,86],zandhaven:[38,123],wilgenmoer:[104,112],duinstede:[160,121],desert:[150,100],swamp:[100,122],pines:[160,55]};
 const ALL=w=>w==='all'||w==='alles';
 function nearWalk(x,y){for(let r=0;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(walk(x+dx,y+dy))return[x+dx,y+dy]}return null}
 function findItem(q){q=q.toLowerCase();if(IT[q])return q;const ids=Object.keys(IT);return ids.find(i=>IT[i].n.toLowerCase()===q)||ids.find(i=>IT[i].n.toLowerCase().startsWith(q))||ids.find(i=>IT[i].n.toLowerCase().includes(q))||null}
@@ -1329,6 +1354,7 @@ function showMenu(cx,cy,opts,title){CM.replaceChildren(el('div','cmh',title||'Ch
 
 /* ---------- Shops ---------- */
 const GREET={general:'Can I help you at all?',wood:'Need a sharper axe? Or got logs to sell?',fish:'Sturdy rods and the best prices for your catch!',magic:'Runes! Get your runes here!',smith:'Clang, clang! Need a hammer or some bars?'};
+GREET.mortmire='Brave or foolish, you came to Mortmire. Stock up before you climb the tower.';
 function shop(key){const sh=SHOPS[key];if(!sh)return;const c=counts(S.inv),rows=[];
  const row=(icon,name,sub,btns)=>{const d=el('div','row'),ic=el('div','ic');ic.innerHTML=icon||'';const nm=el('div','nm',name);nm.append(el('small',null,sub));d.append(ic,nm,...btns);return d};
  const btn=(t,dis,f)=>{const b=el('button',null,t);b.disabled=!!dis;b.onclick=()=>{f();shop(key)};return b};
@@ -1348,8 +1374,8 @@ function shop(key){const sh=SHOPS[key];if(!sh)return;const c=counts(S.inv),rows=
 function sellAll(k,pr){let g=0;S.inv=S.inv.filter(i=>{if(i===k){g+=pr;return false}return true});S.coins+=g;uiCoins();uiInv();return g}
 
 /* ---------- World map ---------- */
-const TC={[DS]:'#e1c886',[SW]:'#465936',[MT]:'#6a645c',[PZ]:'#bdb4a4',[G]:'#4f8a3c',[PA]:'#c9a76b',[WA]:'#2f6fa3',[SA]:'#e2cd8c',[DI]:'#7a5c44',[BR]:'#a87542',[HW]:'#5b3a22',[HF]:'#9c3f2e',[CF]:'#6a5d52',[VO]:'#120f0d'};
-const AREAS=RCALT.map(a=>[a[0],a[1],a[2]-1]).concat([['Ironhold',14,72,1],['Duel Arena',14,101],['Flax field',37,62],['Essence mine',43,58],['Oakvale (start)',28,50,1],['Grand Exchange',104,75,1],['Highkeep',157,9,1],['Falconridge',166,72,1],['Sandport',40,111,1],['Willowmere',103,101,1],['Dunestead',157,108,1],['Forest',18,7],['Lake',70,15],['Mine',9,52],['Rat fields',48,53],['Kobold camp',84,29],['Orc hills',85,54],['Pine forest',165,58],['Mountains',119,66],['Swamp',100,130],['Desert',176,116],['Mining site',182,100],['Bandit woods',122,58],['Cave',28,148],['Troll lair',48,170],['Dragon',56,147],['Tutorial Island',80,147]]);
+const TC={[TW]:'#8a857e',[DS]:'#e1c886',[SW]:'#465936',[MT]:'#6a645c',[PZ]:'#bdb4a4',[G]:'#4f8a3c',[PA]:'#c9a76b',[WA]:'#2f6fa3',[SA]:'#e2cd8c',[DI]:'#7a5c44',[BR]:'#a87542',[HW]:'#5b3a22',[HF]:'#9c3f2e',[CF]:'#6a5d52',[VO]:'#120f0d'};
+const AREAS=RCALT.map(a=>[a[0],a[1],a[2]-1]).concat([['Mortmire',45,72,1],['Slayer Tower',59,77],['Ironhold',14,72,1],['Duel Arena',14,101],['Flax field',37,62],['Essence mine',43,58],['Oakvale (start)',28,50,1],['Grand Exchange',104,75,1],['Highkeep',157,9,1],['Falconridge',166,72,1],['Sandport',40,111,1],['Willowmere',103,101,1],['Dunestead',157,108,1],['Forest',18,7],['Lake',70,15],['Mine',9,52],['Rat fields',48,53],['Kobold camp',84,29],['Orc hills',85,54],['Pine forest',165,58],['Mountains',119,66],['Swamp',100,130],['Desert',176,116],['Mining site',182,100],['Bandit woods',122,58],['Cave',28,148],['Troll lair',48,170],['Dragon',56,147],['Tutorial Island',80,147]]);
 let wmT=null;
 function openMap(){$('#wmap').hidden=false;drawMap();mapCenter();clearInterval(wmT);wmT=setInterval(drawMap,500)}
 function closeMap(){$('#wmap').hidden=true;clearInterval(wmT)}
@@ -1604,7 +1630,7 @@ function uiSk(){const t=$('#t-sk');let tot=0;const grid=el('div','skg');
  const tc=el('div','skc tot');tc.append(el('small',null,'Total level'),el('b',null,String(tot)));grid.append(tc);
  const kids=[grid];if(skSel){const x=S.xp[skSel],l=lvOf(x),b=XP[Math.min(99,l+1)],info=el('div','skinfo');info.append(el('b',null,SK[skSel].n),el('span',null,`Level ${l} · ${Math.floor(x).toLocaleString('en-GB')} xp`),el('span',null,l<99?`${Math.ceil(b-x).toLocaleString('en-GB')} xp to level ${l+1}`:'Maximum level!'));kids.push(info)}
  else kids.push(el('p','note','Tap a skill for details.'));t.replaceChildren(...kids);uiEq();if(typeof uiMagic==='function')uiMagic()}
-const SPI={wind:['#dff3ff','#9fd0ff'],firestrike:['#ff7a2a','#ffd24a'],firebolt:['#c8352a','#ff9a3a'],hometp:['#5a74ff','#b9c2ff'],laketp:['#3aa8d8','#b0eaff'],alch:['#f2c14e','#fff0b0'],getp:['#2a8a5a','#bff0d0'],hoogtp:['#8a2a2a','#ffb0a0'],sandtp:['#e1c886','#fff3c8'],willowtp:['#4a7a3a','#c8f0a0'],falcontp:['#8a6a3a','#f0d8a8'],dunetp:['#d89a3a','#ffe0a0'],irontp:['#6a645c','#d8d0c0']};
+const SPI={wind:['#dff3ff','#9fd0ff'],firestrike:['#ff7a2a','#ffd24a'],firebolt:['#c8352a','#ff9a3a'],hometp:['#5a74ff','#b9c2ff'],laketp:['#3aa8d8','#b0eaff'],alch:['#f2c14e','#fff0b0'],getp:['#2a8a5a','#bff0d0'],hoogtp:['#8a2a2a','#ffb0a0'],sandtp:['#e1c886','#fff3c8'],willowtp:['#4a7a3a','#c8f0a0'],falcontp:['#8a6a3a','#f0d8a8'],dunetp:['#d89a3a','#ffe0a0'],irontp:['#6a645c','#d8d0c0'],mortmiretp:['#3a5a3a','#a8c8a0']};
 function uiMagic(){const t=$('#t-mag');if(!t)return;const L=lv('mag'),g=el('div','spg');
  for(const sp of SPELLS){const ok=L>=sp.l,b=el('button','spi'+(S.ac===sp.id?' on':'')+(ok?'':' locked')+(ok&&!hasRunes(sp.r)?' short':''));const[c1,c2]=SPI[sp.id]||['#888','#ccc'];
   b.innerHTML=`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="${c1}"/><circle cx="13" cy="12" r="5" fill="${c2}" opacity=".8"/>${sp.t==='tele'?'<path d="M16 6v20M6 16h20" stroke="#fff" stroke-width="2.5"/>':sp.t==='alch'?'<circle cx="16" cy="16" r="5" fill="none" stroke="#7a5a00" stroke-width="2.5"/>':'<path d="M9 23l14-14" stroke="#fff" stroke-width="3"/>'}</svg>`;
@@ -1731,7 +1757,7 @@ function slayerUI(){const T=S.slay,rows=[el('h2',null,'Slayer Master Varga'),el(
  if((T.blk||[]).length){const bb=el('div','qbox');bb.append(el('b',null,'Blocked monsters (max 3)'));for(const k of T.blk){const b=el('button',null,`Unblock ${MON[k].n}`);b.onclick=()=>{T.blk=T.blk.filter(x=>x!==k);dirty=true;slayerUI()};bb.append(b)}rows.push(bb)}
  rows.push(el('h3',null,'Rewards'));
  for(const s of SLSHOP){const d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(s.id);const nm=el('div','nm',s.n);nm.append(el('small',null,s.d));const b=el('button',null,`${s.p} pts`);b.disabled=(T.pts||0)<s.p||full();b.onclick=()=>{T.pts-=s.p;give(s.id,1);dirty=true;msg(`You buy a ${s.n.toLowerCase()}.`,'#f2c14e');slayerUI()};d.append(ic,nm,b);rows.push(d)}
- rows.push(el('p','note','Slayer monsters (cave bugs, banshees, basilisks, gargoyles, abyssal demons) need a Slayer level to fight, even when they are not your task.'));
+ rows.push(el('p','note','All Slayer monsters live here in the Slayer Tower: cave bugs and banshees in the south room, basilisks above them, gargoyles and abyssal demons at the top. They need a Slayer level to fight, even when they are not your task.'));
  const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on');dirty=true}
 function rubRing(i){const id=S.inv[i],c=IT[id].ring;if(S.duel){msg("You can't teleport during a duel.");return}if(onTut()){msg("You can't teleport off Tutorial Island yet.",'#ff8a6a');return}
  const use=(x,y,t)=>{if(c>1)S.inv[i]='slayer_ring_'+(c-1);else{S.inv.splice(i,1);msg('Your slayer ring crumbles to dust.')}teleport(x,y,t);dirty=true;uiInv()};
