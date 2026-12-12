@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "saves": {
+      ".read": "auth != null",
+      ".indexOn": ["tl"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['u', 'd', 'tl']) && newData.child('u').isString() && newData.child('u').val().length <= 16 && newData.child('d').isString() && newData.child('d').val().length < 20000 && newData.child('tl').isNumber()"
+      }
+    },
+    "online": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 16 && (!newData.child('say').exists() || newData.child('say').val().length <= 80)"
+      }
+    }
+  }
+}

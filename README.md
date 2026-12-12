@@ -1,0 +1,73 @@
+# Eikendal online (Firebase)
+
+Een kleine online RPG. Spelers maken een account met gebruikersnaam en wachtwoord en spelen samen in dezelfde wereld.
+
+## Wat er in deze map zit
+
+- `index.html` – het hele spel (één bestand)
+- `database.rules.json` – beveiligingsregels voor de databank
+- `LEESMIJ.md` – deze uitleg
+
+## 1. Firebase-project maken
+
+1. Ga naar https://console.firebase.google.com en log in met je Google-account.
+2. Klik op **Project maken**, geef een naam (bijvoorbeeld `eikendal`) en zet Google Analytics uit.
+
+## 2. Inloggen met wachtwoord aanzetten
+
+1. Ga in het menu naar **Build > Authentication** en klik op **Aan de slag**.
+2. Kies bij **Sign-in method** de optie **E-mail/wachtwoord** en zet de **eerste** schakelaar aan.
+   Laat "Link via e-mail" uit.
+3. Klik op **Opslaan**.
+
+## 3. Databank maken
+
+1. Ga naar **Build > Realtime Database** en klik op **Databank maken**.
+2. Kies als locatie **België (europe-west1)**.
+3. Kies **Starten in vergrendelde modus**.
+4. Ga naar het tabblad **Regels**, vervang alles door de inhoud van `database.rules.json` en klik op **Publiceren**.
+
+## 4. Spel koppelen
+
+1. Klik linksboven op het tandwiel en kies **Projectinstellingen**.
+2. Klik onder **Jouw apps** op het web-icoon `</>`.
+3. Geef de app een naam. Firebase Hosting hoef je niet aan te vinken.
+4. Je krijgt een stukje code met `const firebaseConfig = { ... }`.
+   Kopieer de waarden: `apiKey`, `authDomain`, `databaseURL`, `projectId` en `appId`.
+   Staat `databaseURL` er niet bij? Kopieer dan de link bovenaan de pagina Realtime Database.
+5. Open `index.html`:
+
+   ```
+   code index.html
+   ```
+
+6. Vul bovenaan je waarden in bij `window.EIKENDAL_CONFIG`.
+
+Deze gegevens mogen openbaar zijn. De beveiliging zit in de regels uit stap 3.
+
+## 5. Online zetten
+
+**Via Vercel (een link om te delen):**
+
+```
+npm i -g vercel
+vercel --prod
+```
+
+Voer dit uit in deze map. Je krijgt een link, bijvoorbeeld `https://eikendal.vercel.app`.
+
+**Als download:**
+Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, maar via een link is het betrouwbaarder.
+
+## Hoe het werkt
+
+- **Accounts:** Firebase Authentication. Achter de schermen wordt de gebruikersnaam een nep-e-mailadres (`naam@spelers.eikendal.game`). Spelers zien daar niets van.
+- **Voortgang:** wordt elke 10 seconden opgeslagen onder `saves/<speler>`, en ook bij het sluiten van het tabblad.
+- **Multiplayer:** iedere speler schrijft zijn positie naar `online/<speler>`. Bij het afsluiten verdwijnt die automatisch.
+
+## Bekende beperkingen
+
+- **Geen wachtwoord-reset:** er is geen e-mail. Je kunt een account wel verwijderen in Firebase > Authentication > Users, waarna de speler opnieuw kan registreren.
+- **Monsters zijn niet gedeeld:** iedereen vecht tegen zijn eigen exemplaar.
+- **Valsspelen is mogelijk:** de browser houdt de levels bij.
+- **Limieten van het gratis Spark-abonnement:** maximaal 100 spelers tegelijk verbonden, 1 GB opslag en 10 GB dataverkeer per maand. Voor een groep vrienden is dat ruim genoeg.
