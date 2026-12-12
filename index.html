@@ -1985,7 +1985,13 @@ uiInv();uiSk();uiCoins();uiOnline();uiMagic();uiEq();uiQuests();dirty=false;
 boot();
 addEventListener('pagehide',()=>{if(dirty)save();cloudSave()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)save();cloudSave()}});
-function loop(){sim(performance.now());draw();hud();requestAnimationFrame(loop)}
+const ERRS=new Set();
+function reportErr(e,where){const m=String(e&&e.message||e||'unknown error').slice(0,160),st=String(e&&e.stack||'').split('\n').slice(1,3).map(x=>x.trim().replace(/^at /,'')).join(' | ').slice(0,200),k=where+m;if(ERRS.has(k))return;ERRS.add(k);console.error(e);
+ try{msg(`⚠ Error (${where}): ${m}${st?' — '+st:''}. Please send this to the developer.`,'#ff6a5a')}catch(x){}}
+addEventListener('error',e=>reportErr(e.error||e.message,'page'));addEventListener('unhandledrejection',e=>reportErr(e.reason,'async'));
+function loop(){try{sim(performance.now())}catch(e){reportErr(e,'update')}
+ try{draw()}catch(e){try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.setLineDash([])}catch(x){}reportErr(e,'draw')}
+ try{hud()}catch(e){reportErr(e,'hud')}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
 </script>
