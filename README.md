@@ -146,6 +146,17 @@ Midden op de kaart ligt de **Grand Exchange** (GE). Praat met een GE Clerk of ti
   - *Chapel* – altaar: botten offeren geeft dubbele Prayer-xp.
 - **Grot:** ingang in de mijn (linksonder). Cave goblins, giant spiders en cave trolls; ijzer en goud.
 
+## Gereedschap
+
+Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het droppen, ruilen, in de bank leggen en op de Grand Exchange verkopen.
+
+- **Bijl** (hout hakken) en **houweel** (mijnen) in brons, ijzer, mithril, adamant, rune en dragon. Het spel kiest automatisch de beste die je mag gebruiken.
+  - Benodigd level (Woodcutting voor bijlen, Mining voor houwelen): bronze 1, iron 1, mithril 20, adamant 30, rune 40, dragon 60.
+  - Elk hoger metaal hakt/mijnt sneller.
+  - Te koop bij Lumberjack Liam, de General Store en Foreman Duncan, of zelf maken op een aambeeld (1 bar).
+- **Small fishing net** voor shrimps, **fishing rod** voor trout en salmon, **lobster pot** voor lobsters.
+- Nieuwe spelers beginnen met een bronze axe, bronze pickaxe en small net. Bestaande spelers krijgen hun oude gereedschap automatisch als items (in de bank als de rugzak vol is).
+
 ## Vaardigheden
 
 Combat, Hitpoints, Magic, Prayer, Woodcutting, Firemaking, Mining, Fishing, Cooking.
@@ -196,7 +207,7 @@ De eigenaar typt commando's in de chat:
 | `::xp <skill> <amount>` | Geeft xp |
 | `::item <name\|all> [amount]` | Geeft items (wat niet past, gaat naar de bank) |
 | `::coins <amount>` | Geeft munten |
-| `::gear` | Geeft de beste bijl, houweel, zwaard en een hengel |
+| `::gear` | Geeft een dragon axe, dragon pickaxe, hengel, visnet en lobster pot |
 | `::heal` | Volledig genezen |
 | `::tp <place>` of `::tp <x> <y>` | Teleporteren (oakvale, town, forest, mine, lake, rats, kobolds, orcs, shop, bank, chapel, cave, trolls, dragon, smithy, island, ge, highkeep, falconridge, sandport, willowmere, dunestead, desert, swamp, pines) |
 | `::empty` | Maakt je rugzak leeg |

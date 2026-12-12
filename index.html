@@ -303,6 +303,11 @@ function ico(id){const c=IT[id].c,it=IT[id];
  if(id==='cake')return`<svg viewBox="0 0 32 32"><path d="M5 16h22v10H5z" fill="#e8c890"/><path d="M5 14h22v4H5z" fill="#fff3f0"/><path d="M5 20h22" stroke="#c86a8a" stroke-width="2"/><circle cx="16" cy="10" r="2.5" fill="#e0304a"/></svg>`;
  if(it.bar!==undefined)return`<svg viewBox="0 0 32 32"><path d="M4 23 9 11h14l5 12z" fill="${c}"/><path d="M9 11h14l-2 4H11z" fill="rgba(255,255,255,.35)"/><path d="M4 23h24" stroke="rgba(0,0,0,.3)" stroke-width="2"/></svg>`;
  if(id==='hammer')return`<svg viewBox="0 0 32 32"><path d="M14.5 12h3v17h-3z" fill="#8a5a2b"/><rect x="6" y="5" width="20" height="8" rx="1.5" fill="#8a8f98"/><rect x="6" y="5" width="20" height="2.5" fill="#b8bec8"/></svg>`;
+ if(it.tool==='axe')return`<svg viewBox="0 0 32 32"><path d="M8 27 21 8" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/><path d="M17 6c4-3 10-1 11 4l-6 5c-1-4-2-7-5-9z" fill="${c}"/><path d="M17 6c4-3 10-1 11 4l-2 1c-2-3-5-5-9-5z" fill="#fff" opacity=".4"/></svg>`;
+ if(it.tool==='pick')return`<svg viewBox="0 0 32 32"><path d="M10 28 20 9" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/><path d="M4 12c6-7 17-8 24-2-7-2-16-1-22 4z" fill="${c}"/><path d="M4 12c6-7 17-8 24-2l-1 1c-6-3-15-3-22 2z" fill="#fff" opacity=".4"/></svg>`;
+ if(id==='fishing_rod')return`<svg viewBox="0 0 32 32"><path d="M5 28 26 4" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/><path d="M26 4v18" stroke="#dfe6ee" stroke-width="1"/><circle cx="26" cy="23" r="2" fill="#e0402a"/><circle cx="9" cy="23.5" r="2.6" fill="#3a3a3a"/></svg>`;
+ if(id==='lobsterpot')return`<svg viewBox="0 0 32 32"><path d="M5 25V14a11 9 0 0 1 22 0v11z" fill="rgba(138,106,58,.25)" stroke="#8a6a3a" stroke-width="2"/><path d="M10 25V10M16 25V6M22 25V10M5 18h22" stroke="#a8844c" stroke-width="1.3"/><rect x="4" y="24" width="24" height="3" rx="1" fill="#6a4a2a"/></svg>`;
+ if(id==='small_net')return`<svg viewBox="0 0 32 32"><path d="M4 28 14 16" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="20" cy="11" rx="8" ry="7" fill="rgba(200,190,170,.15)" stroke="#8a6a3a" stroke-width="2"/><path d="M14 7l12 8M13 12l12 5M16 5l6 12M20 4l3 13" stroke="#d8d0bc" stroke-width="1"/></svg>`;
  if(it.slot){const sv={sword:`<path d="M24 4l4 4-15 15-4-4z" fill="${c}"/><path d="M24 4l4 4-2 1-3-3z" fill="#fff" opacity=".45"/><path d="M6 18l8 8" stroke="#3a2a1a" stroke-width="3"/><path d="M9 23l-4 4" stroke="#6b4a2a" stroke-width="3.5"/>`,boots:`<path d="M7 5h9v14h11v7H7z" fill="${c}"/><path d="M7 23h20" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`,helm:`<path d="M6 21a10 12 0 0 1 20 0v6H6z" fill="${c}"/><rect x="9" y="17" width="14" height="3" fill="#111"/><path d="M13 7v8" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,shield:`<path d="M6 4h20l-2 14-8 10-8-10z" fill="${c}"/><path d="M16 4v24" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M6 11h20" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`,legs:`<path d="M8 4h16l-1 24h-6l-1-14-1 14H9z" fill="${c}"/><path d="M8 8h16" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`,body:`<path d="M10 4h12l6 6-3 5-3-2v15H10V13l-3 2-3-5z" fill="${c}"/><path d="M13 9h6v8h-6z" fill="rgba(255,255,255,.22)"/>`};return`<svg viewBox="0 0 32 32">${sv[it.gt]}</svg>`}
  if(id.endsWith('log'))return`<svg viewBox="0 0 32 32"><rect x="3" y="10" width="23" height="12" rx="6" fill="${c}"/><path d="M7 14h13M9 18h11" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/><ellipse cx="25" cy="16" rx="4.5" ry="6" fill="#e6c48c"/><ellipse cx="25" cy="16" rx="2" ry="3" fill="none" stroke="#a87e48"/></svg>`;
  if(IT[id].ore)return`<svg viewBox="0 0 32 32"><path d="M5 23 8 11l10-5 9 6 1 11-10 4z" fill="#6a6662"/><path d="M8 11l10-5 9 6-10 3z" fill="#8f8a85"/><circle cx="13" cy="18" r="2.6" fill="${c}"/><circle cx="21" cy="20" r="2.1" fill="${c}"/><circle cx="19" cy="13" r="1.7" fill="${c}"/></svg>`;
@@ -354,6 +359,11 @@ Object.assign(IT,{
 METALS.forEach((m,t)=>{IT[m.id+'bar']={n:`${m.n} bar`,c:m.c,v:m.bv,bar:t};
  for(const g of GEAR)IT[`${m.id}_${g.g}`]={n:`${m.n} ${g.n}`,c:m.c,v:Math.round(m.bv*g.bars*1.3),slot:g.slot,mt:t,gt:g.g,bars:g.bars,sl:Math.min(99,m.sl+g.off),wl:m.wl,
   atk:g.g==='sword'?ATKB[t]:0,def:Math.round(DEFB[t]*g.w)}});
+const TOOLG=[{g:'axe',n:'axe',sk:'hout',k:'axe'},{g:'pickaxe',n:'pickaxe',sk:'mijn',k:'pick'}],TOOLLV=[1,1,20,30,40,60];
+METALS.forEach((m,t)=>{for(const g of TOOLG)IT[`${m.id}_${g.g}`]={n:`${m.n} ${g.n}`,c:m.c,v:Math.round(m.bv*1.2),tool:g.k,tt:t,tl:TOOLLV[t],tsk:g.sk,mt:t,bars:1,sl:Math.min(99,m.sl+1)}});
+IT.fishing_rod={n:'Fishing rod',c:'#8a6a3a',v:5,tool:'rod'};IT.small_net={n:'Small fishing net',c:'#c9c4b4',v:2,tool:'net'};
+function bestTool(k){let b=-1;for(const id of S.inv){const it=IT[id];if(it&&it.tool===k){const t=it.tt||0;if((it.tl||1)<=lv(it.tsk||'vis')&&t>b)b=t}}return b}
+const hasTool=k=>S.inv.some(id=>IT[id]&&IT[id].tool===k);
 Object.assign(RES,{
  tin:{n:'Tin rock',sk:'mijn',req:1,xp:18,it:'tin',dep:1,resp:5,tool:'pick',v:'Mine'},
  mithril:{n:'Mithril rock',sk:'mijn',req:30,xp:80,it:'mithril',dep:1,resp:40,tool:'pick',v:'Mine'},
@@ -371,7 +381,7 @@ Object.assign(MON,{
 /* ---------- Quests ---------- */
 const QUESTS=[
  {id:'rats',n:'Rat Catcher',npc:'Shopkeeper',qp:1,d:'The giant rats south of town keep raiding my storeroom. Kill 10 of them for me.',kill:'rat',num:10,rw:{coins:300,xp:{gev:600},items:[['iron_sword',1]]}},
- {id:'lumber',n:'Lumber for Liam',npc:'Lumberjack Liam',qp:1,d:'I am building a new cabin and need 10 oak logs. The big oaks grow in the north of the forest.',need:'oaklog',num:10,rw:{coins:250,xp:{hout:1200,fm:600},tool:['axe',2]}},
+ {id:'lumber',n:'Lumber for Liam',npc:'Lumberjack Liam',qp:1,d:'I am building a new cabin and need 10 oak logs. The big oaks grow in the north of the forest.',need:'oaklog',num:10,rw:{coins:250,xp:{hout:1200,fm:600},items:[['iron_axe',1]]}},
  {id:'feast',n:"Fisher's Feast",npc:'Fisher Fiona',qp:1,d:'The village feast is coming! Bring me 5 cooked trout.',need:'trout',num:5,rw:{coins:300,xp:{vis:1500,kook:1000}}},
  {id:'goblins',n:'Goblin Runes',npc:'Wizard Wendell',qp:2,d:'Cave goblins stole my rune pouch. Teach 8 of them a lesson. The cave entrance is in the mine.',kill:'goblin',num:8,rw:{xp:{mag:2000},runes:{air:200,mind:200,fire:100,law:15}}},
  {id:'bones',n:'Rest in Peace',npc:'Brother Ansel',qp:2,d:'The orcs and trolls leave big bones everywhere. Bring me 8 big bones so I can lay them to rest.',need:'bigbones',num:8,rw:{coins:500,xp:{pray:4000}}},
@@ -403,16 +413,16 @@ const TUT=[
 const TIER=['','Bronze','Iron','Mithril'];
 const EQ=(k,t,n,p,s,l,d)=>({eq:[k,t],n,p,s,l,d});
 const SHOPS={
- general:{n:'General Store',npc:'Shopkeeper',col:'#6d3f9a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'hammer',p:8},{it:'bronze_sword',p:40},{it:'bronze_shield',p:60},EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster')],buy:'all',m:1},
+ general:{n:'General Store',npc:'Shopkeeper',col:'#6d3f9a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'hammer',p:8},{it:'bronze_sword',p:40},{it:'bronze_shield',p:60},{it:'bronze_axe',p:16},{it:'bronze_pickaxe',p:16},{it:'small_net',p:10},{it:'iron_pickaxe',p:150},{it:'mithril_pickaxe',p:800}],buy:'all',m:1},
  hoogarm:{n:'Highkeep Armoury',npc:'Armourer Ivy',col:'#7a2a2a',sell:[{it:'iron_sword',p:120},{it:'iron_shield',p:220},{it:'iron_helm',p:200},{it:'mithril_sword',p:500},{it:'mithril_shield',p:900}],buy:'smith',m:1},
  hoogrune:{n:'Royal Runes',npc:'Archmage Elara',col:'#3a2a8a',sell:Object.keys(RUNES).map(k=>({rune:k,p:Math.max(2,Math.round(RUNES[k].p*.9))})),buy:[],m:1},
- vsmith:{n:'Falconridge Mining Co.',npc:'Foreman Duncan',col:'#6a5030',sell:[EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster'),{it:'hammer',p:5},{it:'ironbar',p:70},{it:'mithrilbar',p:220}],buy:'smith',m:1.15},
- zfish:{n:'Sandport Fishmonger',npc:'Old Salty',col:'#2a5a7a',sell:[{it:'lobsterpot',p:40},EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','rlobster','shrimp','trout','salmon','lobster'],m:1.4},
+ vsmith:{n:'Falconridge Mining Co.',npc:'Foreman Duncan',col:'#6a5030',sell:[{it:'bronze_pickaxe',p:16},{it:'iron_pickaxe',p:150},{it:'mithril_pickaxe',p:800},{it:'adamant_pickaxe',p:2200},{it:'rune_pickaxe',p:9500},{it:'hammer',p:5},{it:'ironbar',p:70},{it:'mithrilbar',p:220}],buy:'smith',m:1.15},
+ zfish:{n:'Sandport Fishmonger',npc:'Old Salty',col:'#2a5a7a',sell:[{it:'lobsterpot',p:40},{it:'small_net',p:10},{it:'fishing_rod',p:60}],buy:['rshrimp','rtrout','rsalmon','rlobster','shrimp','trout','salmon','lobster'],m:1.4},
  wherb:{n:'Willowmere Provisions',npc:'Granny Willow',col:'#4a6a3a',sell:[{it:'bread',p:10},{it:'cake',p:35},{it:'tinderbox',p:15}],buy:'all',m:.9},
  dtrade:{n:'Desert Trader',npc:'Trader Yusuf',col:'#a8742a',sell:[{it:'cake',p:45},{it:'sapphire',p:400},{it:'emerald',p:800}],buy:'all',m:1.05},
  smith:{n:"Garrick's Smithy",npc:'Smith Garrick',col:'#5a4a3a',sell:[{it:'hammer',p:5},{it:'bronzebar',p:30},{it:'ironbar',p:75}],buy:'smith',m:1.1},
- wood:{n:'Axes & Logs',npc:'Lumberjack Liam',col:'#8a3a2a',sell:[EQ('axe',2,'Iron axe',150,'hout',10,'Chops faster'),EQ('axe',3,'Mithril axe',800,'hout',25,'Chops even faster')],buy:['log','oaklog','willowlog'],m:1.3},
- fish:{n:'Fishing Supplies',npc:'Fisher Fiona',col:'#2a6a8a',sell:[EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','shrimp','trout','salmon'],m:1.3},
+ wood:{n:'Axes & Logs',npc:'Lumberjack Liam',col:'#8a3a2a',sell:[{it:'bronze_axe',p:16},{it:'iron_axe',p:150},{it:'mithril_axe',p:800},{it:'adamant_axe',p:2200},{it:'rune_axe',p:9500}],buy:['log','oaklog','willowlog'],m:1.3},
+ fish:{n:'Fishing Supplies',npc:'Fisher Fiona',col:'#2a6a8a',sell:[{it:'small_net',p:10},{it:'fishing_rod',p:60}],buy:['rshrimp','rtrout','rsalmon','shrimp','trout','salmon'],m:1.3},
  magic:{n:"Wizard's Runes",npc:'Wizard Wendell',col:'#3a3aa0',sell:Object.keys(RUNES).map(k=>({rune:k,p:RUNES[k].p})),buy:[],m:1}
 };
 
@@ -511,7 +521,7 @@ spawnM('goblin',4,149,31,159,7);spawnM('spider',35,147,49,155,4);spawnM('spider'
 spawnM('wolf',126,2,190,70,12);spawnM('bandit',106,38,140,70,6);spawnM('scorpion',130,96,190,128,10);spawnM('crawler',82,112,120,128,7);spawnM('rat',28,100,60,118,5);
 
 /* ---------- State ---------- */
-const fresh=()=>({xp:{gev:0,lev:XP[10],mag:0,pray:0,hout:0,fm:0,mijn:0,smith:0,vis:0,kook:0},inv:['tinderbox','hammer'],coins:25,eq:{axe:1,pick:1,rod:0},bank:{},runes:{air:20,mind:20},ac:null,wear:{},q:{},tut:0,x:ISLE[0],y:ISLE[1],hp:10,mv:3});
+const fresh=()=>({xp:{gev:0,lev:XP[10],mag:0,pray:0,hout:0,fm:0,mijn:0,smith:0,vis:0,kook:0},inv:['tinderbox','hammer','bronze_axe','bronze_pickaxe','small_net'],coins:25,tools:1,bank:{},runes:{air:20,mind:20},ac:null,wear:{},q:{},tut:0,x:ISLE[0],y:ISLE[1],hp:10,mv:3});
 let S=fresh(),dirty=false;
 let cloudDirty=false;
 const save=()=>{S.t=Date.now();dirty=false;cloudDirty=true};
@@ -555,7 +565,9 @@ function tap(tx,ty){if(!inb(tx,ty))return;
   if(r){if(o.dep){msg(`This ${r.n.toLowerCase()} is depleted. Wait a moment.`);return}
    if(lv(r.sk)<r.req){msg(`You need ${SK[r.sk].n} level ${r.req}.`,'#ff8a6a');return}
    if(r.tool==='pot'&&!S.inv.includes('lobsterpot')){msg('You need a lobster pot. Old Salty in Sandport sells them.','#ff8a6a');return}
-   if(r.tool==='rod'&&!S.eq.rod){msg('You need a fishing rod. Fisher Fiona sells them.','#ff8a6a');return}
+   if(r.tool==='axe'||r.tool==='pick'){const nm=r.tool==='axe'?'axe':'pickaxe';if(bestTool(r.tool)<0){msg(hasTool(r.tool)?`You need a higher ${SK[r.sk].n} level to use the ${nm} you are carrying.`:`You need ${r.tool==='axe'?'an':'a'} ${nm} in your inventory.`,'#ff8a6a');return}}
+   if(r.tool==='rod'&&!hasTool('rod')){msg('You need a fishing rod in your inventory. Fisher Fiona sells them.','#ff8a6a');return}
+   if(r.tool==='net'&&!hasTool('net')){msg('You need a small fishing net in your inventory. Fisher Fiona sells them.','#ff8a6a');return}
    if(full()){msg('Your inventory is full.','#ff8a6a');return}
    if(!goTo(adjG(tx,ty))){msg("You can't reach that.");return}P.act={t:'res',o,tm:0};return}
   if(o.k==='fire'){startCook(o);return}
@@ -586,7 +598,7 @@ function hitP(m){const d=MON[m.k];const acc=clamp(.45+(d.atk-lv('gev')*.9-wearDe
  if(S.hp<=0){const lost=Math.floor(S.coins*.1);S.coins-=lost;msg(`Oh dear, you are dead! You lose ${lost} coins and wake up in town.`,'#ff8a6a');
   S.hp=lv('lev');{const sp=onTut()?ISLE:SPAWN;P.x=P.px=S.x=sp[0];P.y=P.py=S.y=sp[1]}P.path=[];stop();for(const o of mons)o.f=false;uiCoins();pushPres(true)}}
 function gather(o){const r=RES[o.k],L=lv(r.sk);if(full()){msg('Your inventory is full.','#ff8a6a');stop();return}
- const tb=r.tool==='axe'?(S.eq.axe-1)*.13:r.tool==='pick'?(S.eq.pick-1)*.13:0;
+ const bt=r.tool==='axe'||r.tool==='pick'?bestTool(r.tool):hasTool(r.tool)||r.tool==='pot'?0:-1;if(bt<0||(r.tool==='pot'&&!S.inv.includes('lobsterpot'))){msg('You no longer have the right tool.','#ff8a6a');stop();return}const tb=r.tool==='axe'||r.tool==='pick'?bt*.1:0;
  if(Math.random()<clamp(.3+(L-r.req)*.015+tb,.15,.92)){add(r.it);gain(r.sk,r.xp);if(r.sk==='mijn'&&Math.random()<1/45){const g=Math.random(),gm=g<.6?'sapphire':g<.85?'emerald':g<.97?'ruby':'diamond';if(!full())add(gm);else dropGround(gm);msg(`You just found ${gm==='emerald'?'an':'a'} ${IT[gm].n.toLowerCase()}!`,'#9fd3ff')}
   tutEvent(r.sk==='hout'?'chop':r.sk==='vis'?'fish':r.it==='copper'?'mine_copper':r.it==='tin'?'mine_tin':'');fl(o.x,o.y-.3,`+${r.xp} xp`,SK[r.sk].c);
   if(r.dep&&Math.random()<r.dep){o.dep=r.resp;o.mine=true;stop()}}}
@@ -798,7 +810,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const s=ts,tw=vw/s,th=vh/s;
  L.push([P.py+.5,()=>{const cx=X(P.px)+s/2,by=Y(P.py)+s*.92,a=P.act;let tool=null;
   if(P.acting&&a){if(a.t==='fight')tool='sword';else if(a.t==='res'){const r=RES[a.o.k];tool=r.tool==='net'||r.tool==='rod'?'rod':r.tool}}
   if(Date.now()-P.sayT<7000)TOP.push(()=>bubble(P.say,cx,by-s*1.12));
-  person(cx,by,{body:S.wear.body?IT[S.wear.body].c:P.col,hair:'#6b3d1f',leg:S.wear.legs?IT[S.wear.legs].c:'#3a3328',f:P.face,tool,sw:P.sw,belt:P.col,arm:armIdx(),walk:P.path.length?P.step:0,tc:tool==='sword'?(S.wear.weapon?IT[S.wear.weapon].c:'#b9bcc2'):['','#c98a4b','#b9bcc2','#5a64c0'][tool==='axe'?S.eq.axe:S.eq.pick]})}]);
+  person(cx,by,{body:S.wear.body?IT[S.wear.body].c:P.col,hair:'#6b3d1f',leg:S.wear.legs?IT[S.wear.legs].c:'#3a3328',f:P.face,tool,sw:P.sw,belt:P.col,arm:armIdx(),walk:P.path.length?P.step:0,tc:tool==='sword'?(S.wear.weapon?IT[S.wear.weapon].c:'#b9bcc2'):((tool==='axe'||tool==='pick')&&bestTool(tool)>=0?METALS[bestTool(tool)].c:'#b9bcc2')})}]);
  const TOP=[];
  for(const e of net.peers.values()){if(e.rx<x0-2||e.rx>x1+2||e.ry<y0-2||e.ry>y1+2)continue;const q=e.q;
   L.push([e.ry+.5,()=>{const cx=X(e.rx)+s/2,by=Y(e.ry)+s*.92,act=q.a;const tool=act==='gev'?'sword':act==='hout'?'axe':act==='mijn'?'pick':act==='vis'?'rod':null;
@@ -896,7 +908,7 @@ function runCmd(line){const a=line.trim().split(/\s+/),cmd=(a.shift()||'').toLow
   const id=findItem(q);if(!id){msg(`Item not found: ${q}. Items: ${Object.values(IT).map(i=>i.n.toLowerCase()).join(', ')}.`,'#ff8a6a');return}
   const r=give(id,cnt);done();msg(`${cnt}× ${IT[id].n}: ${where(r)}.`,C);return}
  case'coins':case'munten':case'gp':{const n=num(a[0],1,1e9);if(n===null){msg('Usage: ::coins <amount>','#ff8a6a');return}S.coins=Math.min(1e9,S.coins+n);done();msg(`+${n.toLocaleString('en-GB')} coins.`,C);return}
- case'gear':case'tools':case'uitrusting':S.eq={axe:3,pick:3,sword:3,rod:1};done();msg('You now have a steel axe, steel pickaxe, steel sword and a fishing rod.',C);return;
+ case'gear':case'tools':case'uitrusting':{let t=[0,0];for(const id of ['dragon_axe','dragon_pickaxe','fishing_rod','small_net','lobsterpot']){const r=give(id,1);t[0]+=r[0];t[1]+=r[1]}done();msg(`Tools: ${where(t)}.`,C);return}
  case'heal':S.hp=lv('lev');dirty=true;msg('Fully healed.',C);return;
  case'armour':case'armor':{const m=METALS.findIndex(x=>x.id===(a[0]||'').toLowerCase());if(m<0){msg('Usage: ::armour <bronze|iron|mithril|adamant|rune|dragon>','#ff8a6a');return}let t=[0,0];for(const g of GEAR){const r=give(METALS[m].id+'_'+g.g,1);t[0]+=r[0];t[1]+=r[1]}done();msg(`${METALS[m].n} set: ${where(t)}.`,C);return}
  case'skiptut':S.tut='done';uiTut();done();msg('Tutorial finished.',C);return;
@@ -1097,6 +1109,7 @@ function eat(i){const it=IT[S.inv[i]],mx=lv('lev');if(S.hp>=mx){msg('You are alr
 function itemDefault(i){const id=S.inv[i],it=IT[id];if(!id)return;
  if(P.alch){doAlch(i);return}if(dropMode){dropItem(i);return}
  if(it.slot)wearItem(i);else if(it.heal)eat(i);else if(it.pray)bury(i);else if(it.fm)lightLog(i);else if(it.raw)msg('Tap a fire to cook this.');
+ else if(it.tool)msg(it.tool==='axe'?`Keep an axe in your inventory to chop trees. You need Woodcutting ${it.tl} for this one. Your best usable axe is picked automatically.`:it.tool==='pick'?`Keep a pickaxe in your inventory to mine rocks. You need Mining ${it.tl} for this one. Your best usable pickaxe is picked automatically.`:it.tool==='rod'?'Keep a fishing rod in your inventory to catch trout and salmon.':'Keep a small net in your inventory to catch shrimps.');
  else if(id==='tinderbox')msg('Tap logs in your inventory to light them.');else if(id==='copper')msg('Copper ore. Right-click (or long-press) it to make a tinderbox, or sell it.');
  else msg(`${it.n}: sell it in a shop or store it in the bank. Right-click for more options.`)}
 function showMenu(cx,cy,opts,title){CM.replaceChildren(el('div','cmh',title||'Choose option'),...opts.map(([v,n,f])=>{const b=el('button');b.append(el('span',null,v+(n?' ':'')));if(n)b.append(el('b',null,n));b.onclick=()=>{hideMenu();f()};return b}));
@@ -1112,7 +1125,7 @@ function shop(key){const sh=SHOPS[key];if(!sh)return;const c=counts(S.inv),rows=
   if(s.it)rows.push(row(ico(s.it),IT[s.it].n,IT[s.it].heal?`Heals ${IT[s.it].heal} hitpoints`:'',[btn(String(s.p),S.coins<s.p||full(),()=>{S.coins-=s.p;add(s.it);uiCoins()})]));
   else if(s.eq){const[k,t]=s.eq,own=S.eq[k]>=t,lk=lv(s.s)<s.l;rows.push(row('',s.n,`${s.d}${lk?` · needs ${SK[s.s].n} ${s.l}`:''}`,[btn(own?'Owned':String(s.p),own||lk||S.coins<s.p,()=>{S.coins-=s.p;S.eq[k]=t;msg(`You buy: ${s.n}.`,'#f2c14e');uiCoins();uiEq()})]))}
   else if(s.rune){const k=s.rune;rows.push(row(runeIco(k),RUNES[k].n,`You have ${S.runes[k]||0}`,[10,100].map(n=>btn(`${n} (${n*s.p})`,S.coins<n*s.p||(full()&&!hasStack(RID(k))),()=>{S.coins-=n*s.p;S.runes[k]=(S.runes[k]||0)+n;dirty=true;uiCoins();uiMagic()}))))}}
- const ok=id=>sh.buy==='all'||(sh.buy==='smith'?!!(IT[id].ore||IT[id].bar!==undefined||IT[id].slot):sh.buy.includes(id)),ks=Object.keys(c).filter(ok);
+ const ok=id=>sh.buy==='all'||(sh.buy==='smith'?!!(IT[id].ore||IT[id].bar!==undefined||IT[id].slot||IT[id].tt!==undefined):sh.buy.includes(id)),ks=Object.keys(c).filter(ok);
  if(sh.buy==='all'||sh.buy.length){rows.push(el('h3',null,'Sell'));
   if(!ks.length)rows.push(el('p','note',sh.buy==='all'?'Your inventory is empty.':sh.buy==='smith'?`${sh.npc} buys ores, bars and armour.`:`${sh.npc} only buys ${sh.buy.map(i=>IT[i].n.toLowerCase()).join(', ')}.`));
   for(const k of ks){const pr=Math.max(0,Math.floor(IT[k].v*sh.m));rows.push(row(ico(k),`${IT[k].n} ×${c[k]}`,`${pr} each`,[btn(`Sell (${pr*c[k]})`,false,()=>{const g=sellAll(k,pr);if(g)msg(`Sold for ${g} coins.`,'#f2c14e')})]))}}
@@ -1161,7 +1174,7 @@ function uiEq(){const t=$('#t-eq');if(!t)return;const doll=el('div','doll');
  doll.append(blank(),cell('head'),blank(),cell('weapon'),cell('body'),cell('shield'),blank(),cell('legs'),blank(),blank(),cell('feet'),blank());
  const e=S.eq,cb=combatLv(),row=(a,b)=>{const d=el('div','eq');d.append(el('b',null,a),el('span',null,b));return d};
  t.replaceChildren(el('h3',null,'Worn equipment'),doll,row('Attack bonus','+'+wearAtk()),row('Defence bonus','+'+wearDef()),row('Combat level',String(cb)),
-  el('h3',null,'Tools'),row('Axe',TIER[e.axe]),row('Pickaxe',TIER[e.pick]),row('Fishing',e.rod?'Net + rod':'Net'),row('Tinderbox',S.inv.includes('tinderbox')?'Yes':'No'),row('Hammer',S.inv.includes('hammer')?'Yes':'No'),row('Autocast',S.ac?SPELLS.find(x=>x.id===S.ac).n:'Off'),
+  el('h3',null,'Tools'),row('Best axe',(b=>b<0?'None':METALS[b].n)(bestTool('axe'))),row('Best pickaxe',(b=>b<0?'None':METALS[b].n)(bestTool('pick'))),row('Fishing',[hasTool('net')&&'Net',hasTool('rod')&&'Rod',S.inv.includes('lobsterpot')&&'Lobster pot'].filter(Boolean).join(' + ')||'None'),row('Tinderbox',S.inv.includes('tinderbox')?'Yes':'No'),row('Hammer',S.inv.includes('hammer')?'Yes':'No'),row('Autocast',S.ac?SPELLS.find(x=>x.id===S.ac).n:'Off'),
   el('p','note','Tap armour in your inventory to wear it. Tap a slot above to take it off. Make armour at an anvil, or find it on monsters.'))}
 
 /* ---------- Smithing ---------- */
@@ -1178,7 +1191,7 @@ function anvilUI(o){if(!S.inv.includes('hammer')){msg('You need a hammer to work
  const have=METALS.map(m=>S.inv.filter(i=>i===m.id+'bar').length);if(!have[anvilMetal]){const k=have.findIndex(x=>x>0);if(k>=0)anvilMetal=k}
  const m=METALS[anvilMetal],chips=el('div','chips');METALS.forEach((mm,t)=>{const b=el('button','chip'+(t===anvilMetal?' on':''),`${mm.n} (${have[t]})`);b.onclick=()=>{anvilMetal=t;anvilUI(o)};chips.append(b)});
  const rows=[el('h2',null,'Anvil'),el('p','note','Choose a metal, then what to make. You need bars of that metal in your inventory.'),chips];
- for(const g of GEAR){const id=`${m.id}_${g.g}`,it=IT[id],n=Math.floor(have[anvilMetal]/g.bars),lk=lv('smith')<it.sl,d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(id);
+ for(const g of [...GEAR,{g:'axe',bars:1},{g:'pickaxe',bars:1}]){const id=`${m.id}_${g.g}`,it=IT[id],n=Math.floor(have[anvilMetal]/g.bars),lk=lv('smith')<it.sl,d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(id);
   const nm=el('div','nm',it.n);nm.append(el('small',null,`Smithing ${it.sl} · ${g.bars} bar${g.bars>1?'s':''} · ${BARXP[anvilMetal]*g.bars} xp`));d.append(ic,nm);
   for(const[lab,c]of[['1',1],['All',n]]){const b=el('button',null,lab);b.disabled=lk||n<1;b.onclick=()=>{close();startCraft('smith',id,c,o)};d.append(b)}rows.push(d)}
  const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
@@ -1323,7 +1336,7 @@ $('#chat').addEventListener('submit',e=>{e.preventDefault();const i=$('#say'),t=
  if(t.startsWith('::')){i.value='';msg(t,'#9fb8a8');runCmd(t.slice(2));return}
  P.say=t;P.sayT=Date.now();msg(`You: ${t}`,'#fff3c8');i.value='';pushPres(true);if(!net.on)msg("(Nobody hears you: you're not connected.)")});
 function applySave(d){const old=d&&d.xp&&d.tut===undefined;S=Object.assign(fresh(),d);if(old)S.tut='done';S.wear=S.wear&&typeof S.wear==='object'?S.wear:{};for(const k in S.wear)if(!IT[S.wear[k]]||IT[S.wear[k]].slot!==k)delete S.wear[k];if(old&&d.eq&&d.eq.sword>=2&&!S.wear.weapon)S.wear.weapon='iron_sword';S.q=S.q&&typeof S.q==='object'?S.q:{};if(S.tut!=='done')S.tut=clamp(Math.floor(+S.tut||0),0,TUT.length-1);S.inv=(Array.isArray(S.inv)?S.inv:[]).filter(i=>IT[i]&&!IT[i].stack).slice(0,28);for(const k in SK)S.xp[k]=Math.max(0,+(S.xp&&S.xp[k])||0);
- S.eq=Object.assign(fresh().eq,S.eq);S.runes=Object.assign({},S.runes&&typeof S.runes==='object'?S.runes:{});for(const k in S.runes)S.runes[k]=Math.max(0,Math.floor(+S.runes[k]||0));if(S.mv===2){if(S.y>=72)S.y+=72;S.mv=3}else if(S.mv!==3){S.x=SPAWN[0];S.y=SPAWN[1];S.mv=3}S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
+ if(d&&d.eq&&!d.tools){const e=d.eq,T=k=>Math.min(5,Math.max(0,(+e[k]||1)-1));S.inv=S.inv.filter(i=>!IT[i].tool);for(const id of [METALS[T('axe')].id+'_axe',METALS[T('pick')].id+'_pickaxe','small_net',...(e.rod?['fishing_rod']:[])])give(id,1);setTimeout(()=>msg('Update: your axe, pickaxe and fishing gear are now items in your inventory (or in your bank if your inventory was full).','#ffe08a'),1500)}S.tools=1;delete S.eq;S.runes=Object.assign({},S.runes&&typeof S.runes==='object'?S.runes:{});for(const k in S.runes)S.runes[k]=Math.max(0,Math.floor(+S.runes[k]||0));if(S.mv===2){if(S.y>=72)S.y+=72;S.mv=3}else if(S.mv!==3){S.x=SPAWN[0];S.y=SPAWN[1];S.mv=3}S.bank=S.bank&&typeof S.bank==='object'?S.bank:{};S.coins=Math.max(0,+S.coins||0);
  if(!walk(S.x,S.y)){S.x=SPAWN[0];S.y=SPAWN[1]}P.x=P.px=S.x;P.y=P.py=S.y;P.path=[];stop();uiInv();uiSk();uiCoins();uiMagic();uiEq();uiQuests();uiTut();dirty=false}
 async function cloudSave(){if(!net.ready||net.writing||!cloudDirty)return;net.writing=true;cloudDirty=false;let error=null;
  try{await net.db.ref('saves/'+net.uid).set({u:net.uname,d:JSON.stringify(S),tl:totalLv(),cb:combatLv(),t:firebase.database.ServerValue.TIMESTAMP})}catch(e){error=e}
