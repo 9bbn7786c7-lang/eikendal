@@ -660,7 +660,8 @@ SHOPS.magic.sell.push({it:'wizard_hat',p:40},{it:'wizard_robe',p:60},{it:'wizard
 SHOPS.hoogrune.sell.push({it:'mystic_hat',p:4500},{it:'mystic_top',p:13000},{it:'mystic_bottom',p:10000},{it:'mystic_gloves',p:3500},{it:'mystic_boots',p:3500});
 SHOPS.wood.sell.push({it:'leather_cowl',p:24},{it:'leather_body',p:30},{it:'leather_chaps',p:28},{it:'leather_vambraces',p:20},{it:'leather_boots',p:12});
 SHOPS.hoogarm.sell.push({it:'green_dhide_body',p:4200},{it:'green_dhide_chaps',p:2200},{it:'green_dhide_vambraces',p:1400},{it:'blue_dhide_body',p:9800},{it:'blue_dhide_chaps',p:4900},{it:'blue_dhide_vambraces',p:3200});
-SHOPS.mortmire={n:'Mortmire Supplies',npc:'Witch Morwen',col:'#3a5a3a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'lobster',p:150},{it:'knife',p:6},{it:'feather',p:3},{it:'iron_arrow',p:7},{it:'mithril_arrow',p:20},{it:'iron_bolts',p:7},{it:'cannonball',p:20},{it:'slayer_ring_8',p:25000}],buy:'all',m:.9};
+IT.enchanted_gem={n:'Enchanted gem',c:'#3aa86a',v:1,ench:1};
+SHOPS.mortmire={n:'Mortmire Supplies',npc:'Witch Morwen',col:'#3a5a3a',sell:[{it:'enchanted_gem',p:1},{it:'bread',p:12},{it:'cake',p:40},{it:'lobster',p:150},{it:'knife',p:6},{it:'feather',p:3},{it:'iron_arrow',p:7},{it:'mithril_arrow',p:20},{it:'iron_bolts',p:7},{it:'cannonball',p:20},{it:'slayer_ring_8',p:25000}],buy:'all',m:.9};
 SHOPS.smith.sell.push({it:'ammo_mould',p:5});SHOPS.vsmith.sell.push({it:'ammo_mould',p:5});SHOPS.general.sell.push({it:'leather_gloves',p:10});
 
 /* ---------- skills update: world content (placed after the seeded world so nothing else moves) ---------- */
@@ -1338,13 +1339,13 @@ function itemOpts(i){const id=S.inv[i],it=IT[id],o=[];if(!id)return o;
  if(it.heal)o.push(['Eat',it.n,()=>eat(i)]);if(it.pray)o.push(['Bury',it.n,()=>bury(i)]);if(it.fm)o.push(['Light',it.n,()=>lightLog(i)]);
  if(id==='copper'||id==='log')o.push(['Make tinderbox','',craftTinder]);
  if(FLETCH.some(r=>r.need[id])||id==='knife')o.push(['Fletch',it.n,()=>fletchUI(id==='knife'?null:id)]);
- if(it.ring)o.push(['Rub',it.n,()=>rubRing(i)]);if(id==='cannon_base')o.push(['Set up','Cannon',setupCannon]);
+ if(it.ring)o.push(['Rub',it.n,()=>rubRing(i)]);if(it.ench)o.push(['Activate',it.n,gemUI]);if(id==='cannon_base')o.push(['Set up','Cannon',setupCannon]);
  if(it.raw)o.push(['Cook',it.n,()=>msg('Tap a fire to cook this.')]);
  o.push(['Drop',it.n,()=>dropItem(i)],['Examine',it.n,()=>msg(`${it.n}. Worth about ${it.v} coins.`)],['Cancel','',()=>{}]);return o}
 function eat(i){const it=IT[S.inv[i]],mx=lv('lev');if(S.hp>=mx){msg('You are already at full health.');return}S.inv.splice(i,1);S.hp=Math.min(mx,S.hp+it.heal);P.at=Math.max(P.at,1);msg(`You eat the ${it.n.toLowerCase()}. It heals ${it.heal} hitpoints.`,'#cfe8b0');dirty=true;uiInv()}
 function itemDefault(i){const id=S.inv[i],it=IT[id];if(!id)return;
  if(P.alch){doAlch(i);return}if(dropMode){dropItem(i);return}
- if(id==='knife'){fletchUI();return}if(id==='cannon_base'){setupCannon();return}if(it.ring){rubRing(i);return}if(!it.slot&&!it.heal&&!it.pray&&!it.fm&&!it.raw&&FLETCH.some(r=>r.need[id])){fletchUI(id);return}
+ if(id==='knife'){fletchUI();return}if(it.ench){gemUI();return}if(id==='cannon_base'){setupCannon();return}if(it.ring){rubRing(i);return}if(!it.slot&&!it.heal&&!it.pray&&!it.fm&&!it.raw&&FLETCH.some(r=>r.need[id])){fletchUI(id);return}
  if(it.slot)wearItem(i);else if(it.heal)eat(i);else if(it.pray)bury(i);else if(it.fm)lightLog(i);else if(it.raw)msg('Tap a fire to cook this.');
  else if(it.tool)msg(it.tool==='axe'?`Keep an axe in your inventory to chop trees. You need Woodcutting ${it.tl} for this one. Your best usable axe is picked automatically.`:it.tool==='pick'?`Keep a pickaxe in your inventory to mine rocks. You need Mining ${it.tl} for this one. Your best usable pickaxe is picked automatically.`:it.tool==='rod'?'Keep a fishing rod in your inventory to catch trout and salmon.':'Keep a small net in your inventory to catch shrimps.');
  else if(id==='tinderbox')msg('Tap logs in your inventory to light them.');else if(id==='copper')msg('Copper ore. Right-click (or long-press) it to make a tinderbox, or sell it.');
@@ -1378,7 +1379,7 @@ const TC={[TW]:'#8a857e',[DS]:'#e1c886',[SW]:'#465936',[MT]:'#6a645c',[PZ]:'#bdb
 const AREAS=RCALT.map(a=>[a[0],a[1],a[2]-1]).concat([['Mortmire',45,72,1],['Slayer Tower',59,77],['Ironhold',14,72,1],['Duel Arena',14,101],['Flax field',37,62],['Essence mine',43,58],['Oakvale (start)',28,50,1],['Grand Exchange',104,75,1],['Highkeep',157,9,1],['Falconridge',166,72,1],['Sandport',40,111,1],['Willowmere',103,101,1],['Dunestead',157,108,1],['Forest',18,7],['Lake',70,15],['Mine',9,52],['Rat fields',48,53],['Kobold camp',84,29],['Orc hills',85,54],['Pine forest',165,58],['Mountains',119,66],['Swamp',100,130],['Desert',176,116],['Mining site',182,100],['Bandit woods',122,58],['Cave',28,148],['Troll lair',48,170],['Dragon',56,147],['Tutorial Island',80,147]]);
 let wmT=null;
 function openMap(){$('#wmap').hidden=false;drawMap();mapCenter();clearInterval(wmT);wmT=setInterval(drawMap,500)}
-function closeMap(){$('#wmap').hidden=true;clearInterval(wmT)}
+function closeMap(){$('#wmap').hidden=true;mapMark=null;clearInterval(wmT)}
 let mapCache=null;
 function mapBase(k){if(mapCache&&mapCache.k===k)return mapCache.c;const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.fillStyle=TC[map[I(x,y)]]||'#000';g.fillRect(x*k,y*k,k,k)}
@@ -1394,6 +1395,7 @@ function drawMap(){const c=$('#wmc'),box=c.parentElement.getBoundingClientRect()
  const d=Math.min(2,devicePixelRatio||1);if(c.width!==W*k*d){c.width=W*k*d;c.height=H*k*d;c.style.width=W*k+'px';c.style.height=H*k+'px'}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.dataset.k=k;
  g.drawImage(mapBase(k),0,0);
  for(const e of net.peers.values()){g.fillStyle=e.q.c;g.beginPath();g.arc(e.rx*k+k/2,e.ry*k+k/2,k*1.1,0,7);g.fill()}
+ if(mapMark){const r=k*(3+((Date.now()/300)%3));g.strokeStyle='#ff4a3a';g.lineWidth=3;g.beginPath();g.arc(mapMark.x*k+k/2,mapMark.y*k+k/2,r,0,7);g.stroke();g.font=`800 ${Math.max(12,k*2.6)}px Nunito,sans-serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(mapMark.t,mapMark.x*k,mapMark.y*k-k*4);g.fillStyle='#ff8a7a';g.fillText(mapMark.t,mapMark.x*k,mapMark.y*k-k*4)}
  const pulse=(Date.now()/500%2)<1;g.fillStyle='#fff';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k*(pulse?2:1.5),0,7);g.fill();g.fillStyle='#ff3b30';g.beginPath();g.arc(P.px*k+k/2,P.py*k+k/2,k*1.2,0,7);g.fill()}
 
 /* ---------- Equipment ---------- */
@@ -1797,6 +1799,7 @@ function icoR2(id,it,c){
  if(g==='lbody')return`<svg viewBox="0 0 32 32"><path d="M10 4h12l6 6-4 4v14H8V14l-4-4z" fill="${c}"/><path d="M12 10h8M12 15h8M12 20h8" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/></svg>`;
  if(g==='chaps')return`<svg viewBox="0 0 32 32"><path d="M9 4h14l1 24h-6l-2-15-2 15H8z" fill="${c}"/><path d="M9 7h14" stroke="rgba(0,0,0,.3)" stroke-width="2"/></svg>`;
  if(g==='cape')return`<svg viewBox="0 0 32 32"><path d="M10 4h12l5 24H5z" fill="${c}"/><path d="M5 28h22" stroke="${it.trim||'#f4f0e8'}" stroke-width="3"/><path d="M10 4h12" stroke="${it.trim||'#f4f0e8'}" stroke-width="2"/>${it.cape?`<circle cx="16" cy="15" r="4" fill="${it.trim||'#f4f0e8'}"/>`:''}</svg>`;
+ if(it.ench)return`<svg viewBox="0 0 32 32"><path d="M9 8h14l5 7-12 13L4 15z" fill="${c}"/><path d="M9 8h14l5 7H4z" fill="rgba(255,255,255,.35)"/><path d="M16 12l1.3 3 3 .4-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.4z" fill="#fff6a8"/></svg>`;
  if(id==='cannonball')return`<svg viewBox="0 0 32 32">${[[11,20],[21,20],[16,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}"/><circle cx="${x-2}" cy="${y-2}" r="1.6" fill="#9a9ea6"/>`).join('')}</svg>`;
  if(id==='ammo_mould')return`<svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="3" fill="${c}"/><circle cx="12" cy="16" r="3.5" fill="#3a3a3a"/><circle cx="20" cy="16" r="3.5" fill="#3a3a3a"/></svg>`;
  if(id==='cannon_base')return`<svg viewBox="0 0 32 32"><path d="M4 26l6-8h12l6 8z" fill="${c}"/><circle cx="16" cy="16" r="4" fill="#3a3a3a"/></svg>`;
@@ -1969,6 +1972,21 @@ async function geCollect(){let tot=0,items=0;for(const c of GE.coll.values()){tr
   if(c.it&&c.id){giveGE(c.id,c.q);items++;geHist('bought',c.id,c.q,c.p||0,c.b)}else{tot+=c.c;if(c.id)geHist('sold',c.id,c.q,c.p||Math.round(c.c/Math.max(1,c.q)),c.b)}}
  for(const o of myOffers())if(o.n<=0)net.db.ref('ge/'+o.k).remove().catch(()=>{});
  if(tot)S.coins+=tot;dirty=true;uiCoins();uiInv();save();cloudSave();if(tot||items)msg(`You collect ${tot?tot.toLocaleString('en-GB')+' coins':''}${tot&&items?' and ':''}${items?items+' item lot'+(items>1?'s':''):''} from the Grand Exchange.`,'#f2c14e');geUI()}
+/* ---------- enchanted gem ---------- */
+let mapMark=null;
+const plur=n=>{n=n.toLowerCase();return/f$/.test(n)?n.slice(0,-1)+'ves':/(s|x|ch|sh)$/.test(n)?n+'es':n+'s'};
+function monWhere(k){const ms=mons.filter(m=>m.k===k);if(!ms.length)return null;const x=ms.reduce((a,m)=>a+m.hx,0)/ms.length,y=ms.reduce((a,m)=>a+m.hy,0)/ms.length;
+ let best=null,bd=1e9;for(const[t,ax,ay]of AREAS){if((ay>=OH)!==(y>=OH))continue;const d=(ax-x)**2+(ay-y)**2;if(d<bd){bd=d;best=t}}
+ const inT=x>=TOWER.x0&&x<=TOWER.x1&&y>=TOWER.y0&&y<=TOWER.y1;const txt=inT?'in the Slayer Tower in Mortmire':y>=OH?'in the cave under the Oakvale mine':best?`near ${best.replace(' (start)','')}`:'somewhere in the wild';
+ return{x:Math.round(x),y:Math.round(y),txt,n:ms.length}}
+function gemUI(){const T=S.slay||{},rows=[el('h2',null,'Enchanted gem'),el('p','note','You hear the voice of Slayer Master Varga…')];
+ const box=el('div','qbox');
+ if(T.k&&T.n>0){const nm=MON[T.k].n,w=monWhere(T.k);box.append(el('b',null,`“Your task is to kill ${T.n} more ${T.n>1?plur(nm):nm.toLowerCase()} (${T.tot-T.n}/${T.tot} done).”`));
+  box.append(el('p',null,w?`“You can find ${plur(nm)} ${w.txt}.”`:`“I'm not sure where they hide.”`));
+  box.append(el('small',null,`Level ${MON[T.k].lvl}${MON[T.k].sl?` · needs Slayer ${MON[T.k].sl}`:''} · Slayer points: ${T.pts||0}`));
+  if(w){const b=el('button','pri','Show on world map');b.onclick=()=>{close();mapMark={x:w.x,y:w.y,t:nm};openMap();const wv=$('.wmw'),k=+$('#wmc').dataset.k||4;wv.scrollLeft=w.x*k-wv.clientWidth/2;wv.scrollTop=w.y*k-wv.clientHeight/2};box.append(b)}}
+ else box.append(el('b',null,`“You have no task right now. Come and see me in the Slayer Tower in Mortmire for a new one.”`),el('small',null,`Slayer points: ${T.pts||0} · Tasks done: ${T.done||0}`));
+ rows.push(box);const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
 /* ---------- map drag & zoom ---------- */
 let wmZ=2,wmDrag=null,wmMoved=false;
 function mapCenter(){const w=$('.wmw'),c=$('#wmc'),k=+c.dataset.k||4;w.scrollLeft=P.px*k-w.clientWidth/2;w.scrollTop=P.py*k-w.clientHeight/2}

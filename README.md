@@ -234,7 +234,8 @@ Tik op (of rechtsklik → Pickpocket) een persoon. Hoe hoger je level, hoe meer 
 - **Slayer Master Varga** staat in de hal van de **Slayer Tower** in **Mortmire**, een moerasstad ten zuiden van het vlasveld (weg vanaf de hoofdweg naar het oosten; teleport: *Mortmire Teleport*, Magic 35, of `::tp mortmire`). Zij geeft taken: X monsters van één soort, passend bij je combat- en slayer-level.
 - Per kill op je taak krijg je Slayer-xp (gelijk aan de hitpoints van het monster). Een afgewerkte taak geeft **Slayer points**, meer naarmate het monster sterker is en de taak groter.
 - **Slayer-monsters** wonen allemaal in de Slayer Tower (Slayer-level nodig om aan te vallen): zuidelijke kamer Cave bug (7) en Banshee (15), daarboven Basilisk (40), bovenaan Gargoyle (55, west) en Abyssal demon (70, oost).
-- In Mortmire: een bank, **Mortmire Supplies** (Witch Morwen: eten, pijlen, bolts, cannonballs, slayer ring voor munten) en een kampvuur. Abyssal demons laten soms een **Abyssal whip** of **Dark bow** vallen, gargoyles een **Granite maul**.
+- **Enchanted gem** (1 munt bij Mortmire Supplies): tik erop om je taak, je voortgang en je punten te zien, en waar je taakmonsters leven. Met *Show on world map* zie je de plek met een rode cirkel op de kaart.
+- In Mortmire: een bank, **Mortmire Supplies** (Witch Morwen: enchanted gem, eten, pijlen, bolts, cannonballs, slayer ring voor munten) en een kampvuur. Abyssal demons laten soms een **Abyssal whip** of **Dark bow** vallen, gargoyles een **Granite maul**.
 - **Beloningen**: Slayer helmet (150 punten: +15% raak- en schadekans tegen je taakmonster), Slayer ring (60 punten: 8 teleports naar Varga of je taak), taak overslaan (30), monster blokkeren (100, max. 3).
 
 ## Runecrafting
