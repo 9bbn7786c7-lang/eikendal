@@ -157,6 +157,55 @@ Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het
 - **Small fishing net** voor shrimps, **fishing rod** voor trout en salmon, **lobster pot** voor lobsters.
 - Nieuwe spelers beginnen met een bronze axe, bronze pickaxe en small net. Bestaande spelers krijgen hun oude gereedschap automatisch als items (in de bank als de rugzak vol is).
 
+## Ranged
+
+- **Bogen** (vuren pijlen): shortbow, oak, willow, yew en magic shortbow. Hoe beter de boog, hoe betere pijlen hij aankan (shortbow tot iron, magic shortbow tot dragon).
+- **Kruisbogen** (vuren bolts): bronze t/m dragon. Een kruisboog vuurt bolts tot zijn eigen metaal. Trager dan een boog, maar harder.
+- Munitie zet je in het **Ammo-vak** (Gear-tab, rechts van het hoofd): tik op een stapel pijlen of bolts in je rugzak. Je schiet tot 7 vakjes ver; 1 op 5 schoten raak je je munitie niet kwijt.
+- Ranged-level nodig om te dragen: zie de winkel of het item. Beste drop: **Dark bow** van abyssal demons.
+
+## Fletching
+
+1. **Flax** plukken in het vlasveld ten zuiden van Oakvale, en spinnen aan het **spinnewiel** ernaast → bow strings.
+2. **Feathers** van kippen (ten westen van Oakvale) of uit de General Store.
+3. Met een **knife** (General Store / Lumberjack Liam) op logs: arrow shafts, ongespannen bogen of een crossbow stock.
+4. Op het **aambeeld**: arrowtips (15 per bar), unfinished bolts (10 per bar) en crossbow limbs.
+5. Samenvoegen (tik op het mes of op het materiaal): shafts + feathers → headless arrows → + arrowtips → arrows. Unfinished bolts + feathers → bolts. Ongespannen boog + bow string → boog. Stock + limbs → ongespannen kruisboog → + bow string → kruisboog.
+- Nieuw: **magic trees** bij Highkeep (Woodcutting 75) voor magic logs.
+
+## Thieving
+
+Tik op (of rechtsklik → Pickpocket) een persoon. Hoe hoger je level, hoe meer munten je steelt. Mislukt het, dan krijg je wat schade en ben je 4 seconden verdoofd.
+
+| Doelwit | Level | Waar |
+|---|---|---|
+| Man / Woman | 1 | Oakvale, Sandport |
+| Farmer | 10 | bij het vlasveld (soms flax) |
+| Warrior | 25 | Falconridge |
+| Guard | 40 | Highkeep |
+| Knight of Highkeep | 55 | in het kasteel van Highkeep |
+| Desert merchant | 65 | Dunestead (soms edelstenen) |
+| Hero | 80 | bij de Grand Exchange (soms law runes, edelstenen) |
+
+## Slayer
+
+- **Slayer Master Varga** staat in Oakvale (tussen de General Store en de bank). Zij geeft taken: X monsters van één soort, passend bij je combat- en slayer-level.
+- Per kill op je taak krijg je Slayer-xp (gelijk aan de hitpoints van het monster). Een afgewerkte taak geeft **Slayer points**, meer naarmate het monster sterker is en de taak groter.
+- **Slayer-monsters** (Slayer-level nodig om aan te vallen): Cave bug (7, grot), Banshee (15, moeras), Basilisk (40, woestijn), Gargoyle (55, bossen ten westen van Highkeep), Abyssal demon (70, diepe grot). Abyssal demons laten soms een **Abyssal whip** of **Dark bow** vallen, gargoyles een **Granite maul**.
+- **Beloningen**: Slayer helmet (150 punten: +15% raak- en schadekans tegen je taakmonster), Slayer ring (60 punten: 8 teleports naar Varga of je taak), taak overslaan (30), monster blokkeren (100, max. 3).
+
+## Runecrafting
+
+Mijn **rune essence** bij de essence-rotsen ten oosten van de mijn van Oakvale (houweel nodig) en breng ze naar een altaar:
+
+| Altaar | Level | Waar | Extra runen per essence |
+|---|---|---|---|
+| Air | 1 | bos ten noorden van Oakvale | +1 per 11 levels |
+| Mind | 2 | ten zuiden van het meer | +1 per 14 levels |
+| Fire | 14 | oostelijke woestijn | +1 per 35 levels |
+| Nature | 44 | rand van het moeras | +1 per 91 levels |
+| Law | 54 | noordoosten, voorbij Highkeep | – |
+
 ## Vaardigheden
 
 Combat, Hitpoints, Magic, Prayer, Woodcutting, Firemaking, Mining, Fishing, Cooking.
