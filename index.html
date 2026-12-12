@@ -1766,7 +1766,7 @@ const staffR=()=>{const w=S.wear.weapon;return w&&IT[w]&&IT[w].sr||null};
 const RKL={normal:0,donator:0,moderator:1,owner:2};
 const rankOf=uid=>isAdm(uid)?'owner':net.ranks&&typeof net.ranks[uid]==='string'&&RKL[net.ranks[uid]]!==undefined?net.ranks[uid]:'normal';
 const myRank=()=>net.uid?rankOf(net.uid):'normal';
-const crownOf=uid=>{const r=rankOf(uid);return r==='owner'?['♛ ','#f2c14e']:r==='moderator'?['♛ ','#c8d4ea']:r==='donator'?['♦ ','#4cdf8a']:['',null]};
+const crownOf=uid=>{const r=rankOf(uid);return r==='owner'?['♛ ','#f2c14e']:r==='moderator'?['♛ ','#c8d4ea']:r==='donator'?['$ ','#ff4a3a']:['',null]};
 const nameTag=(uid,n)=>crownOf(uid)[0]+n;
 function watchRanks(){net.db.ref('ranks').on('value',s=>{const v=s.val();net.ranks=v&&typeof v==='object'?v:{};uiOnline()},()=>{});
  let first=true;net.db.ref('kicks/'+net.uid).on('value',s=>{const v=s.val();if(first){first=false;net.kickT=+v||0;return}if(+v>net.kickT){msg('You have been kicked by a moderator.','#ff8a6a');setTimeout(async()=>{if(dirty)save();await cloudSave();try{await net.pref.remove()}catch(e){}await net.auth.signOut();location.reload()},1200)}},()=>{});

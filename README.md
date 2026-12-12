@@ -163,9 +163,10 @@ Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het
 
 | Rank | Commando's |
 |---|---|
-| Iedereen | `::commands`, `::drop <monster>` (droptabel), `::players` |
+| Normal (geen teken) | `::commands`, `::drop <monster>` (droptabel), `::players` |
+| Donator (rood $) | zelfde als normal (extra's volgen later) |
 | Moderator (zilveren kroon) | `::announce <tekst>`, `::mute <naam> <minuten>`, `::unmute <naam>`, `::kick <naam>`, `::goto <naam>` |
-| Owner (gouden kroon) | alles, plus `::rank <naam> <normal\|donator\|moderator>` |
+| Owner (gouden kroon) | alle moderator-commando's én alle owner-commando's, plus `::rank <naam> <normal\|donator\|moderator>` |
 
 **Gebruikersnamen** mogen nu spaties bevatten (bv. `The owner`). `The owner` en `theowner` zijn twee verschillende accounts.
 
