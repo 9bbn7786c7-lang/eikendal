@@ -1485,12 +1485,15 @@ function askNum(title,max,cb,label){const inp=el('input');inp.type='number';inp.
  MB.replaceChildren(el('h2',null,title),el('p','note',`Enter an amount (max ${max.toLocaleString('en-GB')}).`),inp,f);MB.onclick=null;M.classList.add('on');setTimeout(()=>{inp.focus();inp.select()},30)}
 
 /* ---------- Owner item browser ---------- */
-function itemsUI(){const q=el('input');q.type='search';q.placeholder='Search items…';q.className='numin';const list=el('div','ilist');
- const draw=()=>{const s=q.value.trim().toLowerCase(),ids=Object.keys(IT).filter(id=>!s||IT[id].n.toLowerCase().includes(s)||id.includes(s));
-  list.replaceChildren(...ids.slice(0,200).map(id=>{const d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(id);const nm=el('div','nm',IT[id].n);nm.append(el('small',null,`${id} · value ${IT[id].v}${IT[id].stack?' · stackable':''}`));
-   const b=el('button',null,'Take X');b.onclick=()=>askNum(`Take ${IT[id].n}`,IT[id].stack?1e9:1000,n=>{const r=give(id,n);dirty=true;save();cloudSave();uiInv();uiCoins();msg(`${n.toLocaleString('en-GB')}× ${IT[id].n}: ${where(r)}.`,C);setTimeout(itemsUI,50)},'Take');d.append(ic,nm,b);return d}),...(ids.length?[]:[el('p','note','No items found.')]))};
+let itemsNote=false,itemsQ='';
+function itemsUI(){const q=el('input');q.type='search';q.placeholder='Search items…';q.className='numin';q.value=itemsQ;const list=el('div','ilist');
+ const chips=el('div','chips');chips.append(el('span',null,'Take as:'));for(const[v,l]of[[false,'Item'],[true,'Note']]){const b=el('button','chip'+(itemsNote===v?' on':''),l);b.onclick=()=>{itemsNote=v;itemsUI()};chips.append(b)}
+ const draw=()=>{itemsQ=q.value;const s=q.value.trim().toLowerCase(),ids=Object.keys(IT).filter(id=>!IT[id].noted&&(!s||IT[id].n.toLowerCase().includes(s)||id.includes(s)));
+  list.replaceChildren(...ids.slice(0,200).map(id=>{const nt=itemsNote&&IT[id+'_noted']?id+'_noted':id,d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(nt);const nm=el('div','nm',IT[id].n+(nt!==id?' (noted)':''));
+   nm.append(el('small',null,`${id} · value ${IT[id].v}${IT[id].stack?' · stackable':itemsNote&&!IT[id+'_noted']?' · cannot be noted':''}`));
+   const b=el('button',null,nt!==id?'Take X noted':'Take X');b.onclick=()=>askNum(`Take ${IT[id].n}${nt!==id?' (noted)':''}`,IT[nt].stack?1e9:1000,n=>{const r=give(nt,n);dirty=true;save();cloudSave();uiInv();uiCoins();msg(`${n.toLocaleString('en-GB')}× ${IT[id].n}${nt!==id?' (noted)':''}: ${where(r)}.`,C);setTimeout(itemsUI,50)},'Take');d.append(ic,nm,b);return d}),...(ids.length?[]:[el('p','note','No items found.')]))};
  q.oninput=draw;const f=el('div','mfoot'),c=el('button',null,'Close');c.onclick=close;f.append(c);
- MB.replaceChildren(el('h2',null,`All items (${Object.keys(IT).length})`),q,list,f);MB.onclick=null;M.classList.add('on');draw();setTimeout(()=>q.focus(),30)}
+ MB.replaceChildren(el('h2',null,`All items (${Object.keys(IT).filter(id=>!IT[id].noted).length})`),chips,q,list,f);MB.onclick=null;M.classList.add('on');draw();setTimeout(()=>q.focus(),30)}
 
 /* ---------- Background running ---------- */
 let lastSim=performance.now();
