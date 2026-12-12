@@ -1,4 +1,6 @@
-# Eikendal online (Firebase)
+# Oakenreach (Firebase)
+
+> Het spel heette eerst *Eikendal*. De technische namen (Firebase-project `eikendal-422b8`, repo `eikendal`, de link en de interne e-mailadressen van accounts) blijven bewust hetzelfde, zodat bestaande accounts en de link blijven werken.
 
 Een kleine online RPG. Spelers maken een account met gebruikersnaam en wachtwoord en spelen samen in dezelfde wereld.
 
@@ -67,9 +69,9 @@ Je kunt `index.html` ook doorsturen. Openen in een browser zou moeten werken, ma
 
 ## Tutorial Island
 
-Nieuwe spelers beginnen op Tutorial Island en kunnen daar niet weg (geen teleport, geen pad) tot ze bij Guide Gert alle stappen hebben gedaan:
+Nieuwe spelers beginnen op Tutorial Island en kunnen daar niet weg (geen teleport, geen pad) tot ze bij Guide Gilbert alle stappen hebben gedaan:
 boom hakken, vuur maken, vissen, koken, koper en tin mijnen, een bronze bar smelten, een item smeden, een rat doden, de botten begraven.
-Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Oakvale gebracht. Bestaande accounts slaan de tutorial over.
+Daarna vraagt Gilbert of je klaar bent voor de echte wereld en word je naar Oakvale gebracht. Bestaande accounts slaan de tutorial over.
 
 ## Smithing en uitrusting
 
@@ -84,28 +86,28 @@ Daarna vraagt Gert of je klaar bent voor de echte wereld en word je naar Oakvale
 | Quest | NPC | Opdracht | Beloning |
 |---|---|---|---|
 | Rat Catcher | Shopkeeper | 10 giant rats doden | 300 munten, 600 Combat xp, Iron sword |
-| Lumber for Lars | Lumberjack Lars | 10 oak logs | 250 munten, 1.200 Woodcutting xp, 600 Firemaking xp, Iron axe |
-| Fisher's Feast | Fisher Fenna | 5 gekookte trout | 300 munten, 1.500 Fishing xp, 1.000 Cooking xp |
-| Goblin Runes | Wizard Wim | 8 cave goblins doden | 2.000 Magic xp, runen |
+| Lumber for Liam | Lumberjack Liam | 10 oak logs | 250 munten, 1.200 Woodcutting xp, 600 Firemaking xp, Iron axe |
+| Fisher's Feast | Fisher Fiona | 5 gekookte trout | 300 munten, 1.500 Fishing xp, 1.000 Cooking xp |
+| Goblin Runes | Wizard Wendell | 8 cave goblins doden | 2.000 Magic xp, runen |
 | Rest in Peace | Brother Ansel (Chapel) | 8 big bones | 500 munten, 4.000 Prayer xp |
-| The Smith's Apprentice | Smith Sjef | 1 iron platebody | 3.000 Smithing xp, 1.500 Mining xp, 5 mithril bars |
+| The Smith's Apprentice | Smith Garrick | 1 iron platebody | 3.000 Smithing xp, 1.500 Mining xp, 5 mithril bars |
 | Troll Trouble | Guard Gwen (bij de mijn) | 3 cave trolls doden | 1.500 munten, 6.000 Combat xp, 2.500 Hitpoints xp, Rune full helm |
 | Dragon Slayer | Guard Gwen (na Troll Trouble) | de Cave dragon doden | 5.000 munten, 15.000 Combat xp, 6.000 Hitpoints xp, Dragon sword |
-| Wolf Hunt | Captain Bram (Highkeep) | 10 wolven doden | 800 munten, 3.000 Combat xp, 1.200 Hitpoints xp, Mithril shield |
+| Wolf Hunt | Captain Roderick (Highkeep) | 10 wolven doden | 800 munten, 3.000 Combat xp, 1.200 Hitpoints xp, Mithril shield |
 | Lobster Dinner | Old Salty (Sandport) | 10 gekookte lobsters | 1.000 munten, 4.000 Fishing xp, 3.000 Cooking xp |
 | Sting Operation | Trader Yusuf (Dunestead) | 8 schorpioenen doden | 1.200 munten, 4.000 Combat xp, Ruby |
-| Bog Bother | Granny Wil (Willowmere) | 6 bog crawlers doden | 900 munten, 5.000 Combat xp, 1.500 Prayer xp |
+| Bog Bother | Granny Willow (Willowmere) | 6 bog crawlers doden | 900 munten, 5.000 Combat xp, 1.500 Prayer xp |
 
 De quests staan bovenaan `index.html` in `QUESTS` en zijn makkelijk aan te passen.
 
 ## De wereld
 
-De wereld is nu veel groter, met zes steden. Alle steden hebben Engelse namen (de wereld heet nog steeds Eikendal). Je begint (na Tutorial Island) in **Oakvale**, de startstad linksboven.
+De wereld is nu veel groter, met zes steden. Alle steden hebben Engelse namen (het spel heet Oakenreach). Je begint (na Tutorial Island) in **Oakvale**, de startstad linksboven.
 
 | Stad | Ligging | Wat er is |
 |---|---|---|
 | Oakvale | noordwest (start) | bank, winkels, smidse, kapel, mijn met grot |
-| Highkeep | noordoost | bank, Armoury, rune-winkel, kasteel met Captain Bram; dennenbos met wolven en taxusbomen (yew) |
+| Highkeep | noordoost | bank, Armoury, rune-winkel, kasteel met Captain Roderick; dennenbos met wolven en taxusbomen (yew) |
 | Falconridge | oost | bank, Mining Co. met oven en aambeeld, mijnplaats; bandieten in de buurt |
 | Willowmere | zuid-midden, aan het moeras | bank, kruidenwinkel; bog crawlers in het moeras |
 | Sandport | zuidwest, aan de kust | bank, vishandel (lobster pot), lobsters en shrimp vangen |
@@ -138,9 +140,9 @@ Midden op de kaart ligt de **Grand Exchange** (GE). Praat met een GE Clerk of ti
 - **Oakvale (startstad):** zes huizen waar je in kunt lopen. Het dak verdwijnt als je binnen bent.
   - *General Store* – Shopkeeper: brood, houwelen, zwaarden; koopt alles.
   - *Bank* – bankkist.
-  - *Magic* – Wizard Wim: runen.
-  - *Axes & Logs* – Lumberjack Lars: bijlen; koopt hout (betaalt meer).
-  - *Fishing* – Fisher Fenna: hengel; koopt vis (betaalt meer).
+  - *Magic* – Wizard Wendell: runen.
+  - *Axes & Logs* – Lumberjack Liam: bijlen; koopt hout (betaalt meer).
+  - *Fishing* – Fisher Fiona: hengel; koopt vis (betaalt meer).
   - *Chapel* – altaar: botten offeren geeft dubbele Prayer-xp.
 - **Grot:** ingang in de mijn (linksonder). Cave goblins, giant spiders en cave trolls; ijzer en goud.
 
@@ -148,7 +150,7 @@ Midden op de kaart ligt de **Grand Exchange** (GE). Praat met een GE Clerk of ti
 
 Combat, Hitpoints, Magic, Prayer, Woodcutting, Firemaking, Mining, Fishing, Cooking.
 
-- **Magic:** koop runen bij Wizard Wim (monsters laten ze ook vallen). Tik op een aanvalsspreuk om hem automatisch te gebruiken in gevechten (bereik 5 tegels). Teleports en Low Alchemy werken meteen.
+- **Magic:** koop runen bij Wizard Wendell (monsters laten ze ook vallen). Tik op een aanvalsspreuk om hem automatisch te gebruiken in gevechten (bereik 5 tegels). Teleports en Low Alchemy werken meteen.
 - **Firemaking:** maak een tinderbox van 1 copper ore + 1 logs (rechtsklik op het erts), tik dan op hout in je rugzak. Op het vuur kun je koken.
 - **Prayer:** tik op botten om ze te begraven, of offer ze bij het altaar in de Chapel voor dubbele xp.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Eikendal</title>
-<meta name="description" content="Eikendal: a small online RPG in your browser. Chop trees, mine ore, fish, cook and fight together with friends.">
+<title>Oakenreach</title>
+<meta name="description" content="Oakenreach: a small online RPG in your browser. Chop trees, mine ore, fish, cook and fight together with friends.">
 <script>
 /* ===== Firebase config (Firebase > Project settings > Your apps) ===== */
 window.EIKENDAL_CONFIG={
@@ -39,7 +39,7 @@ h1 span{color:var(--acc)}
 #me[hidden]{display:none}
 .rk{width:2em;color:var(--mut)}#t-on h3{font-size:14px;color:var(--mut);margin:16px 0 4px}
 </style>
-<header><h1>Eik<span>en</span>dal</h1><div id="coins"><i></i><b id="cn">0</b></div><button id="me" hidden></button></header>
+<header><h1>Oak<span>en</span>reach</h1><div id="coins"><i></i><b id="cn">0</b></div><button id="me" hidden></button></header>
 
 <style>
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
@@ -133,7 +133,7 @@ nav button{padding:6px 4px;font-size:13px}#onc{color:var(--acc)}
 #lnote{font-size:13px;color:var(--mut);margin:12px 0 0}
 </style>
 <div id="login"><form id="lf" novalidate>
-<h2>Eik<span>en</span>dal</h2><p>An online world full of trees, rocks, fish and monsters.</p>
+<h2>Oak<span>en</span>reach</h2><p>An online world full of trees, rocks, fish and monsters.</p>
 <div class="lt" role="tablist"><button type="button" data-m="in" aria-selected="true">Log in</button><button type="button" data-m="up" aria-selected="false">Create account</button></div>
 <label>Username<input id="lu" autocomplete="username" maxlength="16" autocapitalize="off" spellcheck="false"></label>
 <label>Password<input id="lp" type="password" autocomplete="current-password"></label>
@@ -371,23 +371,23 @@ Object.assign(MON,{
 /* ---------- Quests ---------- */
 const QUESTS=[
  {id:'rats',n:'Rat Catcher',npc:'Shopkeeper',qp:1,d:'The giant rats south of town keep raiding my storeroom. Kill 10 of them for me.',kill:'rat',num:10,rw:{coins:300,xp:{gev:600},items:[['iron_sword',1]]}},
- {id:'lumber',n:'Lumber for Lars',npc:'Lumberjack Lars',qp:1,d:'I am building a new cabin and need 10 oak logs. The big oaks grow in the north of the forest.',need:'oaklog',num:10,rw:{coins:250,xp:{hout:1200,fm:600},tool:['axe',2]}},
- {id:'feast',n:"Fisher's Feast",npc:'Fisher Fenna',qp:1,d:'The village feast is coming! Bring me 5 cooked trout.',need:'trout',num:5,rw:{coins:300,xp:{vis:1500,kook:1000}}},
- {id:'goblins',n:'Goblin Runes',npc:'Wizard Wim',qp:2,d:'Cave goblins stole my rune pouch. Teach 8 of them a lesson. The cave entrance is in the mine.',kill:'goblin',num:8,rw:{xp:{mag:2000},runes:{air:200,mind:200,fire:100,law:15}}},
+ {id:'lumber',n:'Lumber for Liam',npc:'Lumberjack Liam',qp:1,d:'I am building a new cabin and need 10 oak logs. The big oaks grow in the north of the forest.',need:'oaklog',num:10,rw:{coins:250,xp:{hout:1200,fm:600},tool:['axe',2]}},
+ {id:'feast',n:"Fisher's Feast",npc:'Fisher Fiona',qp:1,d:'The village feast is coming! Bring me 5 cooked trout.',need:'trout',num:5,rw:{coins:300,xp:{vis:1500,kook:1000}}},
+ {id:'goblins',n:'Goblin Runes',npc:'Wizard Wendell',qp:2,d:'Cave goblins stole my rune pouch. Teach 8 of them a lesson. The cave entrance is in the mine.',kill:'goblin',num:8,rw:{xp:{mag:2000},runes:{air:200,mind:200,fire:100,law:15}}},
  {id:'bones',n:'Rest in Peace',npc:'Brother Ansel',qp:2,d:'The orcs and trolls leave big bones everywhere. Bring me 8 big bones so I can lay them to rest.',need:'bigbones',num:8,rw:{coins:500,xp:{pray:4000}}},
- {id:'apprentice',n:"The Smith's Apprentice",npc:'Smith Sjef',qp:2,d:'Prove you can smith! Make an iron platebody at my anvil and bring it to me.',need:'iron_body',num:1,rw:{xp:{smith:3000,mijn:1500},items:[['mithrilbar',5]]}},
+ {id:'apprentice',n:"The Smith's Apprentice",npc:'Smith Garrick',qp:2,d:'Prove you can smith! Make an iron platebody at my anvil and bring it to me.',need:'iron_body',num:1,rw:{xp:{smith:3000,mijn:1500},items:[['mithrilbar',5]]}},
  {id:'trolls',n:'Troll Trouble',npc:'Guard Gwen',qp:3,d:'Cave trolls are coming up through the mine. Kill 3 of them in the troll lair, deep in the cave.',kill:'troll',num:3,rw:{coins:1500,xp:{gev:6000,lev:2500},items:[['rune_helm',1]]}},
- {id:'wolves',n:'Wolf Hunt',npc:'Captain Bram',qp:2,d:'Wolves from the pine forest attack travellers on the road to Highkeep. Kill 10 of them.',kill:'wolf',num:10,rw:{coins:800,xp:{gev:3000,lev:1200},items:[['mithril_shield',1]]}},
+ {id:'wolves',n:'Wolf Hunt',npc:'Captain Roderick',qp:2,d:'Wolves from the pine forest attack travellers on the road to Highkeep. Kill 10 of them.',kill:'wolf',num:10,rw:{coins:800,xp:{gev:3000,lev:1200},items:[['mithril_shield',1]]}},
  {id:'lobster',n:'Lobster Dinner',npc:'Old Salty',qp:1,d:'My old bones cannot pull up the cages any more. Bring me 10 cooked lobsters.',need:'lobster',num:10,rw:{coins:1000,xp:{vis:4000,kook:3000}}},
  {id:'scorpions',n:'Sting Operation',npc:'Trader Yusuf',qp:2,d:'Desert scorpions keep raiding my caravans. Kill 8 of them.',kill:'scorpion',num:8,rw:{coins:1200,xp:{gev:4000},items:[['ruby',1]]}},
- {id:'bog',n:'Bog Bother',npc:'Granny Wil',qp:2,d:'Something crawls out of the bog at night. Kill 6 bog crawlers.',kill:'crawler',num:6,rw:{coins:900,xp:{gev:5000,pray:1500}}},
+ {id:'bog',n:'Bog Bother',npc:'Granny Willow',qp:2,d:'Something crawls out of the bog at night. Kill 6 bog crawlers.',kill:'crawler',num:6,rw:{coins:900,xp:{gev:5000,pray:1500}}},
  {id:'dragon',n:'Dragon Slayer',npc:'Guard Gwen',qp:5,after:'trolls',d:'A cave dragon guards the dragon rocks in the far east of the cave. Slay it!',kill:'dragon',num:1,rw:{coins:5000,xp:{gev:15000,lev:6000},items:[['dragon_sword',1]]}}];
-const GREETQ={'Captain Bram':'Highkeep stands strong, but the roads are not safe.','GE Clerk':'Welcome to the Grand Exchange!','Brother Ansel':'Peace be with you, traveller.','Guard Gwen':'Halt! Oh, an adventurer. Good, we need help.','Guide Gert':'Welcome to Tutorial Island!','Smith Sjef':'Clang, clang! Need anything smithed?'};
+const GREETQ={'Captain Roderick':'Highkeep stands strong, but the roads are not safe.','GE Clerk':'Welcome to the Grand Exchange!','Brother Ansel':'Peace be with you, traveller.','Guard Gwen':'Halt! Oh, an adventurer. Good, we need help.','Guide Gilbert':'Welcome to Tutorial Island!','Smith Garrick':'Clang, clang! Need anything smithed?'};
 
 /* ---------- Tutorial ---------- */
 const ISLE=[80,158];
 const TUT=[
- {t:'Talk to Guide Gert (tap him) to begin.',ev:'talk',hint:'guide'},
+ {t:'Talk to Guide Gilbert (tap him) to begin.',ev:'talk',hint:'guide'},
  {t:'Chop down a tree. Tap a tree next to you.',ev:'chop',hint:'tree'},
  {t:'Light the logs: tap the logs in your inventory. You have a tinderbox.',ev:'fire'},
  {t:'Catch some shrimps: tap the fishing spot in the water.',ev:'fish',hint:'shrimpspot'},
@@ -399,21 +399,21 @@ const TUT=[
  {t:'Kill a giant rat: tap it to attack.',ev:'kill',hint:'irat'},
  {t:'Pick up the bones the rat dropped: tap them on the ground.',ev:'pick',hint:'bones'},
  {t:'Bury the bones: tap them in your inventory.',ev:'bury'},
- {t:'Talk to Guide Gert again.',ev:'talk2',hint:'guide'}];
+ {t:'Talk to Guide Gilbert again.',ev:'talk2',hint:'guide'}];
 const TIER=['','Bronze','Iron','Mithril'];
 const EQ=(k,t,n,p,s,l,d)=>({eq:[k,t],n,p,s,l,d});
 const SHOPS={
  general:{n:'General Store',npc:'Shopkeeper',col:'#6d3f9a',sell:[{it:'bread',p:12},{it:'cake',p:40},{it:'hammer',p:8},{it:'bronze_sword',p:40},{it:'bronze_shield',p:60},EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster')],buy:'all',m:1},
- hoogarm:{n:'Highkeep Armoury',npc:'Armourer Ida',col:'#7a2a2a',sell:[{it:'iron_sword',p:120},{it:'iron_shield',p:220},{it:'iron_helm',p:200},{it:'mithril_sword',p:500},{it:'mithril_shield',p:900}],buy:'smith',m:1},
- hoogrune:{n:'Royal Runes',npc:'Archmage Elin',col:'#3a2a8a',sell:Object.keys(RUNES).map(k=>({rune:k,p:Math.max(2,Math.round(RUNES[k].p*.9))})),buy:[],m:1},
- vsmith:{n:'Falconridge Mining Co.',npc:'Foreman Dirk',col:'#6a5030',sell:[EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster'),{it:'hammer',p:5},{it:'ironbar',p:70},{it:'mithrilbar',p:220}],buy:'smith',m:1.15},
+ hoogarm:{n:'Highkeep Armoury',npc:'Armourer Ivy',col:'#7a2a2a',sell:[{it:'iron_sword',p:120},{it:'iron_shield',p:220},{it:'iron_helm',p:200},{it:'mithril_sword',p:500},{it:'mithril_shield',p:900}],buy:'smith',m:1},
+ hoogrune:{n:'Royal Runes',npc:'Archmage Elara',col:'#3a2a8a',sell:Object.keys(RUNES).map(k=>({rune:k,p:Math.max(2,Math.round(RUNES[k].p*.9))})),buy:[],m:1},
+ vsmith:{n:'Falconridge Mining Co.',npc:'Foreman Duncan',col:'#6a5030',sell:[EQ('pick',2,'Iron pickaxe',150,'mijn',10,'Mines faster'),EQ('pick',3,'Mithril pickaxe',800,'mijn',25,'Mines even faster'),{it:'hammer',p:5},{it:'ironbar',p:70},{it:'mithrilbar',p:220}],buy:'smith',m:1.15},
  zfish:{n:'Sandport Fishmonger',npc:'Old Salty',col:'#2a5a7a',sell:[{it:'lobsterpot',p:40},EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','rlobster','shrimp','trout','salmon','lobster'],m:1.4},
- wherb:{n:'Willowmere Provisions',npc:'Granny Wil',col:'#4a6a3a',sell:[{it:'bread',p:10},{it:'cake',p:35},{it:'tinderbox',p:15}],buy:'all',m:.9},
+ wherb:{n:'Willowmere Provisions',npc:'Granny Willow',col:'#4a6a3a',sell:[{it:'bread',p:10},{it:'cake',p:35},{it:'tinderbox',p:15}],buy:'all',m:.9},
  dtrade:{n:'Desert Trader',npc:'Trader Yusuf',col:'#a8742a',sell:[{it:'cake',p:45},{it:'sapphire',p:400},{it:'emerald',p:800}],buy:'all',m:1.05},
- smith:{n:"Sjef's Smithy",npc:'Smith Sjef',col:'#5a4a3a',sell:[{it:'hammer',p:5},{it:'bronzebar',p:30},{it:'ironbar',p:75}],buy:'smith',m:1.1},
- wood:{n:'Axes & Logs',npc:'Lumberjack Lars',col:'#8a3a2a',sell:[EQ('axe',2,'Iron axe',150,'hout',10,'Chops faster'),EQ('axe',3,'Mithril axe',800,'hout',25,'Chops even faster')],buy:['log','oaklog','willowlog'],m:1.3},
- fish:{n:'Fishing Supplies',npc:'Fisher Fenna',col:'#2a6a8a',sell:[EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','shrimp','trout','salmon'],m:1.3},
- magic:{n:"Wizard's Runes",npc:'Wizard Wim',col:'#3a3aa0',sell:Object.keys(RUNES).map(k=>({rune:k,p:RUNES[k].p})),buy:[],m:1}
+ smith:{n:"Garrick's Smithy",npc:'Smith Garrick',col:'#5a4a3a',sell:[{it:'hammer',p:5},{it:'bronzebar',p:30},{it:'ironbar',p:75}],buy:'smith',m:1.1},
+ wood:{n:'Axes & Logs',npc:'Lumberjack Liam',col:'#8a3a2a',sell:[EQ('axe',2,'Iron axe',150,'hout',10,'Chops faster'),EQ('axe',3,'Mithril axe',800,'hout',25,'Chops even faster')],buy:['log','oaklog','willowlog'],m:1.3},
+ fish:{n:'Fishing Supplies',npc:'Fisher Fiona',col:'#2a6a8a',sell:[EQ('rod',1,'Fishing rod',60,'vis',1,'Needed for trout')],buy:['rshrimp','rtrout','rsalmon','shrimp','trout','salmon'],m:1.3},
+ magic:{n:"Wizard's Runes",npc:'Wizard Wendell',col:'#3a3aa0',sell:Object.keys(RUNES).map(k=>({rune:k,p:RUNES[k].p})),buy:[],m:1}
 };
 
 /* ---------- Map ---------- */
@@ -449,7 +449,7 @@ HOUSES.forEach((h,k)=>{h.dx=h.x+(h.w>>1);h.dy=h.y+h.h-1;h.cx=h.x+(h.w>>1);h.cy=h
  for(let j=0;j<h.h;j++)for(let i=0;i<h.w;i++){const x=h.x+i,y=h.y+j,edge=i===0||j===0||i===h.w-1||j===h.h-1;map[I(x,y)]=edge&&!(x===h.dx&&y===h.dy)?HW:HF;hid[I(x,y)]=k+1}
  for(let y=h.dy+1;y<=h.dy+1;y++)if(map[I(h.dx,y)]!==WA&&map[I(h.dx,y)]!==MT)map[I(h.dx,y)]=PA});
 const NPCS=HOUSES.filter(h=>h.shop).map(h=>({x:h.cx,y:h.cy,shop:h.shop,n:SHOPS[h.shop].npc,col:SHOPS[h.shop].col}));
-NPCS.push({x:42,y:42,n:'Brother Ansel',col:'#e8e2c8'},{x:7,y:62,n:'Guard Gwen',col:'#3a5a8a'},{x:79,y:156,n:'Guide Gert',col:'#2a7a4a',guide:1},{x:156,y:28,n:'Captain Bram',col:'#8a2a2a'},
+NPCS.push({x:42,y:42,n:'Brother Ansel',col:'#e8e2c8'},{x:7,y:62,n:'Guard Gwen',col:'#3a5a8a'},{x:79,y:156,n:'Guide Gilbert',col:'#2a7a4a',guide:1},{x:156,y:28,n:'Captain Roderick',col:'#8a2a2a'},
  {x:102,y:84,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:106,y:84,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:104,y:82,n:'GE Clerk',col:'#2a6a4a',ge:1},{x:104,y:86,n:'GE Clerk',col:'#2a6a4a',ge:1});
 /* cave */
 const carve=(cx,cy,rx,ry)=>{for(let y=cy-ry-1;y<=cy+ry+1;y++)for(let x=cx-rx-1;x<=cx+rx+1;x++){if(!inb(x,y)||y<OH+1||y>H-2||x<1||x>W-2)continue;const d=((x-cx)/rx)**2+((y-cy)/ry)**2;if(d<1-R()*.15)map[I(x,y)]=CF}};
@@ -555,7 +555,7 @@ function tap(tx,ty){if(!inb(tx,ty))return;
   if(r){if(o.dep){msg(`This ${r.n.toLowerCase()} is depleted. Wait a moment.`);return}
    if(lv(r.sk)<r.req){msg(`You need ${SK[r.sk].n} level ${r.req}.`,'#ff8a6a');return}
    if(r.tool==='pot'&&!S.inv.includes('lobsterpot')){msg('You need a lobster pot. Old Salty in Sandport sells them.','#ff8a6a');return}
-   if(r.tool==='rod'&&!S.eq.rod){msg('You need a fishing rod. Fisher Fenna sells them.','#ff8a6a');return}
+   if(r.tool==='rod'&&!S.eq.rod){msg('You need a fishing rod. Fisher Fiona sells them.','#ff8a6a');return}
    if(full()){msg('Your inventory is full.','#ff8a6a');return}
    if(!goTo(adjG(tx,ty))){msg("You can't reach that.");return}P.act={t:'res',o,tm:0};return}
   if(o.k==='fire'){startCook(o);return}
@@ -1174,7 +1174,7 @@ function furnaceUI(o){const rows=[el('h2',null,'Furnace'),el('p','note','Smelt o
   for(const[lab,c]of[['1',1],['All',n]]){const b=el('button',null,lab);b.disabled=lk||n<1;b.onclick=()=>{close();startCraft('smelt',t,c,o)};d.append(b)}rows.push(d)});
  const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
 let anvilMetal=0;
-function anvilUI(o){if(!S.inv.includes('hammer')){msg('You need a hammer to work the metal. Smith Sjef sells them.','#ff8a6a');return}
+function anvilUI(o){if(!S.inv.includes('hammer')){msg('You need a hammer to work the metal. Smith Garrick sells them.','#ff8a6a');return}
  const have=METALS.map(m=>S.inv.filter(i=>i===m.id+'bar').length);if(!have[anvilMetal]){const k=have.findIndex(x=>x>0);if(k>=0)anvilMetal=k}
  const m=METALS[anvilMetal],chips=el('div','chips');METALS.forEach((mm,t)=>{const b=el('button','chip'+(t===anvilMetal?' on':''),`${mm.n} (${have[t]})`);b.onclick=()=>{anvilMetal=t;anvilUI(o)};chips.append(b)});
  const rows=[el('h2',null,'Anvil'),el('p','note','Choose a metal, then what to make. You need bars of that metal in your inventory.'),chips];
@@ -1225,11 +1225,11 @@ function tutEvent(ev){if(!onTut())return;const st=TUT[S.tut];if(!st||st.ev!==ev)
  if(S.tut===2&&!S.inv.includes('log'))S.inv.push('log');
  banner('Step complete!',1800);const nx=TUT[S.tut];if(nx)msg('Tutorial: '+nx.t,'#ffe08a');uiTut();uiInv()}
 function uiTut(){const b=$('#tutbar');if(!onTut()){b.hidden=true;return}b.hidden=false;const st=TUT[Math.min(S.tut,TUT.length-1)];b.replaceChildren(el('b',null,`Tutorial ${Math.min(S.tut+1,TUT.length)}/${TUT.length}`),el('span',null,st.t))}
-function guideTalk(){const rows=[el('h2',null,'Guide Gert')],foot=el('div','mfoot');
+function guideTalk(){const rows=[el('h2',null,'Guide Gilbert')],foot=el('div','mfoot');
  if(S.tut===0){rows.push(el('p',null,'Welcome to Tutorial Island! Before you can travel to the mainland, you must learn the basics: woodcutting, firemaking, fishing, cooking, mining, smithing, combat and prayer.'),el('p',null,'Follow the yellow arrow and the instructions at the bottom of the screen. Talk to me when you are done.'));
   const b=el('button','pri',"Let's begin");b.onclick=()=>{close();tutEvent('talk')};foot.append(b)}
  else if(S.tut>=TUT.length-1){rows.push(el('p',null,'Well done! You have learned every skill. Are you ready for the real world?'));
-  const y=el('button','pri','Yes, take me to Oakvale'),n=el('button',null,'Not yet');y.onclick=()=>{close();S.tut='done';S.coins+=100;S.inv=S.inv.filter(i=>i!=='bones');teleport(SPAWN[0],SPAWN[1]);uiTut();uiCoins();save();cloudSave();banner('Welcome to Eikendal!',4000);msg('Gert waves his staff… You arrive in the town of Oakvale. You received 100 coins.','#ffe08a');msg('Tip: open the world map with the globe, and visit the shops and quest givers in town.','#ffe08a')};n.onclick=close;foot.append(y,n)}
+  const y=el('button','pri','Yes, take me to Oakvale'),n=el('button',null,'Not yet');y.onclick=()=>{close();S.tut='done';S.coins+=100;S.inv=S.inv.filter(i=>i!=='bones');teleport(SPAWN[0],SPAWN[1]);uiTut();uiCoins();save();cloudSave();banner('Welcome to Oakenreach!',4000);msg('Gilbert waves his staff… You arrive in the town of Oakvale. You received 100 coins.','#ffe08a');msg('Tip: open the world map with the globe, and visit the shops and quest givers in town.','#ffe08a')};n.onclick=close;foot.append(y,n)}
  else rows.push(el('p',null,'You are not done yet. '+TUT[S.tut].t));
  const c=el('button',null,'Close');c.onclick=close;foot.append(c);rows.push(foot);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
 function tutTarget(){if(!onTut())return null;const h=(TUT[S.tut]||{}).hint;if(!h)return null;let best=null,bd=1e9;const ck=(x,y)=>{const d=(x-P.x)**2+(y-P.y)**2;if(d<bd&&REG(x,y)===2){bd=d;best=[x,y]}};
@@ -1331,7 +1331,7 @@ async function cloudSave(){if(!net.ready||net.writing||!cloudDirty)return;net.wr
  net.writing=false}
 setInterval(()=>{if(dirty)save();cloudSave()},10000);
 setInterval(()=>{if(!$('#t-on').hidden)loadHi()},60000);
-function welcome(){msg('Welcome to Eikendal!','#f2c14e');msg('Tap the ground to walk. Tap a tree, rock, fishing spot or monster to get started. Right-click (or long-press) for more options.');msg('Cook fish on a campfire, sell your loot to the shopkeeper and buy better gear.')}
+function welcome(){msg('Welcome to Oakenreach!','#f2c14e');msg('Tap the ground to walk. Tap a tree, rock, fishing spot or monster to get started. Right-click (or long-press) for more options.');msg('Cook fish on a campfire, sell your loot to the shopkeeper and buy better gear.')}
 async function startSession(u){if(net.starting||net.ready)return;net.starting=true;net.uid=u.uid;
  net.uname=String(u.displayName||net.pendingName||(u.email||'player').split('@')[0]).replace(/[^A-Za-z0-9_]/g,'').slice(0,16)||'player';
  setLogin('Loading your world…');let v=null;
