@@ -1014,7 +1014,7 @@ function cook(){const i=S.inv.findIndex(i=>IT[i].raw);if(i<0){msg('Everything is
 
 let time=0;
 function upd(dt){time+=dt;P.acting=false;cannonTick(dt);petTick(dt);waveTick(dt);diveWatch();runRegen(dt);if(P.y>=H0&&P.x>=20&&P.x<64&&!cnt('tower2'))inc('tower2');if(PET.tt>0)PET.tt-=dt;
- if(P.path.length){const[tx,ty]=P.path[0],dx=tx-P.px,dy=ty-P.py,d=Math.hypot(dx,dy),running=S.run&&(S.energy??100)>0,sp=(running?7.6:4.3)*dt;if(dx)P.face=Math.sign(dx);P.step+=dt*(running?1.5:1);
+ if(P.path.length){const[tx,ty]=P.path[0],dx=tx-P.px,dy=ty-P.py,d=Math.hypot(dx,dy),running=S.run&&(S.energy??100)>0,sp=(running?6:3)*dt;if(dx)P.face=Math.sign(dx);P.step+=dt*(running?1.6:.8);
   if(d<=sp){P.px=P.x=tx;P.py=P.y=ty;P.path.shift();S.x=tx;S.y=ty;dirty=true;if(running){S.energy=Math.max(0,(S.energy??100)-(boostV('stam')?.45:.9));if(S.energy<=0){S.run=false;msg('You are out of run energy.','#ff8a6a')}runUI()}}else{P.px+=dx/d*sp;P.py+=dy/d*sp}}
  const a=P.act;
  if(a&&a.t==='follow')followTick(a,dt);
@@ -1293,7 +1293,7 @@ function onSync(snap){const st=snap.val()||{},seen=new Set();
  for(const[k,e]of net.peers)if(!seen.has(k)){msg(`${pname(e)} has left the world.`,'#9fd3ff');net.peers.delete(k)}
  net.started=true;uiOnline()}
 function updPeers(dt){for(const e of net.peers.values()){const dx=e.q.x-e.rx,dy=e.q.y-e.ry,d=Math.hypot(dx,dy);if(d>4){e.rx=e.q.x;e.ry=e.q.y;e.mv=false;continue}
- const sp=4.6*dt;e.mv=d>.01;if(d<=sp){e.rx=e.q.x;e.ry=e.q.y}else{e.rx+=dx/d*sp;e.ry+=dy/d*sp}}
+ const sp=(d>1.3?6.4:3.2)*dt;e.mv=d>.01;if(d<=sp){e.rx=e.q.x;e.ry=e.q.y}else{e.rx+=dx/d*sp;e.ry+=dy/d*sp}}
  net.pt+=dt;if(net.pt>.1){net.pt=0;pushPres()}}
 const DO={hout:'woodcutting',mijn:'mining',vis:'fishing',kook:'cooking',gev:'fighting','':'walking around'};
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
@@ -2504,10 +2504,12 @@ function openChest(i){if(S.inv[i]!=='sea_chest')return;S.inv.splice(i,1);inc('ch
  dirty=true;uiInv();uiCoins();msg(`You prise open the sunken chest: ${c} coins${ex}!`,'#f2c14e')}
 /* ---------- Diving ---------- */
 const DV={a:null};let diveHud=null;
-function diveHudShow(a){if(!diveHud){diveHud=el('div');diveHud.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(6,34,58,.92);color:#bff0ff;padding:8px 12px;border-radius:12px;font:700 13px Nunito,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)';document.body.append(diveHud)}
- if(!a){diveHud.style.display='none';return}diveHud.style.display='flex';const p=Math.max(0,a.o2/a.max);
- diveHud.innerHTML=`<span>O₂</span><span style="width:110px;height:10px;background:#0a2a44;border-radius:6px;overflow:hidden;display:inline-block"><i style="display:block;height:100%;width:${(p*100).toFixed(0)}%;background:${p<.3?'#ff5a3a':'#5ac8ff'}"></i></span><span>${Math.ceil(a.o2)}s · bag: ${a.bag.length}</span>`;
- const b=el('button',null,'Surface');b.style.cssText='background:#2a9ad8;color:#fff;border:0;border-radius:8px;padding:4px 10px;font:800 12px Nunito,sans-serif;cursor:pointer';b.onclick=()=>stop();diveHud.append(b)}
+function diveHudShow(a){if(!diveHud){diveHud=el('div');diveHud.id='divehud';diveHud.style.cssText='position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:60;background:rgba(6,34,58,.92);color:#bff0ff;padding:8px 12px;border-radius:12px;font:700 13px Nunito,sans-serif;display:none;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:auto';
+  diveHud.innerHTML='<span>O₂</span><span style="width:110px;height:10px;background:#0a2a44;border-radius:6px;overflow:hidden;display:inline-block"><i style="display:block;height:100%;width:100%;background:#5ac8ff"></i></span><span class="dvt"></span>';
+  const b=el('button',null,'Surface');b.type='button';b.style.cssText='background:#2a9ad8;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:800 13px Nunito,sans-serif;cursor:pointer;min-height:32px;touch-action:manipulation';
+  const go=e=>{e.preventDefault();e.stopPropagation();if(DV.a&&P.act===DV.a)stop()};b.addEventListener('pointerdown',go);b.addEventListener('click',go);diveHud.addEventListener('pointerdown',e=>e.stopPropagation());diveHud.append(b);document.body.append(diveHud)}
+ if(!a){diveHud.style.display='none';return}diveHud.style.display='flex';const p=Math.max(0,a.o2/a.max),bar=diveHud.querySelector('i');bar.style.width=(p*100).toFixed(0)+'%';bar.style.background=p<.3?'#ff5a3a':'#5ac8ff';
+ diveHud.querySelector('.dvt').textContent=`${Math.ceil(a.o2)}s · bag: ${a.bag.length}`}
 function diveStart(o){const k=o.k.slice(5),D=DIVE[k];if(!D)return;if(lv('dive')<D.l){msg(`You need Diving level ${D.l} to dive at the ${D.n.toLowerCase()}.`,'#ff8a6a');return}
  const max=18+lv('dive')*.25;P.act={t:'dive',o,k,o2:max,max,bag:[],xp:0,tm:0,depth:0};DV.a=P.act;msg(`You dive into the ${D.n.toLowerCase()}. Surface before your air runs out, or you lose everything in your dive bag!`,'#5ac8ff');diveHudShow(P.act)}
 function diveTick(a,dt){P.acting=true;a.o2-=dt;a.tm+=dt;const D=DIVE[a.k];

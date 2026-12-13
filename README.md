@@ -453,7 +453,7 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - `::boss` toont waar en wanneer de volgende baas komt.
 
 ## Run / walk
-- Klik op 🚶/🏃 naast je levens, of druk op **R**. Rennen gaat bijna 2× zo snel, maar kost run energy (0,9% per tegel).
+- Klik op 🚶/🏃 naast je levens, of druk op **R**. Wandelen gaat 3 tegels per seconde, rennen precies dubbel zo snel (6 per seconde), maar kost run energy (0,9% per tegel).
 - Energy herstelt vanzelf, sneller als je stilstaat. Energy potion (Brewing 20, marshleaf + honeycomb, ook in de General Store) geeft +40%. Stamina potion (Brewing 52, bogroot + honey) vult tot 100% en halveert 3 minuten lang het verbruik.
 
 ## Owner en rangen
