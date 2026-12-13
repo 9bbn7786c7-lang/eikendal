@@ -492,3 +492,20 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 ## Overig
 - `::heal` vult nu ook je run energy aan.
 - De 3D-camera draait ongeveer half zo snel (muis, pijltjes en zoomen).
+
+## Auto retaliate
+- Met de knop **⚔ Auto** bovenaan zet je auto retaliate aan of uit. Staat hij aan (geel) en val je een monster aan terwijl je niets doet, dan vecht je automatisch terug. Uit: je doet niets terug.
+
+## Special attacks
+- Draag je een wapen met een special, dan zie je de knop **⚡**. Klik erop: je volgende aanval is de special. Je special energy vult zich vanzelf terug aan (1% per 3 seconden).
+- Dark bow – *Descent of Darkness* (55%): 2 donkere pijlen, 30% harder, minstens 8 per pijl.
+- Storm bow – *Lightning Volley* (65%): 3 pijlen tegelijk.
+- Abyssal whip – *Energy Drain* (50%): een zekere treffer, +10% run energy.
+- Granite maul – *Quick Smash* (50%): 2 klappen tegelijk.
+- Hydra fang – *Venom Bite* (50%): vergiftigt voor 5 × 4 schade.
+- Citadel blade – *Tidal Slash* (60%): raakt alle monsters naast je.
+- Ancient staff – *Ice Barrage* (50%): bevriest het doel 5 seconden.
+- Leaf-bladed sword – *Leaf Storm* (40%): 50% harder tegen slayer-monsters.
+- The Mighty Sword – *Mighty Roar* (25%): volledige genezing (alleen de owner).
+- **Rubber chicken** (nieuw, easy clue) – *SQUAWK!* (25%): geen schade, maar het doel staat 4 seconden verdoofd.
+- **Frying pan** (nieuw, hard clue) – *BONK!* (50%): een gegarandeerde max hit × 1,5.
