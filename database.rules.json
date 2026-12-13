@@ -101,6 +101,15 @@
           ".validate": "newData.hasChildren(['f','n','m']) && newData.child('m').isString() && newData.child('m').val().length <= 120 && newData.child('n').isString() && newData.child('n').val().length <= 16"
         }
       }
+    },
+    "pohinv": {
+      "$owner": {
+        ".read": "auth != null",
+        "$guest": {
+          ".write": "auth != null && auth.uid === $owner",
+          ".validate": "newData.isNumber()"
+        }
+      }
     }
   }
 }

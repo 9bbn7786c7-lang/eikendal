@@ -329,3 +329,20 @@ Het spel zelf is in het Engels.
 - **Monsters zijn niet gedeeld:** iedereen vecht tegen zijn eigen exemplaar.
 - **Valsspelen is mogelijk:** de browser houdt de levels bij.
 - **Limieten van het gratis Spark-abonnement:** maximaal 100 spelers tegelijk verbonden, 1 GB opslag en 10 GB dataverkeer per maand. Voor een groep vrienden is dat ruim genoeg.
+
+## Slayer Tower – verdiepingen
+- De Slayer Tower in Mortmire heeft nu 3 verdiepingen, verbonden met ladders (rechterklik: Climb-up / Climb-down).
+- Nieuwe slayer-monsters: Bloodveld (50), Spectre (60), Kurask (70), Nechryael (80) en Dark beast (90). Gargoyles en Abyssal demons zitten nu boven.
+- De Enchanted gem vertelt op welke verdieping je taakmonsters zitten.
+
+## Construction
+- Koop een **saw** in de General Store en laat bij **Sawmill Operator Holt** (naast het huisportaal in Oakvale) planken zagen van je logs.
+- Koop bij het **House portal** een huis voor 5000 coins. Ieder huis is een eigen, afgesloten plek.
+- Bouw kamers (Garden, Parlour, Kitchen, Workshop, Bedroom, Menagerie, Chapel, Portal room) en meubels met hammer + saw + planken.
+- Anderen kunnen alleen binnen op **uitnodiging**: Manage house → Invite. Ze krijgen een PM en kiezen bij het portaal *Visit*. Met *Lock house* trek je alle uitnodigingen in.
+- Meubels doen iets: stove = koken, bed = genezen, chest = bank, altar = extra prayer-xp, portals = teleport.
+
+## Petting
+- Tem dieren met het juiste voer (rechterklik → *Tame*): chicken (1), cat (5), rat (10), wolf (30), scorpion (45), basilisk (60), dragon (80).
+- Een huisdier volgt je (item → *Let it follow*); andere spelers zien het ook.
+- Leer trucjes in de **Menagerie** van je huis via het pet house: sit, paw, roll, fetch, play dead, hoop, dance en flip.
