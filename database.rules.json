@@ -120,6 +120,61 @@
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['u','tl']) && newData.child('u').isString() && newData.child('u').val().length <= 16 && newData.child('tl').isNumber()"
       }
+    },
+    "clans": {
+      ".read": "auth != null",
+      "$cid": {
+        ".write": "auth != null && ((!data.exists() && newData.child('o').val() === auth.uid && newData.child('m').child(auth.uid).val() === 'owner') || (data.child('o').val() === auth.uid && (!newData.exists() || newData.child('o').val() === auth.uid)))",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 20"
+        },
+        "tag": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{2,4}$/)"
+        },
+        "o": {
+          ".validate": "newData.isString()"
+        },
+        "m": {
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && !newData.exists() && data.val() !== 'owner') || (auth.uid === $uid && !data.exists() && newData.val() === 'member' && root.child('claninv/'+$uid+'/'+$cid).exists()) || (root.child('clans/'+$cid+'/m/'+auth.uid).val() === 'admin' && data.val() === 'member' && !newData.exists()))",
+            ".validate": "newData.val() === 'admin' || newData.val() === 'member' || newData.val() === 'owner'"
+          }
+        },
+        "mn": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || (root.child('clans/'+$cid+'/m/'+auth.uid).val() === 'admin' && !newData.exists()))",
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          }
+        }
+      }
+    },
+    "claninv": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$cid": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('clans/'+$cid+'/o').val() === auth.uid || root.child('clans/'+$cid+'/m/'+auth.uid).val() === 'admin')"
+        }
+      }
+    },
+    "clanchat": {
+      "$cid": {
+        ".read": "auth != null && root.child('clans/'+$cid+'/m/'+auth.uid).exists()",
+        ".write": "auth != null && root.child('clans/'+$cid+'/o').val() === auth.uid",
+        "$mid": {
+          ".write": "auth != null && !data.exists() && root.child('clans/'+$cid+'/m/'+auth.uid).exists()",
+          ".validate": "newData.hasChildren(['u','x','t']) && newData.child('u').val() === auth.uid && newData.child('x').isString() && newData.child('x').val().length <= 120"
+        }
+      }
+    },
+    "clanbank": {
+      "$cid": {
+        ".read": "auth != null && root.child('clans/'+$cid+'/m/'+auth.uid).exists()",
+        ".write": "auth != null && root.child('clans/'+$cid+'/o').val() === auth.uid",
+        "$item": {
+          ".write": "auth != null && root.child('clans/'+$cid+'/m/'+auth.uid).exists() && ((newData.exists() && (!data.exists() || newData.val() >= data.val())) || root.child('clans/'+$cid+'/m/'+auth.uid).val() === 'admin' || root.child('clans/'+$cid+'/m/'+auth.uid).val() === 'owner')",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000000000 && $item.length <= 40"
+        }
+      }
     }
   }
 }

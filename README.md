@@ -429,3 +429,10 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - Elke afgewerkte tier geeft coins en een xp-lamp: 2.000, 10.000 of 40.000 xp in een skill naar keuze.
 - Heb je alle hard-tiers af, dan krijg je de **Achievement diary cape**.
 - Tellers zoals "Kill 10 wolves" beginnen vanaf deze update te tellen.
+
+## Clans
+- In het Quests-tabblad, onder 🛡 Clan: richt een clan op voor 50.000 coins, met een naam en een tag van 2–4 letters. De tag staat boven je naam, bijvoorbeeld [OAK].
+- Rangen: **owner** (alles), **admin** (uitnodigen, members kicken, uit de bank halen) en **member**.
+- **Clanchat**: begin je chatbericht met `/`, bijvoorbeeld `/hallo allemaal`.
+- **Clanbank**: iedereen kan items en coins storten, alleen admins en de owner kunnen eruit halen. De beveiliging zit in de Firebase-regels.
+- Owner: "Disband" (twee keer klikken) verwijdert de clan, de bank en de chat.
