@@ -157,6 +157,14 @@ Gereedschap zit gewoon als item in je rugzak (geen vast vakje meer). Je kunt het
 - **Small fishing net** voor shrimps, **fishing rod** voor trout en salmon, **lobster pot** voor lobsters.
 - Nieuwe spelers beginnen met een bronze axe, bronze pickaxe en small net. Bestaande spelers krijgen hun oude gereedschap automatisch als items (in de bank als de rugzak vol is).
 
+## 3D-weergave (beta)
+
+Open **https://9bbn7786c7-lang.github.io/eikendal/?3d=1** (of druk op de knop **3D beta** rechtsboven). Het is hetzelfde spel met hetzelfde account; alleen de weergave is 3D. Met de knop **2D** ga je terug.
+
+- Camera: slepen om te draaien, scrollen of knijpen (pinch) om te zoomen, pijltjestoetsen werken ook. De camerastand wordt onthouden.
+- Klikken/tikken en rechtsklikken (lang drukken) werken zoals in 2D.
+- Heuvels, water, huizen met daken (verdwijnen als je binnen bent), schaduwen, mist, en een fakkel in de grot.
+
 ## Update: ranks, vrienden, GE 2.0, capes, cannon en arena
 
 **Commando's** — typ `::commands` voor een venster met alle commando's die jouw rank mag gebruiken.
