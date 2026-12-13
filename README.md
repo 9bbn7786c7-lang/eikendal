@@ -398,3 +398,18 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 
 ## Skillgids
 - Klik in het Skills-tabblad op een skill: je ziet een lijst van wat je op welk level kunt doen. Wat je nog niet kunt, is grijs.
+
+## Crafting
+- Koop een **ring mould** in de General Store. Aan een **furnace** maak je via "Make jewellery" ringen van gold bars met een sapphire, emerald, ruby of diamond, of met een pearl, coral of black pearl.
+- Van beeswax maak je **kaarsen**. Die heb je nodig om te graven in de donkere Ancient cave forge. Van 3 seashells maak je een **shell bracelet**.
+- **Enchant** (Magic + 1 law + 1 nature rune):
+  - sapphire → Ring of magic
+  - emerald → Ring of might
+  - ruby → Ring of fury
+  - diamond → Ring of wealth (zeldzame drops 15% vaker)
+  - black pearl → Ring of the tides (halve schade in de Tidal Caves)
+
+## Collection log, emotes, hiscores
+- In het **Quests**-tabblad staan knoppen voor de collection log (alle zeldzame vondsten), de hiscores en de emotes.
+- **Emotes**: gebruik de 😀-knop naast Say. Iedereen in de buurt ziet je emote. 3 emotes moet je vrijspelen: Flex (total level 500), Splash (Water cape) en Crown (volledig museum).
+- **Hiscores per skill**: kies een skill en zie de top 25 en je eigen rang.

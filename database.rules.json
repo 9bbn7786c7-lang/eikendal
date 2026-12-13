@@ -8,7 +8,7 @@
       ],
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.hasChildren(['u', 'd', 'tl']) && newData.child('u').isString() && newData.child('u').val().length <= 16 && newData.child('d').isString() && newData.child('d').val().length < 20000 && newData.child('tl').isNumber()"
+        ".validate": "newData.hasChildren(['u', 'd', 'tl']) && newData.child('u').isString() && newData.child('u').val().length <= 16 && newData.child('d').isString() && newData.child('d').val().length < 100000 && newData.child('tl').isNumber()"
       }
     },
     "online": {
@@ -109,6 +109,16 @@
           ".write": "auth != null && auth.uid === $owner",
           ".validate": "newData.isNumber()"
         }
+      }
+    },
+    "hi": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "tl"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['u','tl']) && newData.child('u').isString() && newData.child('u').val().length <= 16 && newData.child('tl').isNumber()"
       }
     }
   }
