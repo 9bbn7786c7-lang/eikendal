@@ -509,3 +509,5 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - The Mighty Sword – *Mighty Roar* (25%): volledige genezing (alleen de owner).
 - **Rubber chicken** (nieuw, easy clue) – *SQUAWK!* (25%): geen schade, maar het doel staat 4 seconden verdoofd.
 - **Frying pan** (nieuw, hard clue) – *BONK!* (50%): een gegarandeerde max hit × 1,5.
+- **Grotere Castle Wars-kaart:** elk kasteel heeft een slotgracht met één brug naar de poort. De vlag staat in een binnenburcht met een deur aan de achterkant. In het midden stroomt een rivier met maar 2 bruggen (helemaal boven en onder), plus rotsen. Van je spawn naar de vijandelijke vlag is ongeveer 150 tegels.
+- **Voorraadtafel** in elk kasteel: *Castle ration* (heelt 25) en *Castle bandage* (heelt 10, +30% run energy). Dit eten bestaat alleen in Castle Wars en verdwijnt uit je inventory en bank zodra je vertrekt, het spel eindigt of je opnieuw inlogt.
