@@ -346,3 +346,12 @@ Het spel zelf is in het Engels.
 - Tem dieren met het juiste voer (rechterklik → *Tame*): chicken (1), cat (5), rat (10), wolf (30), scorpion (45), basilisk (60), dragon (80).
 - Een huisdier volgt je (item → *Let it follow*); andere spelers zien het ook.
 - Leer trucjes in de **Menagerie** van je huis via het pet house: sit, paw, roll, fetch, play dead, hoop, dance en flip.
+
+## Droprates
+Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
+- items van 300–1000 coins: max 1/32
+- 1000–5000: 1/96
+- 5000–20.000: 1/200
+- 20.000–100.000: 1/400
+- vanaf 100.000 (Abyssal whip, Dark bow, Ancient staff): 1/600
+- runite, dragon ore en rune bars: 1/24

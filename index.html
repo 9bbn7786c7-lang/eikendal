@@ -2511,6 +2511,10 @@ const hint=document.createElement('div');hint.className='g3hint';hint.textConten
 })().catch(e=>{console.error(e);try{msg('3D could not start: '+e.message+'. Showing the normal 2D game.','#ff8a6a')}catch(x){}});}
 if(IS3D)start3D();
 {const b=document.createElement('a');b.className='g3btn';b.href=location.pathname+(IS3D?'?2d=1':'?3d=1');b.textContent=IS3D?'2D view':'3D view';b.title=IS3D?'Switch to the classic 2D view':'Switch to the 3D view';const h=document.querySelector('header');if(h)h.append(b)}
+/* ---------- drop balance: valuable loot must be earned ---------- */
+{const ore={runite:24,dragonore:24,runebar:24};
+ const rate=(id,v)=>ore[id]||(v>=100000?600:v>=20000?400:v>=5000?200:v>=1000?96:v>=300?32:0);
+ for(const k in MON)for(const d of MON[k].drop){const it=IT[d[1]];if(!it||d[1]==='coins')continue;const r=rate(d[1],it.v||0);if(r&&d[0]>1/r)d[0]=1/r}}
 /* ---------- Start ---------- */
 uiInv();uiSk();uiCoins();uiOnline();uiMagic();uiEq();uiQuests();dirty=false;
 boot();
