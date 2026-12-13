@@ -379,7 +379,7 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - Pluk wilde kruiden: Marshleaf (1) in Mortmire en Oakvale, Bogroot (15) in het moeras, Tidegrass (30) bij Sandport.
 - Klik op een kruid of kies *Brew*. Je hebt ook een vial of water nodig (General store / Mortmire Supplies). Brouwen kan 1 / 5 / X / All tegelijk.
 - Potions: Attack (1), Defence (15), Healing (30), en de zeldzame Super attack (45), Tide potion (65, halve schade van zeewezens in de Tidal Caves) en Dragon brew (85).
-- De zeldzame kruiden (Sunpetal, Moonbloom, Dragonvine) groeien alleen in het **herb patch** in je tuin (Construction 20). Plant er een zeldzaam zaadje: na 20 minuten oogst je, ook als je offline bent. Zaadjes vind je met Diving en Archaeology. Zeldzame potions hebben ook honing nodig.
+- De zeldzame kruiden (Sunpetal, Moonbloom, Dragonvine) groeien alleen in het **herb patch** in je tuin (Construction 20). Plant er een zeldzaam zaadje: na 2 uur (120 minuten) oogst je, ook als je offline bent. Zaadjes vind je met Diving en Archaeology. Zeldzame potions hebben ook honing nodig.
 
 ## Diving
 - Er zijn 4 duikplekken (bubbels in het water): Shallow reef (1) bij Sandport, Kelp forest (25) bij Willowmere, Coral reef (50) bij het eiland en Abyssal trench (75) bij Dunestead.

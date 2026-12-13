@@ -2322,13 +2322,13 @@ function startBrew(p,n){close();stop();P.act={t:'brew',p,n,tm:0};msg(`You start 
 function brewTick(a,dt){P.acting=true;a.tm+=dt;if(a.tm<1.8)return;a.tm=0;const p=a.p,need={[p.herb]:1,vial:1};if(p.sec)need[p.sec]=1;
  if(!canMake(need)){msg('You have run out of ingredients.');stop();return}for(const k in need)takeN(k,1);S.inv.push(p.id);gain('brew',p.xp);fl(P.px,P.py-.5,`+${p.xp} xp`,SK.brew.c);uiInv();dirty=true;if(--a.n<=0){msg('You finish brewing.');stop()}}
 /* herb patch (garden) */
-const GROW=20*60*1000;
+const GROW=120*60*1000;
 function herbPatchUI(o){if(S.inHouse!==net.uid){msg("That's not your herb patch.");return}const L=lv('brew'),pt=S.patch,rows=[el('h2',null,'Herb patch')];
  if(pt&&SEEDS[pt.seed]){const sd=SEEDS[pt.seed],left=pt.t+GROW-Date.now();if(left>0)rows.push(el('p','note',`${IT[sd.herb].n} is growing. Ready in about ${Math.ceil(left/60000)} minute${left>60000?'s':''}.`));
   else{const b=el('button','pri',`Harvest ${IT[sd.herb].n.toLowerCase()}`);b.onclick=()=>{const n=3+(Math.random()*4|0)+Math.floor(L/40);const r=give(sd.herb,n);S.patch=null;gain('brew',sd.xp);dirty=true;uiInv();close();msg(`You harvest ${n} ${IT[sd.herb].n.toLowerCase()}${r[1]?` (${r[1]} went to your bank)`:''}.`,'#9fe07a')};rows.push(b)}}
- else{rows.push(el('p','note','Plant a rare seed. It grows in 20 minutes, even while you are offline. Rare seeds come from diving and archaeology.'));
+ else{rows.push(el('p','note','Plant a rare seed. It grows in 2 hours, even while you are offline. Rare seeds come from diving and archaeology.'));
   for(const s in SEEDS){const sd=SEEDS[s],n=stackCount(s),d=el('div','row'),ic=el('div','ic');ic.innerHTML=ico(s);const nm=el('div','nm',IT[s].n);nm.append(el('small',null,`Brewing ${sd.l} · grows ${IT[sd.herb].n.toLowerCase()} · you have ${n}`));
-   const b=el('button',null,'Plant');b.disabled=n<1||L<sd.l;b.onclick=()=>{stackTake(s,1);S.patch={seed:s,t:Date.now()};gain('brew',Math.round(sd.xp/3));dirty=true;uiInv();close();msg(`You plant a ${IT[s].n.toLowerCase()}. Come back in 20 minutes.`,'#9fe07a')};d.append(ic,nm,b);rows.push(d)}}
+   const b=el('button',null,'Plant');b.disabled=n<1||L<sd.l;b.onclick=()=>{stackTake(s,1);S.patch={seed:s,t:Date.now()};gain('brew',Math.round(sd.xp/3));dirty=true;uiInv();close();msg(`You plant a ${IT[s].n.toLowerCase()}. Come back in 2 hours.`,'#9fe07a')};d.append(ic,nm,b);rows.push(d)}}
  const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
 /* ---------- Beekeeping ---------- */
 function collectHive(o){if(S.inHouse!==net.uid){msg("Those aren't your bees.");return}const now=Date.now(),cap=o.fe==='hive2'?20:10,iv=8*60000*(1-lv('bee')/150);
