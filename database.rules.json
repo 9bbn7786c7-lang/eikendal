@@ -209,6 +209,25 @@
           }
         }
       }
+    },
+    "cw": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "teams": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','tm']) && (newData.child('tm').val() === 'red' || newData.child('tm').val() === 'blue')"
+        }
+      }
+    },
+    "cwhit": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$hid": {
+          ".write": "auth != null && (!data.exists() || auth.uid === $uid)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['d','n','t']) && newData.child('d').isNumber() && newData.child('d').val() >= 0 && newData.child('d').val() <= 60)"
+        }
+      }
     }
   }
 }

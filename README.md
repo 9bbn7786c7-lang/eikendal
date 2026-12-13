@@ -480,3 +480,15 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 
 ## ::items
 - De owner-lijst toont nu altijd alle items, ook nieuw toegevoegde (zoeken kan nog steeds). Elk verhandelbaar item heeft automatisch een noted-versie.
+
+## Castle Wars
+- In Ironhold staat het kasteelportaal, met **Lanthus** ernaast. Kies *Join a team*: je komt automatisch in het kleinste team, rood of blauw.
+- Het spel start zodra beide teams een speler hebben, en duurt 10 minuten.
+- Pak de vijandelijke vlag en breng die naar je eigen vlaggenstok. Dat telt alleen als je eigen vlag thuis staat.
+- Vijandelijke spelers val je aan met rechterklik → *Attack*. Wie sterft, laat de vlag vallen. Een gevallen vlag van je eigen team breng je terug door erop te klikken. Sterven in Castle Wars is veilig.
+- Boven je hoofd staat 🔴 of 🔵, en 🚩 als je de vlag draagt. Bovenaan zie je de score en de resterende tijd.
+- Winnaars krijgen 2 tickets, verliezers en gelijkspel 1. Die wissel je bij Lanthus in voor de Castle hood (10), de Castle cape (20) en de Decorative helm (35).
+
+## Overig
+- `::heal` vult nu ook je run energy aan.
+- De 3D-camera draait ongeveer half zo snel (muis, pijltjes en zoomen).
