@@ -363,3 +363,11 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 
 ## Owner
 - `::maxhouse` bouwt je huis volledig uit met alle kamers en de beste meubels.
+- `::mighty` geeft **The Mighty Sword**: alleen de owner kan dat zwaard dragen, en elk monster dat hij ermee raakt is in één klap dood.
+
+## Tidal Caves – Water cape
+- De ingang (een draaikolk) ligt in Mortmire, met **Tide Keeper Nerissa** ernaast.
+- Je vecht alleen, in je eigen arena: 16 waves van tide crabs, sea eels, stinging jellies, naga warriors en sea serpents.
+- Wave 16 is de **Leviathan** (lvl 350). Hij valt van ver aan met waterstralen. Onder de helft van zijn hp komen 3 Tidekin die hem genezen, dus dood die eerst.
+- Als je wint, krijg je de **Water cape** (+12 def, +4 atk/magic/ranged) en 10.000 coins. Daarna geeft elke nieuwe overwinning 25.000 coins.
+- Sterf je, dan verlies je niets, maar je begint opnieuw bij wave 1. Vertrekken via de uitgang stopt de run.
