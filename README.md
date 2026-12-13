@@ -436,3 +436,11 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - **Clanchat**: begin je chatbericht met `/`, bijvoorbeeld `/hallo allemaal`.
 - **Clanbank**: iedereen kan items en coins storten, alleen admins en de owner kunnen eruit halen. De beveiliging zit in de Firebase-regels.
 - Owner: "Disband" (twee keer klikken) verwijdert de clan, de bank en de chat.
+
+## Verhaalquests (📖 in het Quests-tabblad)
+1. **The Honey Thief** (Baker Bram, Oakvale): cave goblins stalen zijn honingpot. Versla ze tot je de pot vindt, die blijkt gebarsten. Breng 2 honing en 2 beeswax. Beloning: honey cake, Beekeeping- en Cooking-xp.
+2. **The Drowned Bell** (Harbourmaster Nell, Sandport; Diving 10): duik op het rif naar de klepel. Smith Garrick repareert hem met 2 iron bars, daarna breng je hem terug.
+3. **Bog Fever** (Granny Willow; Brewing 15): Witch Morwen kent de remedie en vraagt bogroot, een vial en een spinnenoog. Zij brouwt de cure, jij brengt die naar Granny.
+4. **The Lost Expedition** (Curator Edda; Archaeology 20): doorzoek het verlaten kamp bij de woestijntombe. Schorpioenen hebben de kaart van Pip gestolen. Graaf met je trowel op de X bij Dunestead, geef Pip brood en breng het dagboek terug. Beloning: **Golden trowel**.
+5. **A Ring for a Lady** (Captain Roderick; Crafting 34): maak een ruby ring, breng een liefdesbrief naar Lady Elena in Highkeep en breng haar antwoord terug.
+- Samen 12 extra quest points. De Quest cape vraagt nu ook deze quests.
