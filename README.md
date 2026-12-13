@@ -343,7 +343,7 @@ Het spel zelf is in het Engels.
 - Meubels doen iets: stove = koken, bed = genezen, chest = bank, altar = extra prayer-xp, portals = teleport.
 
 ## Petting
-- Tem dieren met het juiste voer (rechterklik → *Tame*): chicken (1), cat (5), rat (10), wolf (30), scorpion (45), basilisk (60), dragon (80).
+- Huisdieren koop je bij **Pet Keeper Mira** naast het huisportaal in Oakvale: chicken (Petting 1, 500), cat (5, 2.500), rat (10, 5.000), wolf (30, 25.000), scorpion (45, 75.000), basilisk (60, 200.000), dragon (80, 1.000.000). Je kunt elk huisdier maar één keer hebben.
 - Een huisdier volgt je (item → *Let it follow*); andere spelers zien het ook.
 - Leer trucjes in de **Menagerie** van je huis via het pet house: sit, paw, roll, fetch, play dead, hoop, dance en flip.
 
@@ -355,3 +355,11 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - 20.000–100.000: 1/400
 - vanaf 100.000 (Abyssal whip, Dark bow, Ancient staff): 1/600
 - runite, dragon ore en rune bars: 1/24
+
+## Carpentry
+- Bouw een **workbench** in de Workshop van je huis (Wooden: Construction 15, Oak: 35 en 10% sneller).
+- Klik op de werkbank of kies *Saw* op logs in je inventory en zaag 1 / 5 / X / All. Je hebt een saw nodig.
+- Logs → plank (Carpentry 1), oak (15), yew (50), magic (75). Hoe hoger je level boven het vereiste level, hoe sneller je zaagt (tot 4× sneller).
+
+## Owner
+- `::maxhouse` bouwt je huis volledig uit met alle kamers en de beste meubels.
