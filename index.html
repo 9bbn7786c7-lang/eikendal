@@ -682,7 +682,7 @@ for(const id of['plank','oak_plank','yew_plank','magic_plank'])IT[id+'_noted']={
 const SAWM=[['log','plank',20],['oaklog','oak_plank',60],['yewlog','yew_plank',300],['magiclog','magic_plank',1000]];
 /* pets */
 const TAME={chicken:{l:1,xp:15,food:['bread','cake'],pet:'pet_chick'},cat:{l:5,xp:25,food:['rshrimp','rtrout','rsalmon'],pet:'pet_cat'},rat:{l:10,xp:35,food:['bread','cake'],pet:'pet_rat'},
- wolf:{l:30,xp:90,food:['rchicken','chicken'],pet:'pet_wolf'},scorpion:{l:45,xp:140,food:['cake'],pet:'pet_scorpion'},basilisk:{l:60,xp:220,food:['rlobster','lobster'],pet:'pet_basilisk'},dragon:{l:80,xp:500,food:['rlobster','lobster'],pet:'pet_dragon'}};
+ wolf:{l:30,xp:90,food:['rchicken','chicken'],pet:'pet_wolf'},scorpion:{l:45,xp:140,food:['cake'],pet:'pet_scorpion'},basilisk:{l:60,xp:220,food:['rlobster','lobster'],pet:'pet_basilisk'},dragon:{l:99,xp:500,food:['rlobster','lobster'],pet:'pet_dragon'}};
 const PETM={};for(const k in TAME){const id=TAME[k].pet;PETM[id]=k;IT[id]={n:`Pet ${MON[k].n.toLowerCase().replace('giant ','').replace('stray ','').replace('desert ','')}`,c:'#ff8ad0',v:0,pet:k,untr:1}}
 const TRICKS=[['sit','Sit',1,8],['paw','Give paw',10,15],['roll','Roll over',20,25],['fetch','Fetch',35,40,'feeder'],['dead','Play dead',50,60],['hoop','Jump through hoop',60,85,'hoop'],['dance','Dance',75,110],['flip','Backflip',90,160]];
 /* house rooms & furniture */
@@ -821,7 +821,7 @@ const logA=[];
 function msg(t,c){logA.push([t,c]);if(logA.length>40)logA.shift();const L=$('#log');L.replaceChildren(...logA.map(([t,c])=>{const p=document.createElement('p');p.textContent=t;if(c)p.style.color=c;return p}));L.scrollTop=1e9}
 let lvT;
 function banner(t,ms){const e=$('#lvl');e.textContent=t;e.classList.add('on');clearTimeout(lvT);lvT=setTimeout(()=>e.classList.remove('on'),ms||2600)}
-function gain(k,a){if(k!=='pet'&&S.follow&&petTame(S.follow))a*=1.03;const o=lv(k);S.xp[k]=Math.min(XP[99]*1.2,S.xp[k]+a);const n=lv(k);dirty=true;if(n>o){if(k==='lev')S.hp+=n-o;banner(`${SK[k].n}: level ${n}!`);msg(`Congratulations! Your ${SK[k].n} level is now ${n}.`,'#f2c14e')}uiSk()}
+function gain(k,a){if(k==='pet'&&S.follow&&petTame(S.follow))a*=1.1;const o=lv(k);S.xp[k]=Math.min(XP[99]*1.2,S.xp[k]+a);const n=lv(k);dirty=true;if(n>o){if(k==='lev')S.hp+=n-o;banner(`${SK[k].n}: level ${n}!`);msg(`Congratulations! Your ${SK[k].n} level is now ${n}.`,'#f2c14e')}uiSk()}
 const full=()=>usedSlots()>=28;
 function add(id){if(IT[id]&&IT[id].stack){stackAdd(id,1);return true}if(full()){msg('Your inventory is full.','#ff8a6a');return false}S.inv.push(id);dirty=true;uiInv();return true}
 const floats=[];
@@ -884,7 +884,8 @@ function hitM(m,sp,rw,cn){const d=MON[m.k],L=lv('gev'),hb=slayB(m.k);let dmg;
   bolts.push({x0:P.px,y0:P.py,x1:m.px,y1:m.py,a:0,c:sp.id==='wind'?'#dff3ff':'#ff7a2a'});gain('mag',sp.xp+dmg*2);uiMagic()}
  else{const wb=wearAtk(),acc=clamp((.55+(L+wb-d.def)*.022)*hb,.12,.95),mx=Math.floor((1+Math.floor(L/5)+Math.floor(wb/3))*hb);dmg=Math.random()<acc?1+Math.floor(Math.random()*mx):0;dmg=Math.min(dmg,m.hp);if(dmg)gain('gev',dmg*4)}
  if(!sp&&!rw&&cn===undefined&&net.admin&&S.wear&&S.wear.weapon==='mighty_sword')dmg=m.hp;
- m.hp-=dmg;splat(m.px,m.py,dmg);if(dmg)gain('lev',Math.round(dmg*1.33));m.f=true;
+ m.hp-=dmg;splat(m.px,m.py,dmg);
+ if(S.follow==='pet_dragon'&&cn===undefined&&m.hp>0){const r=Math.random(),pd=Math.min(m.hp,r<.75?1+(Math.random()*2|0):r<.96?3+(Math.random()*2|0):5);m.hp-=pd;splat(m.px+.35,m.py-.35,pd);bolts.push({x0:PET.x,y0:PET.y,x1:m.px,y1:m.py,a:0,c:'#ff7a2a'})}if(dmg)gain('lev',Math.round(dmg*1.33));m.f=true;
  if(m.hp<=0){m.dead=1;m.rt=d.resp;m.f=false;m.ag=false;if(P.act&&P.act.m===m)stop();qKill(m.k);slayKill(m.k);msg(`You defeated the ${d.n.toLowerCase()}.`,'#cfe8b0');
   let dropped=0;const drops=[];for(const[c,it,a,b]of d.drop)if(Math.random()<c){const n=a?a+Math.floor(Math.random()*(b-a+1)):1;drops.push([it.startsWith('rune:')?RID(it.slice(5)):it,n])}
   if(d.lvl>=8&&!m.wave&&Math.random()<.06){const g=Math.random();drops.push([g<.6?'sapphire':g<.85?'emerald':g<.97?'ruby':'diamond',1])}
@@ -1256,7 +1257,7 @@ const CM=$('#cmenu');
 function hideMenu(){CM.hidden=true}
 function walkHere(tx,ty){stop();P.path.length&&(P.path=[P.path[0]]);if(walk(tx,ty)){if(goTo((x,y)=>x===tx&&y===ty))P.mk={x:tx,y:ty,a:0}}else goTo(adjG(tx,ty))}
 function openMenu(cx,cy,t){if(!inb(t[0],t[1]))return;const[tx,ty]=t,opts=[];
- if(S.follow&&Math.round(PET.x)===tx&&Math.round(PET.y)===ty){const id=S.follow,nm=`${IT[id].n} (${petTame(id)?'tame':`tameness ${(S.ptame||{})[id]||0}%`})`;if(!petTame(id))opts.push(['Feed',nm,feedPet]);opts.push(['Pick up',nm,pickupPet],['Examine',nm,()=>msg(petTame(id)?`Your tame ${IT[id].n.toLowerCase()}. It knows ${((S.ptr||{})[id]||[]).length} tricks and gives you 3% bonus xp.`:`It still needs taming. Feed it ${TAME[PETM[id]].food.map(f=>IT[f].n.toLowerCase()).join(' or ')}.`)])}
+ if(S.follow&&Math.round(PET.x)===tx&&Math.round(PET.y)===ty){const id=S.follow,nm=`${IT[id].n} (${petTame(id)?'tame':`tameness ${(S.ptame||{})[id]||0}%`})`;if(!petTame(id))opts.push(['Feed',nm,feedPet]);opts.push(['Pick up',nm,pickupPet],['Examine',nm,()=>msg(petTame(id)?`Your tame ${IT[id].n.toLowerCase()}. It knows ${((S.ptr||{})[id]||[]).length} tricks and gives you 10% bonus Petting xp.${id==='pet_dragon'?' It breathes fire at whatever you attack.':''}`:`It still needs taming. Feed it ${TAME[PETM[id]].food.map(f=>IT[f].n.toLowerCase()).join(' or ')}.`)])}
  for(const e of net.peers.values())if(Math.round(e.rx)===tx&&Math.round(e.ry)===ty&&(e.q.hs||'')===(S.inHouse||S.inWave||'')){const n=pname(e);
   if(S.duel&&S.duel.opp===e.key)opts.push(['Fight',n,()=>{stop();P.act={t:'pvp',rp:0};P.at=.3}]);
   opts.push(['Follow',n,()=>follow(e.key)],['Trade with',n,()=>tradeWith(e)]);if(!S.duel&&inLobby(P.x,P.y)&&inLobby(e.q.x,e.q.y))opts.push(['Challenge',n,()=>tradeWith(e,1)])}
@@ -2186,8 +2187,8 @@ function dropPet(i){const id=S.inv[i];if(!id||!IT[id].pet)return;const old=S.fol
 function pickupPet(){const id=S.follow;if(!id)return;if(full()){msg('Your inventory is full.');return}S.inv.push(id);S.follow=null;dirty=true;uiInv();pushPres(true);msg(`You pick up your ${IT[id].n.toLowerCase()}.`)}
 function feedPet(){const id=S.follow;if(!id)return;const k=PETM[id],T=TAME[k];S.ptame=S.ptame||{};if(petTame(id)){msg(`Your ${IT[id].n.toLowerCase()} is already tame. Teach it tricks in your house.`);return}
  const fi=S.inv.findIndex(i=>T.food.includes(i));if(fi<0){msg(`Your ${IT[id].n.toLowerCase()} only eats ${T.food.map(f=>IT[f].n.toLowerCase()).join(' or ')}.`,'#ff8a6a');return}
- const food=S.inv[fi];S.inv.splice(fi,1);const add=10+Math.floor(lv('pet')/6);S.ptame[id]=Math.min(100,(S.ptame[id]||0)+add);const xp=Math.max(3,Math.round(T.xp/3));gain('pet',xp);PET.trick='flip';PET.tt=.8;fl(PET.x,PET.y-.5,`+${xp} xp`,SK.pet.c);
- if(petTame(id)){banner('Your pet is tame!');msg(`Your ${IT[id].n.toLowerCase()} is now tame! While it follows you, you get 3% bonus xp in every other skill. Teach it tricks in your house's Menagerie.`,'#ff8ad0')}
+ const food=S.inv[fi];S.inv.splice(fi,1);const add=2;S.ptame[id]=Math.min(100,(S.ptame[id]||0)+add);const xp=Math.max(3,Math.round(T.xp/3));gain('pet',xp);PET.trick='flip';PET.tt=.8;fl(PET.x,PET.y-.5,`+${xp} xp`,SK.pet.c);
+ if(petTame(id)){banner('Your pet is tame!');msg(`Your ${IT[id].n.toLowerCase()} is now tame! While it follows you, you get 10% bonus Petting xp. Teach it tricks in your house's Menagerie.`,'#ff8ad0')}
  else msg(`Your ${IT[id].n.toLowerCase()} happily eats the ${IT[food].n.toLowerCase()}. Tameness: ${S.ptame[id]}%.`,'#ff8ad0');dirty=true;uiInv()}
 function togglePet(id){if(S.follow===id){S.follow=null;msg('Your pet goes back in your backpack.')}else{S.follow=id;msg(`Your ${IT[id].n.toLowerCase()} follows you around.`,'#ff8ad0')}PET.x=P.px;PET.y=P.py;dirty=true;pushPres(true)}
 const PET={x:0,y:0,trick:null,tt:0};
