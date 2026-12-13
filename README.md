@@ -459,3 +459,12 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 ## Owner en rangen
 - `::quests` voltooit alle quests, `::diaries` alle diaries, `::spawnboss` laat meteen een wereldbaas verschijnen.
 - Nieuwe rang **streamer** met icoon 🎥 (paars), zonder extra rechten: `::rank <naam> streamer`.
+
+## Earth cape, Wind cape en Elemental cape
+- **Stone Hollow** (bij de mijn, Stonewarden Brom): 16 waves van rock golems, giant moles, scarab swarms, earth warriors en stone giants, met als eindbaas de **Earth Titan**. Je hebt de Water cape nodig om binnen te mogen.
+- **Sky Spire** (bij Highkeep, Windcaller Aeris): storm gulls, harpies, wind spirits, griffins en thunderbirds, met als eindbaas de **Tempest**. Je hebt de Earth cape nodig.
+- Elke eindbaas valt van ver aan en krijgt onder de helft van zijn levens genezers.
+- Draag je de Water, Earth en Wind cape in je inventory, dan kies je *Combine* om ze samen te voegen tot de **Elemental cape** (def +18, atk/magic/ranged +7).
+
+## Huisdier-iconen
+- Elk huisdier heeft een eigen getekend icoon in de inventory en in de dierenwinkel.
