@@ -413,3 +413,19 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - In het **Quests**-tabblad staan knoppen voor de collection log (alle zeldzame vondsten), de hiscores en de emotes.
 - **Emotes**: gebruik de 😀-knop naast Say. Iedereen in de buurt ziet je emote. 3 emotes moet je vrijspelen: Flex (total level 500), Splash (Water cape) en Crown (volledig museum).
 - **Hiscores per skill**: kies een skill en zie de top 25 en je eigen rang.
+
+## Clue scrolls
+- Monsters vanaf level 5 droppen soms een clue scroll: **easy** (1/55) of, vanaf monsterlevel 40, **hard** (1/70). Je kunt er maar één tegelijk hebben.
+- Lees de scroll voor de volgende stap. Er zijn 4 soorten stappen:
+  - graven met een trowel bij een plek uit een raadsel
+  - praten met een NPC
+  - een emote doen op een plek
+  - (hard) een monster verslaan
+- De beloningskist bevat coins en runes, cosmetische hoeden (bandana, beret, boater, masker, Robin hood hat, kapiteinshoed, top hat) en capes. Bij een hard clue is er 1/250 kans op een **partyhat**; de hele server krijgt dan een melding. Soms krijg je een nieuwe emote (Jig, Fireworks).
+- Hoeden zie je echt op je hoofd, in 2D en 3D, en andere spelers zien ze ook.
+
+## Achievement diaries
+- In het Quests-tabblad, onder 📜 Diaries: 5 steden (Oakvale, Highkeep, Sandport, Mortmire en Dunestead), elk met een easy-, medium- en hard-tier.
+- Elke afgewerkte tier geeft coins en een xp-lamp: 2.000, 10.000 of 40.000 xp in een skill naar keuze.
+- Heb je alle hard-tiers af, dan krijg je de **Achievement diary cape**.
+- Tellers zoals "Kill 10 wolves" beginnen vanaf deze update te tellen.
