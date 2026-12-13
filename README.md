@@ -444,3 +444,18 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 4. **The Lost Expedition** (Curator Edda; Archaeology 20): doorzoek het verlaten kamp bij de woestijntombe. Schorpioenen hebben de kaart van Pip gestolen. Graaf met je trowel op de X bij Dunestead, geef Pip brood en breng het dagboek terug. Beloning: **Golden trowel**.
 5. **A Ring for a Lady** (Captain Roderick; Crafting 34): maak een ruby ring, breng een liefdesbrief naar Lady Elena in Highkeep en breng haar antwoord terug.
 - Samen 12 extra quest points. De Quest cape vraagt nu ook deze quests.
+
+## Wereldbazen
+- Elke 2 uur verschijnt er een wereldbaas, beurtelings **Bog Hydra** (Mortmire), **Sand Colossus** (woestijn bij Dunestead) en **Storm Wyrm** (pine forest bij Highkeep). Iedereen krijgt een melding, en na 30 minuten verdwijnt de baas weer.
+- De levens van de baas worden gedeeld: alle spelers vechten tegen dezelfde baas.
+- Na de kill krijgt iedereen met minstens 30 schade loot, en hoe meer schade, hoe meer coins. Wie 25% of meer deed, krijgt een extra roll, en de MVP ook.
+- Unieke drops (1/40 per roll): Hydra fang, Colossus shield, Storm bow.
+- `::boss` toont waar en wanneer de volgende baas komt.
+
+## Run / walk
+- Klik op 🚶/🏃 naast je levens, of druk op **R**. Rennen gaat bijna 2× zo snel, maar kost run energy (0,9% per tegel).
+- Energy herstelt vanzelf, sneller als je stilstaat. Energy potion (Brewing 20, marshleaf + honeycomb, ook in de General Store) geeft +40%. Stamina potion (Brewing 52, bogroot + honey) vult tot 100% en halveert 3 minuten lang het verbruik.
+
+## Owner en rangen
+- `::quests` voltooit alle quests, `::diaries` alle diaries, `::spawnboss` laat meteen een wereldbaas verschijnen.
+- Nieuwe rang **streamer** met icoon 🎥 (paars), zonder extra rechten: `::rank <naam> streamer`.

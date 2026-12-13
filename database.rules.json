@@ -76,7 +76,7 @@
       ".read": "auth != null",
       "$uid": {
         ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
-        ".validate": "newData.isString() && (newData.val() === 'moderator' || newData.val() === 'donator')"
+        ".validate": "newData.isString() && (newData.val() === 'moderator' || newData.val() === 'donator' || newData.val() === 'streamer')"
       }
     },
     "mutes": {
@@ -175,6 +175,26 @@
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000000000 && $item.length <= 40"
         }
       }
+    },
+    "boss": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "hp": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+      },
+      "k": {
+        ".validate": "newData.isString() && newData.val().length <= 20"
+      },
+      "dmg": {
+        "$uid": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+        }
+      }
+    },
+    "news": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".validate": "newData.hasChildren(['text','t']) && newData.child('text').isString() && newData.child('text').val().length <= 120"
     }
   }
 }
