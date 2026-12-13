@@ -1010,9 +1010,9 @@ function hitM(m,sp,rw,cn){const d=MON[m.k],L=lv('gev'),hb=slayB(m.k);let dmg;
   bolts.push({x0:P.px,y0:P.py,x1:m.px,y1:m.py,a:0,c:sp.id==='wind'?'#dff3ff':'#ff7a2a'});gain('mag',sp.xp+dmg*2);uiMagic()}
  else{const wb=wearAtk(),acc=clamp((.55+(L+wb-d.def)*.022)*hb,.12,.95),mx=Math.floor((1+Math.floor(L/5)+Math.floor(wb/3))*hb);dmg=Math.random()<acc?1+Math.floor(Math.random()*mx):0;dmg=Math.min(dmg,m.hp);if(dmg)gain('gev',dmg*4)}
  if(SPX.fixed!==undefined)dmg=Math.min(m.hp,SPX.fixed);else if(SPX.mul!==undefined){if(SPX.sure&&dmg<1)dmg=1+Math.floor(Math.random()*meleeMax());dmg=Math.min(m.wb||m.rd?1e9:m.hp,Math.max(SPX.min||0,Math.floor(dmg*SPX.mul)))}if(SPX.mul===0)dmg=0;
+ if(!rw&&cn===undefined&&net.admin&&S.wear&&S.wear.weapon==='mighty_sword')dmg=m.wb?Math.max(1,Math.ceil(+(WB.node&&WB.node.hp)||m.hp)):m.rd?Math.max(1,Math.ceil((+(RD.node&&RD.node.mob&&RD.node.mob[m.rd]&&RD.node.mob[m.rd].hp)||m.hp*m.mult)/m.mult)):m.hp;
  if(m.wb){wbHit(m,dmg);return}
  if(m.rd){raidHit(m,dmg);return}
- if(!sp&&!rw&&cn===undefined&&net.admin&&S.wear&&S.wear.weapon==='mighty_sword')dmg=m.hp;
  m.hp-=dmg;splat(m.px,m.py,dmg);
  if(S.follow==='pet_dragon'&&cn===undefined&&m.hp>0){const r=Math.random(),pd=Math.min(m.hp,r<.75?1+(Math.random()*2|0):r<.96?3+(Math.random()*2|0):5);m.hp-=pd;splat(m.px+.35,m.py-.35,pd);bolts.push({x0:PET.x,y0:PET.y,x1:m.px,y1:m.py,a:0,c:'#ff7a2a'})}if(dmg)gain('lev',Math.round(dmg*1.33));m.f=true;
  if(m.hp<=0){m.dead=1;m.rt=d.resp;m.f=false;m.ag=false;if(P.act&&P.act.m===m)stop();qKill(m.k);slayKill(m.k);inc('kill:'+m.k);inc('kill:any');sqKill(m.k);if(d.sl)inc('kill:slayer');clueHook('kill',m.k);clueDrop(m,d);msg(`You defeated the ${d.n.toLowerCase()}.`,'#cfe8b0');
@@ -1528,7 +1528,7 @@ function renderTrade(warn){const v=TR.v,box=$('#tbox');if(!v)return;const me=TR.
 const hasRunes=r=>Object.keys(r).every(k=>k===staffR()||(S.runes[k]||0)>=r[k]);
 const useRunes=r=>{for(const k in r)if(k!==staffR())S.runes[k]-=r[k];dirty=true};
 const runeTxt=r=>Object.keys(r).map(k=>`${r[k]} ${RUNES[k].n.replace(' rune','')}`).join(', ');
-function autoSpell(){if(!S.ac)return null;const sp=SPELLS.find(s=>s.id===S.ac);if(!sp)return null;if(lv('mag')<sp.l||!hasRunes(sp.r))return null;return sp}
+function autoSpell(){if(!S.ac)return null;if(net.admin&&S.wear&&S.wear.weapon==='mighty_sword')return null;const sp=SPELLS.find(s=>s.id===S.ac);if(!sp)return null;if(lv('mag')<sp.l||!hasRunes(sp.r))return null;return sp}
 const bolts=[];
 function castSpell(sp){if(lv('mag')<sp.l){msg(`You need Magic level ${sp.l} to cast ${sp.n}.`,'#ff8a6a');return}
  if(sp.t==='combat'){S.ac=S.ac===sp.id?null:sp.id;dirty=true;msg(S.ac?`Autocast set to ${sp.n}. Attack a monster to cast it.`:'Autocast turned off.',S.ac?'#b9c2ff':null);uiMagic();uiEq();return}
