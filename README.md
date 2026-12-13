@@ -345,7 +345,7 @@ Het spel zelf is in het Engels.
 ## Petting
 - Huisdieren koop je bij **Pet Keeper Mira** naast het huisportaal in Oakvale: chicken (Petting 1, 500), cat (5, 2.500), rat (10, 5.000), wolf (30, 25.000), scorpion (45, 75.000), basilisk (60, 200.000), dragon (99, 1.000.000). Je kunt elk huisdier maar één keer hebben.
 - Laat je een huisdier vallen (klik of *Drop*), dan verdwijnt het uit je inventory en loopt het achter je aan. Rechterklik op het dier: *Feed*, *Pick up* of *Examine*.
-- Voer het zijn eigen voer: na **50 keer voeren** is het tam. Een tam huisdier dat je volgt geeft **10% bonus Petting-xp**.
+- Voer het zijn eigen voer: elke maaltijd geeft een kans van **1 op 50** dat het tam wordt (soms na 2 keer, soms na 75+). Bij het temmen krijg je een eenmalige bonus Petting-xp volgens de moeilijkheid: kip 300, kat 500, rat 700, wolf 1.800, schorpioen 2.800, basilisk 4.400, draak 10.000.
 - De **drakenpet** (Petting 99) spuwt vuur op elk monster dat je raakt: meestal 1–2 schade, soms 3–4, heel af en toe 5 (max).
 - Alleen een tam huisdier kan trucjes leren.
 - Leer trucjes in de **Menagerie** van je huis via het pet house: sit, paw, roll, fetch, play dead, hoop, dance en flip.
