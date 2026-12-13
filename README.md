@@ -374,3 +374,27 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 - Wave 16 is de **Leviathan** (lvl 350). Hij valt van ver aan met waterstralen. Onder de helft van zijn hp komen 3 Tidekin die hem genezen, dus dood die eerst.
 - Als je wint, krijg je de **Water cape** (+12 def, +4 atk/magic/ranged) en 10.000 coins. Daarna geeft elke nieuwe overwinning 25.000 coins.
 - Sterf je, dan verlies je niets, maar je begint opnieuw bij wave 1. Vertrekken via de uitgang stopt de run.
+
+## Brewing
+- Pluk wilde kruiden: Marshleaf (1) in Mortmire en Oakvale, Bogroot (15) in het moeras, Tidegrass (30) bij Sandport.
+- Klik op een kruid of kies *Brew*. Je hebt ook een vial of water nodig (General store / Mortmire Supplies). Brouwen kan 1 / 5 / X / All tegelijk.
+- Potions: Attack (1), Defence (15), Healing (30), en de zeldzame Super attack (45), Tide potion (65, halve schade van zeewezens in de Tidal Caves) en Dragon brew (85).
+- De zeldzame kruiden (Sunpetal, Moonbloom, Dragonvine) groeien alleen in het **herb patch** in je tuin (Construction 20). Plant er een zeldzaam zaadje: na 20 minuten oogst je, ook als je offline bent. Zaadjes vind je met Diving en Archaeology. Zeldzame potions hebben ook honing nodig.
+
+## Diving
+- Er zijn 4 duikplekken (bubbels in het water): Shallow reef (1) bij Sandport, Kelp forest (25) bij Willowmere, Coral reef (50) bij het eiland en Abyssal trench (75) bij Dunestead.
+- Bovenaan zie je je zuurstofmeter. Hoe langer je onder water blijft, hoe beter de vondsten. Klik op **Surface** voordat je zuurstof op is, anders verlies je je hele duiktas en alle xp van die duik.
+- Vondsten: schelpen, parels, koraal, coins, zeldzame zaadjes, sunken chests en black pearls.
+
+## Archaeology
+- Koop een trowel in de General Store. Er zijn 5 opgravingsplekken: Old farm (1), Highkeep ruins (20), Desert tomb (40), Sunken bog shrine (60) en Ancient cave forge (80, in de grot).
+- Je vindt fragmenten (1/3, 2/3, 3/3), oude munten, edelstenen en zeldzame zaadjes.
+- Breng de 3 fragmenten naar **Curator Edda** bij de kapel in Oakvale. Zij restaureert het artefact voor het museum: veel xp en coins. Staan alle 5 artefacten in het museum, dan krijg je 25.000 coins extra.
+
+## Beekeeping
+- Oogst wilde bijenkorven (1, 30, 60). Pas op, bijen steken; op een hoger level gebeurt dat minder.
+- Bouw een **beehive** in je tuin (Construction 10, Oak: 40). Je bijen maken honingraten terwijl je weg bent: max 10 (Oak: 20). Op een hoger level gaat het sneller.
+- Met *Extract* knijp je een honingraat uit tot honing (eten, en nodig voor zeldzame potions) en beeswax.
+
+## Skillgids
+- Klik in het Skills-tabblad op een skill: je ziet een lijst van wat je op welk level kunt doen. Wat je nog niet kunt, is grijs.
