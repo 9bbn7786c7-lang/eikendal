@@ -2045,7 +2045,10 @@ function arenaUI(){const rows=[el('h2',null,'Arena Master Brutus'),el('p','note'
   el('p','note','Fight with melee, ranged or magic. Food works. If you leave the game during a fight, you lose. For fun, simply stake nothing.')];
  const cl=el('button',null,'Close');cl.onclick=close;const f=el('div','mfoot');f.append(cl);rows.push(f);MB.replaceChildren(...rows);MB.onclick=null;M.classList.add('on')}
 
-const IS3D=/[?&]3d=1/.test(location.search);
+const VIEWQ=/[?&]2d=1/.test(location.search)?'2d':/[?&]3d=1/.test(location.search)?'3d':null;
+if(VIEWQ)try{localStorage.setItem('oakview',VIEWQ)}catch(e){}
+let VIEWP='3d';try{VIEWP=localStorage.getItem('oakview')||'3d'}catch(e){}
+const IS3D=(VIEWQ||VIEWP)!=='2d';
 /* Oakenreach 3D renderer (beta). Loaded only with ?3d=1. Uses the game's own state; only drawing and picking change. */
 function start3D(){return(async()=>{
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
@@ -2297,10 +2300,10 @@ function draw3d(){frame++;const rg=REG(P.x,P.y),cave=rg===1;
 function resize3d(){const r=view.getBoundingClientRect();camera.userData.off=-1;R3.setPixelRatio(Math.min(1.5,devicePixelRatio||1));R3.setSize(r.width,r.height,false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix()}
 new ResizeObserver(resize3d).observe(view);resize3d();
 window.G3={ready:true,draw:draw3d,pick,THREE,scene,camera,CAMS};
-const hint=document.createElement('div');hint.className='g3hint';hint.textContent='3D beta · drag to turn the camera · scroll or pinch to zoom';view.append(hint);setTimeout(()=>hint.remove(),9000);
+const hint=document.createElement('div');hint.className='g3hint';hint.textContent='Drag to turn the camera · scroll or pinch to zoom';view.append(hint);setTimeout(()=>hint.remove(),9000);
 })().catch(e=>{console.error(e);try{msg('3D could not start: '+e.message+'. Showing the normal 2D game.','#ff8a6a')}catch(x){}});}
 if(IS3D)start3D();
-{const b=document.createElement('a');b.className='g3btn';b.href=IS3D?location.pathname:location.pathname+'?3d=1';b.textContent=IS3D?'2D':'3D beta';b.title=IS3D?'Back to the normal 2D game':'Try the new 3D view (beta)';const h=document.querySelector('header');if(h)h.append(b)}
+{const b=document.createElement('a');b.className='g3btn';b.href=location.pathname+(IS3D?'?2d=1':'?3d=1');b.textContent=IS3D?'2D view':'3D view';b.title=IS3D?'Switch to the classic 2D view':'Switch to the 3D view';const h=document.querySelector('header');if(h)h.append(b)}
 /* ---------- Start ---------- */
 uiInv();uiSk();uiCoins();uiOnline();uiMagic();uiEq();uiQuests();dirty=false;
 boot();
