@@ -195,6 +195,20 @@
       ".read": "auth != null",
       ".write": "auth != null",
       ".validate": "newData.hasChildren(['text','t']) && newData.child('text').isString() && newData.child('text').val().length <= 120"
+    },
+    "raids": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "t"
+      ],
+      "$pid": {
+        ".write": "auth != null",
+        "m": {
+          "$uid": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          }
+        }
+      }
     }
   }
 }

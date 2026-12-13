@@ -468,3 +468,15 @@ Waardevolle loot is bewust zeldzaam, zodat je ervoor moet grinden:
 
 ## Huisdier-iconen
 - Elk huisdier heeft een eigen getekend icoon in de inventory en in de dierenwinkel.
+
+## Raid: The Sunken Citadel (1–5 spelers)
+- De ingang ligt bij Falconridge (Raid Master Thorne). Maak een party of word lid van een open party. De leider start de raid, en dan ga je met de hele party samen naar binnen.
+- **Kamer 1, de pilarenzaal:** steek 4 pilaren aan in de volgorde uit het raadsel. Kies je fout, dan verschijnen er bewakers en begin je opnieuw.
+- **Kamer 2:** de **Citadel Warden**.
+- **Kamer 3:** de **Drowned King**. Op 66% en 33% van zijn levens roept hij bewakers op.
+- De bazen worden sterker per speler in de party. De levens van de monsters worden gedeeld, dus alle spelers vechten tegen dezelfde monsters.
+- Sterven in de raid is veilig: je komt terug aan de ingang van de Citadel.
+- Beloning per speler: 20.000–60.000 coins, kans op zeldzame items en een hard clue. Met 1/15 krijg je een unieke drop: **Drowned King's crown**, **Citadel blade** of **Drowned robe**.
+
+## ::items
+- De owner-lijst toont nu altijd alle items, ook nieuw toegevoegde (zoeken kan nog steeds). Elk verhandelbaar item heeft automatisch een noted-versie.
